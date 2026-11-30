@@ -24,13 +24,13 @@ export const projects: Project[] = [
   {
     slug: "mainstreet",
     title: "PM Dashboard",
-    description: "Replaced a manual Monday reporting ritual with a live view of $1.2B+ in assets, saving about 3 hours a week per Portfolio Manager.",
-    category: "Product Operations · Power BI",
+    description: "A Power BI dashboard that brought portfolio performance, client relationships and annual targets into one consolidated view for six Portfolio Managers.",
+    category: "Enterprise UX · Power BI",
     productType: "Enterprise · Internal tool",
     image: "/img/mainstreet/dashboard.jpg",
     video: "/img/mainstreet/thumb.mp4",
     duration: "8 weeks",
-    impact: { stat: "~3 hrs", label: "saved every week per Portfolio Manager, with the portfolio view in under 10 seconds" },
+    impact: { stat: "6", label: "personalized dashboards, one per Portfolio Manager, covering $1.2B+ in assets under advisement" },
     accent: "yellow",
   },
   {

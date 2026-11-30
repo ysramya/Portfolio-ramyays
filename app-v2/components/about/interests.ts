@@ -21,7 +21,7 @@ export const interests: Interest[] = [
   {
     tag: "Product Operations",
     why: "I like making the way a team works clearer and faster, so the product can keep up with the business.",
-    how: "At MainStreet I replaced a manual weekly reporting process with a live dashboard, saving about 3 hours per Portfolio Manager each week.",
+    how: "At MainStreet I designed a Power BI dashboard that brought portfolio performance and client information into one view for six Portfolio Managers.",
     links: [{ label: "PM Dashboard", href: "/projects/mainstreet" }],
   },
   {

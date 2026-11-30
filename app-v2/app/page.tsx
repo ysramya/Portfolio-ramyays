@@ -21,25 +21,23 @@ export default function Home() {
 
       {/* ── Closing ──────────────────────────────────────────────── */}
       <DeepBand id="contact">
-        <div className="wrap grid gap-10 py-[clamp(48px,6vw,80px)] md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] md:items-end md:gap-16">
-          <div>
-            <p className="eyebrow eyebrow-rule">Currently</p>
-            <h2 className="mt-5" style={{ fontSize: "clamp(34px, 4vw, 54px)", lineHeight: 1.08, maxWidth: "13em" }}>
-              Looking for product strategy and operations roles where research and data shape the decisions.
-            </h2>
-          </div>
-          <div>
-            <p className="lead">
-              I&rsquo;m most useful where the problem is unclear and several teams are involved:
-              <strong>working out what to build and why, and getting it moving</strong>. Open to{" "}
-              <strong>Product Strategy, Product Operations, Product Planning and Product Program roles</strong>,
-              including AI-focused teams.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <a href="/resume.pdf" target="_blank" rel="noopener" className="btn">
-                Download resume <span aria-hidden>&#8599;</span>
-              </a>
-            </div>
+        <div className="wrap flex flex-col items-center gap-6 py-[clamp(44px,5vw,72px)] text-center">
+          <h2 style={{ fontSize: "clamp(34px, 4vw, 54px)", lineHeight: 1.08 }}>Let&rsquo;s talk.</h2>
+          <p className="lead" style={{ maxWidth: "30em" }}>
+            Email me at{" "}
+            <a href="mailto:ys.ramya@gmail.com" className="underline underline-offset-4">ys.ramya@gmail.com</a>
+            , or find me on LinkedIn.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3">
+            <a href="mailto:ys.ramya@gmail.com" className="btn">
+              Email me <span aria-hidden>&#8594;</span>
+            </a>
+            <a href="https://www.linkedin.com/in/ramyays" target="_blank" rel="noopener" className="btn btn-outline">
+              LinkedIn <span aria-hidden>&#8599;</span>
+            </a>
+            <a href="/resume.pdf" target="_blank" rel="noopener" className="btn btn-outline">
+              Resume <span aria-hidden>&#8599;</span>
+            </a>
           </div>
         </div>
       </DeepBand>

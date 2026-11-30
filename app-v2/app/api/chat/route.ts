@@ -11,6 +11,8 @@ import { SYSTEM_PROMPT } from "@/lib/askRamya";
  * reply. Limits are kept in memory, so they are best effort on serverless.
  */
 
+export const dynamic = "force-dynamic";
+
 const MODEL = process.env.GEMINI_MODEL || "gemini-flash-lite-latest";
 const API_BASE = process.env.GEMINI_API_BASE || "https://generativelanguage.googleapis.com";
 
@@ -64,6 +66,11 @@ function parseTurns(body: unknown): Turn[] | null {
   while (turns.length && turns[0].role !== "user") turns.shift();
   if (!turns.length || turns[turns.length - 1].role !== "user") return null;
   return turns;
+}
+
+/** Lets the page ask whether the assistant is switched on, so the chat button only shows when it can answer. */
+export async function GET() {
+  return Response.json({ enabled: Boolean(process.env.GEMINI_API_KEY) });
 }
 
 export async function POST(request: Request) {

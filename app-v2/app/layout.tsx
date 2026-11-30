@@ -37,9 +37,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Ramya Yerramilli | Product Strategy & Operations",
+  title: "Ramya Yerramilli | UX & Product Designer",
   description:
-    "Product strategy and operations professional with an MS in Human-Computer Interaction. I turn complex user and operational problems into product decisions: product discovery, workflow improvement, research-led planning, and AI and emerging technology.",
+    "UX and Product Designer with an MS in Human-Computer Interaction. I research how AI design shapes user trust, and turn it into products, from dark-pattern detection tools to working AI prototypes.",
 };
 
 export default function RootLayout({
