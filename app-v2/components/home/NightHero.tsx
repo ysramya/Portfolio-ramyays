@@ -2,7 +2,8 @@ import Link from "next/link";
 import Image from "next/image";
 
 /**
- * First scroll: centred. Name, positioning line, intro, two actions, scroll cue.
+ * First scroll: centred. Her title, two actions, a short description, three proof
+ * points, scroll cue.
  * Motion (all CSS, see .hv-* in globals.css): the name rises out of a line
  * mask, the rest staggers in behind it, buttons lift on hover, and the whole
  * block eases up and fades as you scroll away from it.
@@ -13,7 +14,7 @@ export default function NightHero() {
       <div className="hv">
         <h1 id="hero-name" className="hv-name">
           <span className="sr-only">Ramya Yerramilli, </span>
-          <span className="hv-line"><span className="hv-line-in" style={{ ["--i" as string]: 1 }}>UX &amp; Product Designer</span></span>
+          <span className="hv-line"><span className="hv-line-in" style={{ ["--i" as string]: 1 }}>Product designer, AI experiences</span></span>
         </h1>
 
         <p className="hv-cta hv-in" style={{ ["--i" as string]: 3 }}>
@@ -26,9 +27,17 @@ export default function NightHero() {
         </p>
 
         <p className="hv-tag hv-in" style={{ ["--i" as string]: 4 }}>
-          <span>Designing enterprise, SaaS, and AI products —</span>
-          <span>turning research and insights into products.</span>
+          <span className="hv-desc">
+            I explore how people interact with intelligent systems and translate those insights into useful,
+            intuitive products. My work spans AI experiences, enterprise tools, and complex digital workflows.
+          </span>
         </p>
+
+        <ul className="hv-proof hv-in" style={{ ["--i" as string]: 5 }} aria-label="Highlights">
+          <li>MS HCI, DePaul University</li>
+          <li>1st Place, Miro × Kiro Hackathon</li>
+          <li>iD Lab Shark Tank Winner</li>
+        </ul>
       </div>
 
       <div className="hv-side">

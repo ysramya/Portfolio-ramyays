@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Prata, DM_Sans, Caveat } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import VoiceflowChat from "@/components/VoiceflowChat";
+import AskRamya from "@/components/AskRamya";
 import Analytics from "@/components/Analytics";
 import MotionReady from "@/components/MotionReady";
 import SiteCursorTrail from "@/components/ui/site-cursor-trail";
@@ -37,9 +37,9 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Ramya Yerramilli | Product Strategy & Operations",
+  title: "Ramya Yerramilli | UX & Product Designer",
   description:
-    "Product strategy and operations professional with an MS in Human-Computer Interaction. I turn complex user and operational problems into product decisions: product discovery, workflow improvement, research-led planning, and AI and emerging technology.",
+    "UX and Product Designer with an MS in Human-Computer Interaction. I research how AI design shapes user trust, and turn it into products, from dark-pattern detection tools to working AI prototypes.",
 };
 
 export default function RootLayout({
@@ -71,7 +71,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <SiteCursorTrail />
-        <VoiceflowChat />
+        <AskRamya />
         <Analytics />
         <MotionReady />
       </body>
