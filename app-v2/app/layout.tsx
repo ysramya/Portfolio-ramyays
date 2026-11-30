@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Prata, DM_Sans, Caveat } from "next/font/google";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import VoiceflowChat from "@/components/VoiceflowChat";
+import AskRamya from "@/components/AskRamya";
 import Analytics from "@/components/Analytics";
 import MotionReady from "@/components/MotionReady";
 import SiteCursorTrail from "@/components/ui/site-cursor-trail";
@@ -71,7 +71,7 @@ export default function RootLayout({
         </main>
         <Footer />
         <SiteCursorTrail />
-        <VoiceflowChat />
+        <AskRamya />
         <Analytics />
         <MotionReady />
       </body>
