@@ -1,7 +1,7 @@
 import DeepBand from "@/components/ds/DeepBand";
 import StarField from "@/components/home/StarField";
 import NightHero from "@/components/home/NightHero";
-import TrekMap from "@/components/home/TrekMap";
+import WorkFan from "@/components/home/WorkFan";
 import TentScene from "@/components/home/TentScene";
 
 /**
@@ -16,7 +16,7 @@ export default function Home() {
     <div className="night theme-deep" data-nav="dark">
       <StarField />
       <NightHero />
-      <TrekMap />
+      <WorkFan />
 
 
       {/* ── Closing ──────────────────────────────────────────────── */}

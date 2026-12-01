@@ -18,7 +18,7 @@ export default function NightHero() {
         </h1>
 
         <p className="hv-cta hv-in" style={{ ["--i" as string]: 3 }}>
-          <Link href="#trail" className="btn hv-btn">
+          <Link href="#case-studies" className="btn hv-btn">
             View the work <span className="hv-arrow" aria-hidden="true">↓</span>
           </Link>
           <Link href="/about" className="btn btn-outline hv-btn">
@@ -55,7 +55,7 @@ export default function NightHero() {
         </div>
       </div>
 
-      <Link href="#trail" className="night-scroll" aria-label="Scroll to explore the trail map">
+      <Link href="#case-studies" className="night-scroll" aria-label="Scroll to the work">
         <span>Scroll to explore</span>
         <span className="night-scroll-line" aria-hidden="true" />
       </Link>
