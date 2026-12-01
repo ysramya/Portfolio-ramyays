@@ -2317,18 +2317,20 @@ body:has(.night) footer .logo-on-dark { display: inline-block; }
 .br-desc { margin-top: 12px; max-width: 40em; color: var(--body); font-size: 15px; line-height: 1.7; }
 .br-plain, .br-empty { padding-block: clamp(24px, 4vw, 48px); }
 
-/* The stage claims sideways movement only: up and down still scrolls the page. */
-.br-stage { --cw: min(46vh, 70vw, 360px); position: relative; height: calc(var(--cw) * 1.25 + 40px); margin-top: clamp(8px, 1.5vw, 20px);
-  perspective: 1500px; perspective-origin: 50% 45%; touch-action: pan-y; overscroll-behavior-x: contain; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
+/* The stage claims sideways movement only: up and down still scrolls the page.
+   It runs the full width of the page: the arc reaches from edge to edge.
+   --pw / --ph are one card's width and height (set from the stage width). */
+.br-stage { --pw: 190px; --ph: 250px; position: relative; width: 100%; height: calc(var(--ph) * 1.2 + 60px); margin-top: clamp(8px, 1.5vw, 20px);
+  overflow: hidden; perspective-origin: 50% 45%; touch-action: pan-y; overscroll-behavior-x: contain; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
 .br-stage:active { cursor: grabbing; }
-.br-stage:focus-visible { box-shadow: 0 0 0 2px rgba(232,184,112,.6); border-radius: 24px; }
+.br-stage:focus-visible { box-shadow: inset 0 0 0 2px rgba(232,184,112,.6); }
 .br-deck { position: absolute; inset: 0; transform-style: preserve-3d; }
-/* Every card shares one portrait frame, so mixed portrait and landscape photos sit as a set;
+/* Cards share one portrait frame, so mixed portrait and landscape photos sit as a set;
    the viewer shows each in full. */
-.br-card { position: absolute; left: 50%; top: 50%; translate: 0 -50%; width: var(--cw); aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 24px; overflow: hidden;
-  background: #0d1520; cursor: inherit; will-change: transform, opacity;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 40px 80px -30px rgba(0,0,0,.9); }
-.br-card.is-mid { cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 0 0 1px rgba(232,184,112,.25), 0 50px 100px -30px rgba(0,0,0,.95); }
+.br-card { position: absolute; left: 50%; top: 50%; width: var(--pw); height: var(--ph); margin-left: calc(var(--pw) * -0.5); margin-top: calc(var(--ph) * -0.5);
+  padding: 0; border: 0; border-radius: 18px; overflow: hidden; background: #0d1520; cursor: inherit; will-change: transform, opacity;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 30px 60px -28px rgba(0,0,0,.9); }
+.br-card.is-mid { cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(255,255,255,.32), 0 0 0 1px rgba(232,184,112,.3), 0 0 50px -10px rgba(232,184,112,.25), 0 40px 80px -28px rgba(0,0,0,.95); }
 .br-card:focus-visible { outline: 2px solid #e8b870; outline-offset: 4px; }
 .br-img { object-fit: cover; }
 
