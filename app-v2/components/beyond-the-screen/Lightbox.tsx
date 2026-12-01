@@ -75,11 +75,16 @@ export default function Lightbox({
       aria-modal="true"
       aria-label={image.alt}
       className="lightbox fixed inset-0 z-[200] flex items-center justify-center p-4 md:p-10"
-      /* Was a near-black translucent scrim with a 20px blur. Blur and
-         translucency are out of the system (§6), and ink controls need the
-         cream ground to be legible — so the viewer is an opaque cream
-         surface, which also stops the page bleeding through behind photos. */
-      style={{ background: "var(--bg)" }}
+      /* The same dark liquid glass as the rest of the site: a deep night tint
+         over a blurred, saturated view of the page behind, with a soft gold
+         glow at the top. Controls are light, so they read on the dark glass. */
+      style={{
+        background:
+          "radial-gradient(70% 55% at 50% 0%, rgba(232,184,112,.14), transparent 70%), linear-gradient(180deg, rgba(8,14,24,.78), rgba(6,10,18,.88))",
+        WebkitBackdropFilter: "blur(26px) saturate(150%)",
+        backdropFilter: "blur(26px) saturate(150%)",
+        color: "#f3efe6",
+      }}
       onClick={onClose}
     >
       <button
@@ -87,7 +92,7 @@ export default function Lightbox({
         type="button"
         aria-label="Close"
         onClick={onClose}
-        className="absolute top-5 right-5 md:top-8 md:right-8 flex items-center justify-center w-10 h-10 rounded-full text-[var(--color-ink)] transition-colors hover:bg-[var(--bg-band)] cursor-pointer"
+        className="absolute top-5 right-5 md:top-8 md:right-8 flex items-center justify-center w-10 h-10 rounded-full text-[#f3efe6] bg-white/10 ring-1 ring-white/20 transition-colors hover:bg-white/20 cursor-pointer"
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M6 6l12 12M18 6L6 18" /></svg>
       </button>
@@ -96,7 +101,7 @@ export default function Lightbox({
         type="button"
         aria-label="Previous image"
         onClick={(e) => { e.stopPropagation(); goPrev(); }}
-        className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full text-[var(--color-ink)] transition-colors hover:bg-[var(--bg-band)] cursor-pointer"
+        className="absolute left-2 md:left-6 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full text-[#f3efe6] bg-white/10 ring-1 ring-white/20 transition-colors hover:bg-white/20 cursor-pointer"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M15 6l-6 6 6 6" /></svg>
       </button>
@@ -104,19 +109,19 @@ export default function Lightbox({
         type="button"
         aria-label="Next image"
         onClick={(e) => { e.stopPropagation(); goNext(); }}
-        className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full text-[var(--color-ink)] transition-colors hover:bg-[var(--bg-band)] cursor-pointer"
+        className="absolute right-2 md:right-6 top-1/2 -translate-y-1/2 flex items-center justify-center w-10 h-10 md:w-12 md:h-12 rounded-full text-[#f3efe6] bg-white/10 ring-1 ring-white/20 transition-colors hover:bg-white/20 cursor-pointer"
       >
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M9 6l6 6-6 6" /></svg>
       </button>
 
       <div
-        className="lightbox-figure relative w-full h-full max-w-[1200px] max-h-[85vh] rounded-2xl overflow-hidden"
+        className="lightbox-figure relative w-full h-full max-w-[1200px] max-h-[85vh] rounded-2xl overflow-hidden shadow-[0_40px_90px_-30px_rgba(0,0,0,.9)] ring-1 ring-white/15"
         onClick={(e) => e.stopPropagation()}
       >
         <Image src={image.src} alt={image.alt} fill sizes="90vw" className="object-contain" priority />
       </div>
 
-      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs text-[var(--color-ink-faint)] tracking-wide">
+      <p className="absolute bottom-5 left-1/2 -translate-x-1/2 text-xs text-white/60 tracking-wide">
         {image.alt} of {images.length}
       </p>
     </div>,

@@ -2307,3 +2307,43 @@ body:has(.night) footer .logo-on-dark { display: inline-block; }
 
 .wf-cap-meta { font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .wf-cap-h { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; color: var(--ink); text-wrap: balance; }
+
+/* ── Beyond the Screen: book of photos (components/beyond-the-screen/BeyondReel.tsx) ── */
+.br { position: relative; padding-top: clamp(40px, 6vw, 84px); }
+.br-head { max-width: 46em; }
+.br-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.br-n { color: #e8b870; letter-spacing: .08em; }
+.br-title { margin-top: 6px; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.05; }
+.br-desc { margin-top: 12px; max-width: 40em; color: var(--body); font-size: 15px; line-height: 1.7; }
+.br-plain, .br-empty { padding-block: clamp(40px, 6vw, 80px); }
+
+/* The stage claims sideways movement only: up and down still scrolls the page. */
+.br-stage { --cw: min(46vh, 70vw, 360px); position: relative; height: calc(var(--cw) * 1.25 + 56px); margin-top: clamp(20px, 3vw, 40px);
+  perspective: 1500px; perspective-origin: 50% 45%; touch-action: pan-y; overscroll-behavior-x: contain; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
+.br-stage:active { cursor: grabbing; }
+.br-stage:focus-visible { box-shadow: 0 0 0 2px rgba(232,184,112,.6); border-radius: 24px; }
+.br-deck { position: absolute; inset: 0; transform-style: preserve-3d; }
+/* Every card shares one portrait frame, so mixed portrait and landscape photos sit as a set;
+   the viewer shows each in full. */
+.br-card { position: absolute; left: 50%; top: 50%; translate: 0 -50%; width: var(--cw); aspect-ratio: 4 / 5; padding: 0; border: 0; border-radius: 24px; overflow: hidden;
+  background: #0d1520; cursor: inherit; will-change: transform, opacity;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 40px 80px -30px rgba(0,0,0,.9); }
+.br-card.is-mid { cursor: zoom-in; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 0 0 1px rgba(232,184,112,.25), 0 50px 100px -30px rgba(0,0,0,.95); }
+.br-card:focus-visible { outline: 2px solid #e8b870; outline-offset: 4px; }
+.br-img { object-fit: cover; }
+
+.br-foot { display: flex; align-items: center; gap: 16px; width: 100%; max-width: 620px; padding-block: 8px 0; }
+.br-btn { flex: none; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--ink); font-size: 18px;
+  background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); transition: background .2s, opacity .2s; }
+.br-btn:hover:not(:disabled) { background: rgba(255,255,255,.16); }
+.br-btn:disabled { opacity: .3; }
+.br-bar { flex: 1; height: 2px; background: rgba(255,255,255,.14); border-radius: 2px; overflow: hidden; }
+.br-bar span { display: block; height: 100%; background: #e8b870; transform-origin: 0 50%; }
+.br-count { flex: none; min-width: 5.2em; text-align: center; font-size: 13px; letter-spacing: .08em; color: var(--body); font-variant-numeric: tabular-nums; }
+.br-count i { font-style: normal; opacity: .5; }
+.br-hint { margin-top: 10px; text-align: center; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.br-all { padding-block: 24px clamp(40px, 6vw, 80px); text-align: center; }
+
+@media (max-width: 700px) {
+  .br-desc { font-size: 14px; }
+}
