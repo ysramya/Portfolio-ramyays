@@ -64,7 +64,7 @@ export default function BeyondTheScreenPage() {
       {/* Kept compact on purpose: the first gallery has to break the fold so
           visitors see there's work below, not just a title card. */}
       <DeepBand>
-        <div className="wrap" style={{ paddingTop: "calc(var(--nav-h) + 40px)", paddingBottom: 56 }}>
+        <div className="wrap" style={{ paddingTop: "calc(var(--nav-h) + 40px)", paddingBottom: 28 }}>
           <p className="eyebrow eyebrow-rule">Outside the work</p>
           <h1 className="mt-5">Beyond the Screen</h1>
           <p className="lead mt-5" style={{ maxWidth: "46em" }}>

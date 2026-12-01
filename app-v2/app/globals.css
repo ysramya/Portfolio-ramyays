@@ -2309,16 +2309,16 @@ body:has(.night) footer .logo-on-dark { display: inline-block; }
 .wf-cap-h { font-family: var(--font-display); font-weight: 400; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.2; color: var(--ink); text-wrap: balance; }
 
 /* ── Beyond the Screen: book of photos (components/beyond-the-screen/BeyondReel.tsx) ── */
-.br { position: relative; padding-top: clamp(40px, 6vw, 84px); }
+.br { position: relative; padding-top: clamp(20px, 3vw, 36px); }
 .br-head { max-width: 46em; }
 .br-eyebrow { display: flex; align-items: center; gap: 12px; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .br-n { color: #e8b870; letter-spacing: .08em; }
 .br-title { margin-top: 6px; font-size: clamp(32px, 4.2vw, 58px); line-height: 1.05; }
 .br-desc { margin-top: 12px; max-width: 40em; color: var(--body); font-size: 15px; line-height: 1.7; }
-.br-plain, .br-empty { padding-block: clamp(40px, 6vw, 80px); }
+.br-plain, .br-empty { padding-block: clamp(24px, 4vw, 48px); }
 
 /* The stage claims sideways movement only: up and down still scrolls the page. */
-.br-stage { --cw: min(46vh, 70vw, 360px); position: relative; height: calc(var(--cw) * 1.25 + 56px); margin-top: clamp(20px, 3vw, 40px);
+.br-stage { --cw: min(46vh, 70vw, 360px); position: relative; height: calc(var(--cw) * 1.25 + 40px); margin-top: clamp(8px, 1.5vw, 20px);
   perspective: 1500px; perspective-origin: 50% 45%; touch-action: pan-y; overscroll-behavior-x: contain; cursor: grab; user-select: none; -webkit-user-select: none; outline: none; }
 .br-stage:active { cursor: grabbing; }
 .br-stage:focus-visible { box-shadow: 0 0 0 2px rgba(232,184,112,.6); border-radius: 24px; }
@@ -2342,7 +2342,7 @@ body:has(.night) footer .logo-on-dark { display: inline-block; }
 .br-count { flex: none; min-width: 5.2em; text-align: center; font-size: 13px; letter-spacing: .08em; color: var(--body); font-variant-numeric: tabular-nums; }
 .br-count i { font-style: normal; opacity: .5; }
 .br-hint { margin-top: 10px; text-align: center; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
-.br-all { padding-block: 24px clamp(40px, 6vw, 80px); text-align: center; }
+.br-all { padding-block: 16px clamp(16px, 3vw, 36px); text-align: center; }
 
 @media (max-width: 700px) {
   .br-desc { font-size: 14px; }
