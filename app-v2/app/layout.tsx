@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Prata, DM_Sans, Caveat } from "next/font/google";
+import localFont from "next/font/local";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import AskRamya from "@/components/AskRamya";
@@ -15,24 +15,26 @@ import "./globals.css";
    single weight; the system explicitly forbids bolding it, so weight comes
    from size alone. DM Sans covers body, nav, labels, buttons and meta at
    300/400/500. */
-const prata = Prata({
+/* Self-hosted (latin subset) so neither dev nor the Vercel build has to
+   download fonts, which was failing intermittently. */
+const prata = localFont({
+  src: "./fonts/Prata-Regular.woff2",
   variable: "--font-prata",
-  subsets: ["latin"],
   weight: "400",
   display: "swap",
 });
 
-const caveat = Caveat({
+const caveat = localFont({
+  src: "./fonts/Caveat-Medium.woff2",
   variable: "--font-hand",
-  subsets: ["latin"],
   weight: "500",
   display: "swap",
 });
 
-const dmSans = DM_Sans({
+const dmSans = localFont({
+  src: "./fonts/DMSans-Variable.woff2",
   variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "300 600",
   display: "swap",
 });
 
