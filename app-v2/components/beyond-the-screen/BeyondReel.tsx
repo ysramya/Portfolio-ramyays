@@ -7,9 +7,10 @@ import Lightbox from "./Lightbox";
 import MasonryGallery from "./MasonryGallery";
 
 /**
- * One Beyond the Screen section as a curved deck of photo cards: the photo in
- * the middle is large and faces you, and the cards either side turn in toward
- * it, smaller and dimmer the further out they are, like a concave wall.
+ * One Beyond the Screen section as a concave arc of photo cards, spread from one
+ * edge of the page to the other. The cards stand on a circle and you look at
+ * them from its middle, so the ones at the ends wrap around toward you, turned
+ * in and nearest, while the one in front faces you head-on and is slightly raised.
  *
  * The page itself scrolls up and down exactly as normal. Only the deck moves
  * sideways, and the visitor is in charge of it: drag or swipe left and right,
@@ -27,7 +28,7 @@ import MasonryGallery from "./MasonryGallery";
 
 const AUTO_MS = 2800; // time between automatic moves
 const IDLE_MS = 7000; // pause after the visitor touches it
-const REACH = 5; // cards mounted on each side of the middle one
+const REACH = 6; // cards mounted on each side of the middle one
 
 export default function BeyondReel({
   n,
@@ -60,7 +61,7 @@ export default function BeyondReel({
   const [reduced, setReduced] = useState(false);
   const [open, setOpen] = useState<number | null>(null);
   const [showAll, setShowAll] = useState(false);
-  const [cw, setCw] = useState(300);
+  const [geo, setGeo] = useState({ w: 190, h: 250, r: 840, step: 14 });
   const count = images.length;
   const last = count - 1;
   const active = Math.round(pos);
@@ -73,11 +74,21 @@ export default function BeyondReel({
     return () => mq.removeEventListener("change", apply);
   }, []);
 
-  // Card width follows the screen (kept in step with the CSS), used to scale drags.
+  // The arc follows the stage width, so it always reaches from edge to edge.
+  // Cards stand on a circle of radius r, `step` degrees apart, and are sized so
+  // neighbours nearly touch at the front.
   useEffect(() => {
     const el = stage.current;
     if (!el) return;
-    const measure = () => setCw(Math.min(window.innerHeight * 0.46, el.clientWidth * 0.7, 360));
+    const measure = () => {
+      const sw = el.clientWidth;
+      const wide = sw >= 700;
+      const step = wide ? 27 : 34;
+      const r = sw * (wide ? 0.44 : 0.85);
+      const spacing = 2 * r * Math.sin((step * Math.PI) / 360);
+      const w = Math.round(spacing * 0.96);
+      setGeo({ w, h: Math.round(w * 1.32), r: Math.round(r), step });
+    };
     measure();
     const ro = new ResizeObserver(measure);
     ro.observe(el);
@@ -162,11 +173,11 @@ export default function BeyondReel({
       if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
       bump();
-      aim(target.current + e.deltaX / (cw * 1.3), true);
+      aim(target.current + e.deltaX / (geo.w * 1.5), true);
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
-  }, [aim, bump, count, cw, reduced]);
+  }, [aim, bump, count, geo.w, reduced]);
 
   useEffect(
     () => () => {
@@ -194,7 +205,7 @@ export default function BeyondReel({
     }
     if (d.moved) {
       bump();
-      aim(d.start - dx / (cw * 0.6));
+      aim(d.start - dx / (geo.w * 0.9));
     }
   };
   const onPointerEnd = (e: React.PointerEvent) => {
@@ -255,28 +266,24 @@ export default function BeyondReel({
   const hi = Math.min(last, active + REACH);
   const cards = [];
   for (let i = lo; i <= hi; i++) {
-    const o = i - pos; // 0 = the middle card
+    const o = i - pos; // 0 = the card in front
     const a = Math.abs(o);
-    const side = Math.sign(o);
-    const near = Math.min(a, 1);
-    const far = Math.max(0, Math.min(a, 3) - 1);
-    // First step out is wide; further ones tuck closer, like a curved wall.
-    const x = side * (near * 82 + far * 26);
-    const rot = -side * near * 46;
-    const z = -near * 140 - far * 70;
-    const scale = 1 - near * 0.14 - far * 0.05;
-    const fade = a > 2.4 ? Math.max(0, 1 - (a - 2.4) / 1.4) : 1;
     const mid = a < 0.5;
+    const fade = a > 4.2 ? Math.max(0, 1 - (a - 4.2) / 1.2) : 1;
+    // Rotate about the middle of the circle (in front of the cards), so each card
+    // sits on the arc and turns in toward you; the front one is slightly larger.
+    const lift = 1 + 0.12 * (1 - Math.min(a, 1));
     cards.push(
       <button
         key={images[i].src}
         type="button"
         className={`br-card${mid ? " is-mid" : ""}`}
         style={{
-          transform: `translate3d(calc(-50% + ${x}%), 0, ${z}px) rotateY(${rot}deg) scale(${scale})`,
+          transformOrigin: `50% 50% ${geo.r}px`,
+          transform: `rotateY(${-o * geo.step}deg) scale(${lift})`,
           opacity: fade,
           zIndex: 100 - Math.round(a * 10),
-          filter: !mid ? `brightness(${1 - Math.min(a, 2) * 0.16})` : undefined,
+          filter: !mid ? `brightness(${1 - Math.min(a, 3) * 0.1})` : undefined,
         }}
         onClick={() => {
           if (suppressClick.current) return;
@@ -287,14 +294,7 @@ export default function BeyondReel({
         tabIndex={mid || Math.round(a) === 1 ? 0 : -1}
         aria-haspopup={mid ? "dialog" : undefined}
       >
-        <Image
-          src={images[i].src}
-          alt={images[i].alt}
-          fill
-          sizes="(max-width: 700px) 70vw, 360px"
-          className="br-img"
-          priority={i < 3}
-        />
+        <Image src={images[i].src} alt={images[i].alt} fill sizes="(max-width: 700px) 40vw, 260px" className="br-img" priority={i < 5} />
       </button>,
     );
   }
@@ -317,6 +317,7 @@ export default function BeyondReel({
         onPointerMove={onPointerMove}
         onPointerUp={onPointerEnd}
         onPointerCancel={onPointerEnd}
+        style={{ ["--pw" as string]: `${geo.w}px`, ["--ph" as string]: `${geo.h}px`, perspective: `${Math.round(geo.r * 0.9)}px` }}
       >
         <div className="br-deck">{cards}</div>
       </div>
