@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { getGalleryImages } from "@/lib/gallery";
-import MasonryGallery from "@/components/beyond-the-screen/MasonryGallery";
+import BeyondReel from "@/components/beyond-the-screen/BeyondReel";
 import NightPage from "@/components/home/NightPage";
 import DeepBand from "@/components/ds/DeepBand";
-import SectionHead, { Section } from "@/components/ds/SectionHead";
 
 export const metadata: Metadata = {
   title: "Beyond the Screen | Ramya Yerramilli",
@@ -78,14 +77,16 @@ export default function BeyondTheScreenPage() {
       </DeepBand>
 
       {sections.map((s, i) => (
-        <Section key={s.id} id={s.id} divided={i > 0}>
-          <SectionHead n={String(i + 1).padStart(2, "0")} eyebrow={s.eyebrow} title={s.title}>
-            <p>{s.description}</p>
-          </SectionHead>
-          <div className={i === 0 ? "mt-8" : "mt-10"}>
-            <MasonryGallery images={s.images} emptyLabel={s.empty} />
-          </div>
-        </Section>
+        <BeyondReel
+          key={s.id}
+          id={s.id}
+          n={String(i + 1).padStart(2, "0")}
+          eyebrow={s.eyebrow}
+          title={s.title}
+          description={s.description}
+          images={s.images}
+          empty={s.empty}
+        />
       ))}
     </NightPage>
   );
