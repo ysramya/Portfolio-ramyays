@@ -7,20 +7,11 @@ import DeepBand from "@/components/ds/DeepBand";
 export const metadata: Metadata = {
   title: "Beyond the Screen | Ramya Yerramilli",
   description:
-    "Outside of research and design, I explore creativity through digital painting, cityscapes, nature, interiors, and cooking.",
+    "Outside of research and design, I explore creativity through digital painting, cityscapes, nature, and cooking.",
 };
 
 export default function BeyondTheScreenPage() {
   const sections = [
-    {
-      id: "interiors",
-      eyebrow: "Interior design",
-      title: "Interiors",
-      description:
-        "Spaces I’ve designed and brought to life, from spatial planning to materials and execution. For me, a space is as much about how it feels as how it looks.",
-      images: getGalleryImages("interiors"),
-      empty: "Interiors coming soon.",
-    },
     {
       id: "cityscapes",
       eyebrow: "Photography",
@@ -69,7 +60,7 @@ export default function BeyondTheScreenPage() {
           <h1 className="mt-5">Beyond the Screen</h1>
           <p className="lead mt-5" style={{ maxWidth: "46em" }}>
             Outside of research and design, I explore creativity through digital painting,
-            photography (cityscapes and nature), the interiors I have designed, and cooking. These practices keep
+            photography (cityscapes and nature), and cooking. These practices keep
             me curious, observant, and grounded, qualities that continue to shape how I
             approach every project.
           </p>

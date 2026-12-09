@@ -29,7 +29,8 @@ export default function SiteCursorTrail() {
     };
   }, []);
 
-  if (!on || pathname.startsWith("/admin")) return null;
+  // The homepage has its own star cursor instead.
+  if (!on || pathname === "/" || pathname.startsWith("/admin")) return null;
 
   return (
     <div

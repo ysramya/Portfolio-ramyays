@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import AskRamya from "@/components/AskRamya";
 import Analytics from "@/components/Analytics";
 import MotionReady from "@/components/MotionReady";
-import SiteCursorTrail from "@/components/ui/site-cursor-trail";
+import StarCursor from "@/components/home/StarCursor";
 import PageRibbon from "@/components/PageRibbon";
 import NextProjectFab from "@/components/case-study/NextProjectFab";
 import "./globals.css";
@@ -72,7 +72,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <SiteCursorTrail />
+        <StarCursor />
         <AskRamya />
         <Analytics />
         <MotionReady />

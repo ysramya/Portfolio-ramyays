@@ -7,7 +7,7 @@ import { useEffect, useRef } from "react";
  * smaller twinkling layer that is only an opacity animation in CSS, so there
  * is no per-frame JS. Sized to its parent, which is the whole homepage.
  */
-function paint(canvas: HTMLCanvasElement, density: number, seed: number) {
+function paint(canvas: HTMLCanvasElement, density: number, seed: number, accent = "233,208,150") {
   const parent = canvas.parentElement;
   if (!parent) return;
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -29,7 +29,7 @@ function paint(canvas: HTMLCanvasElement, density: number, seed: number) {
     const r = 0.3 + rnd() * rnd() * 1.4;
     const warm = rnd() > 0.82;
     ctx.fillStyle = warm
-      ? `rgba(233,208,150,${0.45 + rnd() * 0.4})`
+      ? `rgba(${accent},${0.45 + rnd() * 0.4})`
       : `rgba(242,239,231,${0.3 + rnd() * 0.6})`;
     ctx.beginPath();
     ctx.arc(x, y, r, 0, Math.PI * 2);
@@ -37,21 +37,22 @@ function paint(canvas: HTMLCanvasElement, density: number, seed: number) {
   }
 }
 
-export default function StarField() {
+/** `accent`: RGB of the coloured stars (warm gold by default; a project page can pass its own). */
+export default function StarField({ accent }: { accent?: string } = {}) {
   const a = useRef<HTMLCanvasElement>(null);
   const b = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
     const draw = () => {
-      if (a.current) paint(a.current, 13000, 7);
-      if (b.current) paint(b.current, 80000, 91);
+      if (a.current) paint(a.current, 13000, 7, accent);
+      if (b.current) paint(b.current, 80000, 91, accent);
     };
     draw();
     const parent = a.current?.parentElement;
     const ro = parent ? new ResizeObserver(draw) : null;
     if (parent && ro) ro.observe(parent);
     return () => ro?.disconnect();
-  }, []);
+  }, [accent]);
 
   return (
     <div aria-hidden="true" className="night-stars">

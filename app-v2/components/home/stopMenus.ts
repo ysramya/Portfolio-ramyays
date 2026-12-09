@@ -23,14 +23,12 @@ export const menus: Record<string, StopMenu> = {
   beyond: {
     title: "Playground",
     items: [
-      { label: "Interiors", note: "Interior design", href: "/beyond-the-screen#interiors" },
       { label: "Cityscapes", note: "Photography", href: "/beyond-the-screen#cityscapes" },
       { label: "Nature", note: "Photography", href: "/beyond-the-screen#nature" },
       { label: "Cooking", note: "Food", href: "/beyond-the-screen#cooking" },
       { label: "Digital paintings", note: "Art", href: "/beyond-the-screen#paintings" },
     ],
     photos: [
-      { label: "Interiors", src: "/img/playground/interiors.jpg", href: "/beyond-the-screen#interiors", alt: "A bedroom interior design with a green bed and wood-panelled wardrobe." },
       { label: "Cityscapes", src: "/img/playground/cityscapes.jpg", href: "/beyond-the-screen#cityscapes", alt: "A skyscraper silhouetted against an orange evening sky." },
       { label: "Nature", src: "/img/playground/nature.jpg", href: "/beyond-the-screen#nature", alt: "A still lake reflecting trees and a sunset sky." },
       { label: "Cooking", src: "/img/playground/cooking.jpg", href: "/beyond-the-screen#cooking", alt: "A plated dessert of sticky rice with mango." },

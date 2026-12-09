@@ -1,8 +1,8 @@
 import DeepBand from "@/components/ds/DeepBand";
 import StarField from "@/components/home/StarField";
 import NightHero from "@/components/home/NightHero";
-import WorkFan from "@/components/home/WorkFan";
-import TentScene from "@/components/home/TentScene";
+import JourneyMap from "@/components/home/JourneyMap";
+import CampScene from "@/components/home/CampScene";
 
 /**
  * Homepage — deep-green opening, ivory body with numbered sections,
@@ -16,15 +16,15 @@ export default function Home() {
     <div className="night theme-deep" data-nav="dark">
       <StarField />
       <NightHero />
-      <WorkFan />
+      <JourneyMap />
 
 
       {/* ── Closing ──────────────────────────────────────────────── */}
       <DeepBand id="contact">
         <div className="wrap flex flex-col items-center gap-6 py-[clamp(44px,5vw,72px)] text-center">
-          <h2 style={{ fontSize: "clamp(34px, 4vw, 54px)", lineHeight: 1.08 }}>Let&rsquo;s talk.</h2>
-          <p className="lead" style={{ maxWidth: "30em" }}>
-            Email me at{" "}
+          <h2 style={{ fontSize: "clamp(34px, 4vw, 54px)", lineHeight: 1.08, maxWidth: "16em" }}>Let&rsquo;s build something amazing together.</h2>
+          <p className="lead" style={{ maxWidth: "34em" }}>
+            Have a product to shape, a problem worth solving, or a role in mind? I&rsquo;d love to hear about it. Email me at{" "}
             <a href="mailto:ys.ramya@gmail.com" className="underline underline-offset-4">ys.ramya@gmail.com</a>
             , or find me on LinkedIn.
           </p>
@@ -42,7 +42,7 @@ export default function Home() {
         </div>
       </DeepBand>
 
-      <TentScene />
+      <CampScene />
     </div>
   );
 }

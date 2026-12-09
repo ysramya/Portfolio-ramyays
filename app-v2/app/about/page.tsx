@@ -85,6 +85,11 @@ export default function AboutPage() {
               ))}
             </ul>
             <p className="meta-lc mt-8">M.S. Human-Computer Interaction · M.A. Design Management &amp; Entrepreneurship</p>
+            <p className="mt-6">
+              <a href="/resume.pdf" target="_blank" rel="noopener" className="btn">
+                Download résumé <span aria-hidden="true">&#8599;</span>
+              </a>
+            </p>
           </div>
         </div>
       </DeepBand>

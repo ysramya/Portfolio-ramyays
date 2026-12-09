@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { GREETING, SUGGESTIONS, SUGGESTION_PROMPTS } from "@/lib/askRamya";
 import { parseReply, speakable, type ShowCard } from "@/lib/askRamyaShow";
 
@@ -102,6 +103,51 @@ export default function AskRamya() {
       live = false;
     };
   }, []);
+
+  // On the homepage the portrait starts life big in the hero (#hero-portrait)
+  // and shrinks into this corner button as you scroll. The button's face is
+  // moved and scaled onto the hero's spot, then eased home; --ask-p (0 → 1)
+  // drives the rest in CSS: the circle, the gold ring, the "Ask Ramya" tag.
+  const pathname = usePathname();
+  const face = useRef<HTMLSpanElement>(null);
+  const openRef = useRef(false);
+  openRef.current = open;
+  useEffect(() => {
+    const el = face.current;
+    const root = document.documentElement;
+    if (!enabled || !el) return;
+    const slot = pathname === "/" ? document.getElementById("hero-portrait") : null;
+    if (!slot) return;
+    root.classList.add("ask-morph");
+    let raf = 0;
+    const apply = () => {
+      raf = 0;
+      const hero = slot.closest("section");
+      const range = Math.max(240, (hero?.offsetHeight ?? 800) * 0.55);
+      const p = openRef.current ? 1 : Math.min(1, Math.max(0, window.scrollY / range));
+      const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      el.style.transform = "none";
+      const home = el.getBoundingClientRect();
+      const s = slot.getBoundingClientRect();
+      const k = s.width / home.width;
+      el.style.transform = `translate(${(s.left - home.left) * (1 - e)}px, ${(s.top - home.top) * (1 - e)}px) scale(${k + (1 - k) * e})`;
+      root.style.setProperty("--ask-p", e.toFixed(3));
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(apply);
+    };
+    apply();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      root.classList.remove("ask-morph");
+      root.style.removeProperty("--ask-p");
+      el.style.transform = "";
+    };
+  }, [enabled, pathname, open]);
 
   // Detect what this browser can do, and restore the visitor's mute choice.
   useEffect(() => {
@@ -387,12 +433,13 @@ export default function AskRamya() {
         aria-expanded={open}
         aria-label={open ? "Close Ask Ramya chat" : "Open Ask Ramya chat"}
       >
-        <svg className="ask-spark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="currentColor">
-          <path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8L10 2z" />
-          <path d="M18 13l.9 2.6L21.5 16.5l-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9L18 13z" />
-        </svg>
-        Ask Ramya
-        <span className="ask-ai" aria-hidden="true">AI</span>
+        {/* The watercolor portrait is the button: it's Ramya you're asking. */}
+        <span className="ask-face" ref={face} aria-hidden="true">
+          <Image src="/img/home/ramya-watercolor-a.webp" alt="" width={1000} height={1000} sizes="400px" />
+        </span>
+        <span className="ask-bubble" aria-hidden="true">
+          Ask Ramya <span className="ask-ai">AI</span>
+        </span>
       </button>
     </>
   );

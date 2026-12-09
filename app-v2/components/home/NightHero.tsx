@@ -2,11 +2,13 @@ import Link from "next/link";
 import Image from "next/image";
 
 /**
- * First scroll: centred. Her title, two actions, a short description, three proof
- * points, scroll cue.
- * Motion (all CSS, see .hv-* in globals.css): the name rises out of a line
- * mask, the rest staggers in behind it, buttons lift on hover, and the whole
- * block eases up and fades as you scroll away from it.
+ * First scroll: who I am in one line, a short introduction, two credibility
+ * markers (DePaul crest, hackathon trophy), and the watercolor portrait with a
+ * hand-written "Hi, I'm Ramya". On scroll the portrait shrinks into the corner
+ * as the Ask Ramya button (components/AskRamya.tsx).
+ * No buttons: the journey map right below is the way in.
+ * Motion (all CSS, see .hv-* in globals.css): the title rises out of a line
+ * mask, the rest staggers in behind it.
  */
 export default function NightHero() {
   return (
@@ -14,29 +16,24 @@ export default function NightHero() {
       <div className="hv">
         <h1 id="hero-name" className="hv-name">
           <span className="sr-only">Ramya Yerramilli, </span>
-          <span className="hv-line"><span className="hv-line-in" style={{ ["--i" as string]: 1 }}>Product designer, AI experiences</span></span>
+          <span className="hv-line"><span className="hv-line-in" style={{ ["--i" as string]: 1 }}>Product Designer, Human-AI Experiences</span></span>
         </h1>
 
-        <p className="hv-cta hv-in" style={{ ["--i" as string]: 3 }}>
-          <Link href="#case-studies" className="btn hv-btn">
-            View the work <span className="hv-arrow" aria-hidden="true">↓</span>
-          </Link>
-          <Link href="/about" className="btn btn-outline hv-btn">
-            About me <span className="hv-arrow" aria-hidden="true">→</span>
-          </Link>
-        </p>
-
-        <p className="hv-tag hv-in" style={{ ["--i" as string]: 4 }}>
+        <p className="hv-tag hv-in" style={{ ["--i" as string]: 3 }}>
           <span className="hv-desc">
-            I explore how people interact with intelligent systems and translate those insights into useful,
-            intuitive products. My work spans AI experiences, enterprise tools, and complex digital workflows.
+            I explore how people interact with intelligent systems, and turn what I learn into useful, intuitive products.
           </span>
         </p>
 
-        <ul className="hv-proof hv-in" style={{ ["--i" as string]: 5 }} aria-label="Highlights">
-          <li>MS HCI, DePaul University</li>
-          <li>1st Place, Miro × Kiro Hackathon</li>
-          <li>iD Lab Shark Tank Winner</li>
+        <ul className="hv-marks hv-in" style={{ ["--i" as string]: 4 }} aria-label="Highlights">
+          <li>
+            <Image src="/img/home/depaul-a.webp" alt="" width={420} height={440} className="hv-mark-img" />
+            MS HCI, DePaul University
+          </li>
+          <li>
+            <Image src="/img/home/trophy-a.webp" alt="" width={360} height={360} className="hv-mark-img hv-mark-trophy" />
+            1st Place, Miro × Kiro Hackathon
+          </li>
         </ul>
       </div>
 
@@ -50,12 +47,16 @@ export default function NightHero() {
           <path className="hv-note-path" d="M10 -31 C 24 -30 32 -16 38 4" />
           <path className="hv-note-path" d="M31 -4 L38 5 L43 -4" />
         </svg>
-        <div className="hv-me" aria-hidden="true">
-          <Image src="/img/about/ramya-illustration.png" alt="" width={915} height={980} priority sizes="(max-width: 700px) 36vw, 290px" />
+        {/* The portrait's place in the hero. When the Ask Ramya button is on, it
+            sits exactly here at the top of the page and shrinks into the corner
+            circle as you scroll (components/AskRamya.tsx); this copy is then
+            hidden. Without the chat, this image simply stays. */}
+        <div className="hv-me" id="hero-portrait" aria-hidden="true">
+          <Image src="/img/home/ramya-watercolor-a.webp" alt="" width={1000} height={1000} priority sizes="(max-width: 700px) 36vw, 320px" />
         </div>
       </div>
 
-      <Link href="#case-studies" className="night-scroll" aria-label="Scroll to the work">
+      <Link href="#journey" className="night-scroll" aria-label="Scroll to the journey map">
         <span>Scroll to explore</span>
         <span className="night-scroll-line" aria-hidden="true" />
       </Link>

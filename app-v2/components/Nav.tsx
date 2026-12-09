@@ -20,11 +20,11 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { trackClick } from "@/lib/analyticsClient";
 
-const links = [
+const links: { href: string; label: string; external?: boolean }[] = [
   { href: "/case-studies", label: "Work" },
+  { href: "/interiors", label: "Interiors" },
+  { href: "/beyond-the-screen", label: "Playground" },
   { href: "/about", label: "About" },
-  { href: "/beyond-the-screen", label: "Beyond the Screen" },
-  { href: "/resume.pdf", label: "Resume", external: true },
 ];
 
 export default function Nav() {
