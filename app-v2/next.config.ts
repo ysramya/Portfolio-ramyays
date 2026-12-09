@@ -11,6 +11,7 @@ const nextConfig: NextConfig = {
    */
   outputFileTracingExcludes: {
     "/beyond-the-screen": ["./public/img/beyond-the-screen/**"],
+    "/interiors": ["./public/img/beyond-the-screen/**"],
   },
 
   /**
