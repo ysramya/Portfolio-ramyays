@@ -2666,8 +2666,8 @@ html.ask-morph #hero-portrait::before { opacity: calc(1 - var(--ask-p, 0) * 2); 
 .rh-sub { margin: clamp(36px, 5vw, 56px) 0 18px; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--rh-mint); }
 .rh-icon { width: 26px; height: 26px; color: var(--rh-mint); flex: none; }
 .rh-lessons { display: grid; gap: 26px; margin: 0; padding: 0; list-style: none; }
-@media (min-width: 860px) { .rh-lessons { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; }
-  .rh-lessons li { padding: 0 22px; border-left: 1px solid var(--rh-rule); } .rh-lessons li:first-child { padding-left: 0; border-left: 0; } }
+@media (min-width: 860px) { .rh-lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; max-width: 960px; }
+  .rh-lessons li { padding: 0 44px; border-left: 1px solid var(--rh-rule); } .rh-lessons li:first-child { padding-left: 0; border-left: 0; } }
 .rh-li-top { display: flex; align-items: center; gap: 10px; }
 .rh-lessons h3, .rh-outcomes h3 { margin-top: 12px; font-size: 19px; line-height: 1.3; color: var(--rh-ink); }
 .rh-lessons p, .rh-outcomes p { margin-top: 8px; font-size: 14px; line-height: 1.6; color: var(--rh-muted); }
