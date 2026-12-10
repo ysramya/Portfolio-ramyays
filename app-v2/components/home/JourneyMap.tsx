@@ -92,7 +92,7 @@ export default function JourneyMap() {
         <p className="jm-sub">Every stop is a piece of my work and story. Start at the trailhead and climb to the summit: what I&rsquo;m reaching for next.</p>
       </header>
 
-      <div className="jm-stage" data-reveal>
+      <div className="jm-stage">
         <div className="jm-map">
           <Image
             src="/img/home/journey-map-a.webp"

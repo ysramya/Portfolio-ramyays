@@ -2390,7 +2390,9 @@ body:has(.night) footer .logo-on-dark { display: inline-block; }
 .jm-spot:focus-visible { outline: 2px dashed rgba(245,235,211,.8); outline-offset: 2px; }
 
 /* Beacon: a small gold pulse that says "this can be clicked". */
-.jm-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #e2b552; box-shadow: 0 0 0 0 rgba(226,181,82,.6); pointer-events: none; }
+.jm-dot { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #e2b552; pointer-events: none; }
+/* The pulse ring animates only transform and opacity, so it never repaints the painting. */
+.jm-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #e2b552; opacity: 0; z-index: -1; }
 .jm-spot:hover .jm-dot, .jm-spot:focus-visible .jm-dot { background: #fff3cf; }
 
 
@@ -2405,10 +2407,10 @@ body:has(.night) footer .logo-on-dark { display: inline-block; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .jm-dot { animation: jm-pulse 2.6s ease-out infinite; }
+  .jm-dot::after { animation: jm-pulse 2.6s ease-out infinite; animation-delay: inherit; }
   .jm-fire { animation: jm-fire 2.2s ease-in-out infinite; }
   .jm-sparkle { animation: jm-twinkle 3.4s ease-in-out infinite; }
-  @keyframes jm-pulse { 0% { box-shadow: 0 0 0 0 rgba(226,181,82,.6); } 70%, 100% { box-shadow: 0 0 0 12px rgba(226,181,82,0); } }
+  @keyframes jm-pulse { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(3); opacity: 0; } }
   @keyframes jm-fire { 50% { opacity: .55; transform: scale(.92); } }
   @keyframes jm-twinkle { 50% { opacity: 1; } }
 }
@@ -2894,3 +2896,17 @@ html.ask-morph #hero-portrait::before { opacity: calc(1 - var(--ask-p, 0) * 2); 
   .jm-at-playground .jm-glimpse { left: -24cqw; top: 23cqw; }
   .jm-at-next .jm-glimpse { left: -50cqw; top: 52cqw; }
 }
+
+/* ── Journey map motion ─────────────────────────────────────────────────── */
+/* The painting gets its own layer, so the twinkles and glows above it don't repaint it. */
+.jm-img { transform: translateZ(0); }
+.jm { position: relative; z-index: 1; }
+.jm:has(.jm-stop:hover, .jm-stop:focus-within) { z-index: 25; }
+/* The map eases into place in step with the scroll itself, so it can't stutter or fire late. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .jm-stage .jm-map { animation: jm-arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+    @keyframes jm-arrive { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(.94); } to { opacity: 1; transform: none; } }
+  }
+}
+.jm-glimpse { transition-timing-function: cubic-bezier(.16, 1, .3, 1); }

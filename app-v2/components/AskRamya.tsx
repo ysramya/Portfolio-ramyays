@@ -120,12 +120,17 @@ export default function AskRamya() {
     if (!slot) return;
     root.classList.add("ask-morph");
     let raf = 0;
+    // Once the portrait has landed in the corner there is nothing left to move,
+    // so skip the layout reads and style writes for the rest of the scroll.
+    let landed = false;
     const apply = () => {
       raf = 0;
       const hero = slot.closest("section");
       const range = Math.max(240, (hero?.offsetHeight ?? 800) * 0.55);
       const p = openRef.current ? 1 : Math.min(1, Math.max(0, window.scrollY / range));
       const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      if (e === 1 && landed) return;
+      landed = e === 1;
       el.style.transform = "none";
       const home = el.getBoundingClientRect();
       const s = slot.getBoundingClientRect();
@@ -138,11 +143,15 @@ export default function AskRamya() {
     };
     apply();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    const onResize = () => {
+      landed = false;
+      onScroll();
+    };
+    window.addEventListener("resize", onResize);
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
       root.classList.remove("ask-morph");
       root.style.removeProperty("--ask-p");
       el.style.transform = "";
