@@ -57,7 +57,7 @@ function ChapterHead({ n, label, title, children }: { n: string; label: string; 
 /** A real screen or slide, shown whole, click to zoom. */
 function Shot({ src, w, h, alt, cap, max, priority = false, frame = true }: { src: string; w: number; h: number; alt: string; cap?: ReactNode; max?: number; priority?: boolean; frame?: boolean }) {
   return (
-    <figure className={`rh-fig ${frame ? "rh-frame" : ""}`} data-reveal style={max ? { maxWidth: max, marginInline: "auto" } : undefined}>
+    <figure className={`rh-fig ${frame ? "rh-frame" : ""}`} data-reveal style={max ? { maxWidth: max } : undefined}>
       <Image src={src} width={w} height={h} alt={alt} quality={90} priority={priority} sizes={`(max-width: ${max ?? 1200}px) 94vw, ${max ?? 1200}px`} className="cs-shot rh-img" />
       {cap && <figcaption className="rh-cap">{cap}</figcaption>}
     </figure>
@@ -230,7 +230,7 @@ export default function RaahiPage() {
               ))}
             </div>
 
-            <Shot src={`${DOC}/heard-to-designed.webp`} w={1200} h={700} max={1000} alt="From what we heard to what we designed: survey evidence (78.9% preferred on-screen identification, 47.4% wanted an explanation, 63.2% unsure about trusting an AI tool) led to making detection visible, explaining the reasoning and building in transparency, which became the detection panel, issue categories with a design trust score, and suggestions with export." cap="What we heard, what it suggested, and what the prototype includes." />
+            <Shot src={`${DOC}/heard-to-designed.webp`} w={1200} h={700} alt="From what we heard to what we designed: survey evidence (78.9% preferred on-screen identification, 47.4% wanted an explanation, 63.2% unsure about trusting an AI tool) led to making detection visible, explaining the reasoning and building in transparency, which became the detection panel, issue categories with a design trust score, and suggestions with export." cap="What we heard, what it suggested, and what the prototype includes." />
 
             <div className="rh-flowhead" data-reveal>
               {["Detect", "Classify", "Document", "Discuss"].map((t, k, a) => (
