@@ -3,10 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import NightPage from "@/components/home/NightPage";
 import ChapterTrail, { type Chapter } from "@/components/case-study/ChapterTrail";
-import ShotExplorer, { type ExplorerItem } from "@/components/case-study/ShotExplorer";
 import ZoomShots from "@/components/case-study/ZoomShots";
 import { projects } from "@/lib/projects";
-import { AnnotatedDashboard, ApproachSteps, DesignFacts, Flow, NeedsMap, Team, Usage, Workflow } from "./Visuals";
+import { VFlow, Workflow } from "./Visuals";
 
 /**
  * Mainstreet Advisors PM Dashboard, in five sections: Overview, Challenge,
@@ -26,9 +25,9 @@ import { AnnotatedDashboard, ApproachSteps, DesignFacts, Flow, NeedsMap, Team, U
  */
 
 export const metadata: Metadata = {
-  title: "Mainstreet Advisors PM Dashboard | Ramya Yerramilli",
+  title: "Mainstreet Advisors Portfolio Dashboard | Ramya Yerramilli",
   description:
-    "A Power BI dashboard that brought portfolio performance, client relationships and annual target information into one consolidated view for Portfolio Managers.",
+    "A Power BI dashboard that made complex portfolio performance easier for Portfolio Managers to review, understand and act on.",
 };
 
 const chapters: Chapter[] = [
@@ -39,29 +38,52 @@ const chapters: Chapter[] = [
   { id: "impact", label: "Impact" },
 ];
 
-const DASH_ALT =
-  "The Power BI dashboard: four headline measures, share of wallet, relationship trend, revenue by client tier and the client table. Client names and the Portfolio Manager’s name are redacted.";
-
 const meta = [
-  ["Role", "UX Design and Data Analyst Intern"],
-  ["Timeline", "8 weeks"],
-  ["Tools", "Power BI · Excel · DAX"],
-  ["Scope", "6 personalized PM dashboards"],
-  ["Business context", "$1.2B+ assets under advisement"],
+  ["Role", "UX Design & Data Analyst Intern"],
+  ["Duration", "8 weeks"],
+  ["Team", "2 UX design interns, software engineer, Operations, leadership"],
+  ["Platform", "Power BI"],
+  ["Tools", "Excel · Power BI · DAX · Figma · UX Pilot"],
+  ["Context", "$1.2B+ assets under advisement"],
+  ["Deliverables", "Six personalized PM dashboards"],
 ];
 
-const explorer: ExplorerItem[] = [
-  { id: "metrics", label: "Four core KPIs", src: "/img/mainstreet/crops/metrics.jpg", w: 1182, h: 100, alt: "Four core measures at the top of the dashboard: Total AUA, ARR, number of clients and current accounts." },
-  { id: "trend", label: "Relationship trend", src: "/img/mainstreet/crops/trend.jpg", w: 545, h: 235, alt: "Area chart titled Relationship Trend over the years, with a client filter and a year range." },
-  { id: "wallet", label: "Share of wallet", src: "/img/mainstreet/crops/wallet.jpg", w: 285, h: 230, alt: "Pie chart titled Share of Wallet comparing Mainstreet’s AUA with the client’s total market value." },
-  { id: "tiers", label: "Client tiers", src: "/img/mainstreet/crops/revenue.jpg", w: 295, h: 245, alt: "Bar chart titled Revenue by Client Tier for tiers A to D." },
+const questions = [
+  "Assets under management",
+  "Progress against annual targets",
+  "Relationships growing or declining",
+  "AUA vs client market value",
+  "Revenue across client tiers",
+  "Clients needing attention",
 ];
 
-const delivered = [
-  ["6", "personalized PM dashboards delivered"],
-  ["4", "core KPIs consolidated at the top"],
-  ["Weekly", "used mainly in Monday portfolio reviews"],
-  ["$1.2B+", "assets under advisement at Mainstreet"],
+const before = [
+  { t: "Excel workbooks", d: "Client and account data spread across many sheets." },
+  { t: "Manual work", d: "Find the records, compare the numbers, interpret them in context." },
+  { t: "Quarterly portfolio review", d: "The overall picture is pieced together by hand." },
+];
+
+const hierarchy = [
+  { t: "Portfolio overview", d: "Four headline numbers: AUA, ARR, clients and current accounts." },
+  { t: "Relationship movement", d: "How client relationships changed across reporting years." },
+  { t: "Share of wallet", d: "Mainstreet’s AUA against the client’s total market value." },
+  { t: "Revenue segmentation", d: "Revenue across client tiers A to D." },
+  { t: "Institution detail", d: "Individual institutions, for investigating specific changes." },
+];
+
+const steps = [
+  ["Discovery", "Informal conversations with 2 to 3 PMs about how they used their reports."],
+  ["Information architecture", "From portfolio overview down to institution detail."],
+  ["Data modelling", "Cleaning, relationships and DAX measures on the Excel and CRM data."],
+  ["Dashboard design", "KPI visibility, number formats and chart readability."],
+];
+
+const solutionParts = [
+  ["Portfolio snapshot", "Total AUA, ARR, clients and current accounts."],
+  ["Relationship movement", "A trend across reporting years."],
+  ["Share of wallet", "Mainstreet’s AUA against the client’s market value."],
+  ["Revenue by client tier", "Tiers A to D, side by side."],
+  ["Institution detail", "A table for investigating individual changes."],
 ];
 
 /* Label on the left, headline on the right, a hairline above. */
@@ -74,7 +96,9 @@ function Head({ n, label, title }: { n: string; label: string; title: string }) 
   );
 }
 
-const lede = "mt-4 max-w-[36rem] text-[var(--body)] lg:ml-[232px]";
+const card = "flex flex-col gap-2 border-t border-[var(--rule)] pt-4";
+const serif = { fontFamily: "var(--font-prata), serif" };
+const cap = "mt-2.5 text-[13px] tracking-wide text-[var(--muted)]";
 
 export default function MainstreetPage() {
   const idx = projects.findIndex((p) => p.slug === "mainstreet");
@@ -88,23 +112,19 @@ export default function MainstreetPage() {
 
       <div className="cs-with-rail ms-page">
         <div className="wrap">
-          {/* 01 · Overview */}
+          {/* Hero + 01 · Overview */}
           <section id="overview" className="cs-section !pt-[calc(var(--nav-h)+clamp(28px,4vw,56px))]" aria-labelledby="ms-title">
             <div data-reveal className="max-w-[48rem]">
               <p className="eyebrow eyebrow-rule">Case study · Mainstreet Advisors</p>
               <h1 id="ms-title" className="mt-7" style={{ fontSize: "clamp(38px, 4.8vw, 64px)" }}>
-                Mainstreet Advisors PM Dashboard
+                Portfolio Management Dashboard
               </h1>
-              <p className="mt-6 text-[clamp(20px,2.2vw,28px)] leading-snug text-[var(--ink)]" style={{ fontFamily: "var(--font-prata), serif" }}>
-                Making portfolio performance easier to review and act on.
-              </p>
-              <p className="mt-5 max-w-[40rem] text-[var(--body)]">
-                I worked on a Power BI dashboard that brought portfolio performance, client relationships and annual target
-                information into one consolidated view for Portfolio Managers.
+              <p className="mt-6 text-[clamp(20px,2.2vw,28px)] leading-snug text-[var(--ink)]" style={serif}>
+                Making complex portfolio performance easier to review, understand and act on.
               </p>
             </div>
 
-            <dl data-reveal className="cs-glass mt-10 grid grid-cols-2 gap-x-8 gap-y-6 p-6 sm:grid-cols-3 lg:grid-cols-5">
+            <dl data-reveal className="mt-10 grid grid-cols-2 gap-x-8 gap-y-6 border-t border-[var(--rule)] pt-6 sm:grid-cols-3 lg:grid-cols-4">
               {meta.map(([k, v]) => (
                 <div key={k}>
                   <dt className="meta">{k}</dt>
@@ -114,101 +134,129 @@ export default function MainstreetPage() {
             </dl>
 
             <figure className="cs-stage mt-[clamp(32px,4vw,56px)]">
-              <Image src="/img/mainstreet/dashboard.jpg" width={1182} height={665} alt={DASH_ALT} priority sizes="(max-width: 1100px) 94vw, 1100px" className="cs-shot" />
+              <Image src="/img/mainstreet/pitch/dashboard.jpg" width={2604} height={1470} alt="The PM dashboard: four KPIs, share of wallet, relationship trend, revenue by client tier and an institution table." priority sizes="(max-width: 1100px) 94vw, 1100px" className="cs-shot" />
             </figure>
-            <p className="mt-3 text-[13px] text-[var(--muted)]">The delivered Power BI dashboard. Client names and the Portfolio Manager’s name are redacted.</p>
+            <p className={cap}>The PM dashboard, shown with synthetic data.</p>
+
+            <div className="mt-[clamp(48px,6vw,88px)]">
+              <Head n="01" label="Overview" title="Six Portfolio Managers. One clearer view of the business." />
+              <p data-reveal className="mt-6 max-w-[40rem] text-[var(--body)] lg:ml-[232px]">
+                I designed and built a Power BI dashboard for Mainstreet Advisors, bringing portfolio performance, client
+                relationships, revenue and annual targets into one personalized view for its six Portfolio Managers. This made it
+                easier to review portfolio performance without piecing together information across multiple Excel workbooks and CRM records.
+              </p>
+            </div>
           </section>
 
           {/* 02 · Challenge */}
           <section id="challenge" className="cs-section">
-            <Head n="01" label="Challenge" title="The data existed. Understanding the portfolio took too much manual effort." />
-            <p data-reveal className={lede}>
-              Large Excel workbooks held extensive client and account data. Summary figures existed, but the overall picture had to be pieced together.
-            </p>
+            <Head n="02" label="The challenge" title="The information was there. Finding it was the hard part." />
+            <div data-reveal className="mt-6 max-w-[40rem] space-y-4 text-[var(--body)] lg:ml-[232px]">
+              <p>Portfolio Managers worked with large Excel workbooks containing extensive client and account information. Understanding how their portfolios were performing meant navigating detailed records, cross-checking figures and interpreting the numbers before they could identify what needed attention.</p>
+              <p>The challenge was to make those same numbers easier to find, compare and understand without changing the existing workflow.</p>
+            </div>
 
             <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10">
-              <Flow label="Before the dashboard" steps={["Large Excel workbooks", "Navigate client and account rows", "Piece metrics together", "Understand the portfolio"]} />
+              <div data-reveal>
+                <p className="meta mb-4">What quarterly reviews needed to answer</p>
+                <ol className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {questions.map((q, i) => (
+                    <li key={q} className="flex gap-3 border-t border-[var(--rule)] pt-3 text-[15px] text-[var(--ink)]">
+                      <span className="text-[#e8b870]" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>{q}
+                    </li>
+                  ))}
+                </ol>
+              </div>
 
               <figure>
-                <Image src="/img/mainstreet/pm-data-excel.webp" width={1774} height={887} alt="A sample Excel workbook, Mainstreet_PM_Data.xlsx, with columns for client ID, tier, market value, Mainstreet AUA, wallet share, run rate and number of accounts. It is illustrative, synthetic data." sizes="(max-width: 1100px) 94vw, 1100px" className="cs-shot" />
-                <figcaption className="mt-2.5 text-[13px] tracking-wide text-[var(--muted)]">
-                  Illustrative sample of the client and portfolio data PMs kept in Excel. Synthetic data, not an original Mainstreet workbook.
-                </figcaption>
+                <Image src="/img/mainstreet/pitch/excel.jpg" width={2604} height={1302} alt="An illustrative Excel workbook, Mainstreet_PM_Data.xlsx, with client ID, tier, market value, Mainstreet AUA, wallet share, run rate and accounts columns." sizes="(max-width: 1100px) 94vw, 1100px" className="cs-shot" />
+                <figcaption className={cap}>Illustrative Excel data structure. Synthetic data.</figcaption>
               </figure>
 
-              <Flow label="What weekly reviews needed" steps={["Overall portfolio position", "Client relationship performance", "Progress toward annual targets"]} />
-
-              <NeedsMap />
-
-              <div data-reveal className="cs-glass cs-glass-gold max-w-[44rem] p-6 sm:p-8">
-                <p className="meta">Key insight</p>
-                <p className="mt-3 text-[clamp(20px,2.2vw,26px)] leading-snug text-[var(--ink)]" style={{ fontFamily: "var(--font-prata), serif" }}>
-                  The problem was not missing data. It was the effort required to navigate, compare and interpret that information.
-                </p>
-                <blockquote className="mt-6 border-l-2 border-[#e8b870] pl-4 text-[16px] leading-relaxed text-[var(--body)]">
-                  “I need a clear view of my portfolio performance, client relationships and progress toward annual targets so I can
-                  decide where to focus next.”
-                  <footer className="meta-lc mt-3">Synthesized PM insight — composite paraphrase, not a verbatim quotation.</footer>
-                </blockquote>
-              </div>
+              <VFlow label="Before the dashboard" steps={before} />
             </div>
           </section>
 
           {/* 03 · Approach */}
           <section id="approach" className="cs-section">
-            <Head n="02" label="Approach" title="Start from what Portfolio Managers need to see, and build on the tools they already use." />
+            <Head n="03" label="The approach" title="I started by understanding what Portfolio Managers needed to see." />
+            <div data-reveal className="mt-6 max-w-[40rem] space-y-4 text-[var(--body)] lg:ml-[232px]">
+              <p>I spoke informally with 2 to 3 Portfolio Managers to understand how they used their existing reports and which numbers mattered most during quarterly reviews.</p>
+              <p>From there, I organized the dashboard around the questions they needed to answer: portfolio health, relationship movement, share of wallet, revenue distribution and client-level performance.</p>
+            </div>
 
             <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10">
-              <ApproachSteps />
-              <Team />
-              <Workflow />
+              <ol data-reveal className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {steps.map(([t, d], i) => (
+                  <li key={t} className={card}>
+                    <p className="meta">{String(i + 1).padStart(2, "0")}</p>
+                    <p className="text-[18px] leading-tight text-[var(--ink)]" style={serif}>{t}</p>
+                    <p className="text-[14px] leading-snug text-[var(--body)]">{d}</p>
+                  </li>
+                ))}
+              </ol>
+
+              <VFlow label="Information hierarchy, from overview to detail" steps={hierarchy} />
+
               <figure>
-                <Image src="/img/mainstreet/iterations.png" width={1600} height={1200} sizes="(max-width: 768px) 94vw, 640px" alt="A printed mid-project version of the dashboard, marked up by hand with review notes. Client details are redacted." className="cs-shot mx-auto md:mx-0" style={{ maxWidth: 640 }} />
-                <figcaption className="mt-2.5 text-[13px] tracking-wide text-[var(--muted)]">A printed version of the dashboard, marked up by hand during the project. Client details redacted.</figcaption>
+                <Image src="/img/mainstreet/pitch/architecture.jpg" width={2604} height={1466} alt="Information architecture: Excel, CRM and custodian data silos feeding a Mainstreet dashboard organized into portfolio overview, performance, client view and action centre, with four design principles." sizes="(max-width: 1100px) 94vw, 1100px" className="cs-shot" />
+                <figcaption className={cap}>Information architecture: how scattered data sources were organized into one PM view.</figcaption>
+              </figure>
+
+              <Workflow />
+
+              <figure>
+                <Image src="/img/mainstreet/pitch/printout.jpg" width={2604} height={1952} alt="A dashboard iteration shown to leadership, with requested changes marked up by hand on the page. Client details are redacted." sizes="(max-width: 768px) 94vw, 640px" className="cs-shot mx-auto md:mx-0" style={{ maxWidth: 640 }} />
+                <figcaption className={cap}>One of the iterations shown to leadership, with the requested changes marked up on the page.</figcaption>
               </figure>
             </div>
           </section>
 
           {/* 04 · Solution */}
           <section id="solution" className="cs-section">
-            <Head n="03" label="Solution" title="One dashboard that brings the portfolio together." />
-            <p data-reveal className={lede}>A personalized Power BI dashboard for each Portfolio Manager.</p>
+            <Head n="04" label="The solution" title="One dashboard, from portfolio overview to individual accounts." />
+            <div data-reveal className="mt-6 max-w-[40rem] space-y-4 text-[var(--body)] lg:ml-[232px]">
+              <p>I built the dashboard in Power BI, prioritizing four headline KPIs before moving into relationship trends, share of wallet, revenue by client tier and institution-level details.</p>
+              <p>To support this, I worked with the existing Excel and CRM data, structured the reporting model and used DAX measures to power the visualizations. Portfolio Managers continued updating their Excel files and could refresh their personalized dashboards in Power BI when the source data changed.</p>
+              <p>Six personalized dashboard views were delivered, each reflecting an individual manager’s portfolio.</p>
+            </div>
 
             <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-10">
-              <AnnotatedDashboard alt={DASH_ALT} />
-              <ShotExplorer items={explorer} />
               <figure>
-                <div className="overflow-x-auto" tabIndex={0} aria-label="Client details, scrolls sideways on small screens">
-                  <Image src="/img/mainstreet/crops/table.jpg" width={1120} height={235} alt="Client table with institution, state, bank assets, current accounts, current AUA, growth, run rate and 2025 estimate columns. Institution names are redacted." sizes="(max-width: 1100px) 94vw, 1100px" className="cs-shot" style={{ maxWidth: 1568, minWidth: 680 }} />
-                </div>
-                <figcaption className="mt-2.5 text-[13px] tracking-wide text-[var(--muted)]">Client details</figcaption>
+                <Image src="/img/mainstreet/pitch/annotated.jpg" width={2604} height={1466} alt="The dashboard annotated: 01 portfolio KPIs, 02 relationship trend, 03 share of wallet, 04 revenue by client tier, 05 institution-level detail, 06 reporting date." sizes="(max-width: 1100px) 94vw, 1100px" className="cs-shot" />
+                <figcaption className={cap}>The dashboard, annotated: what each area shows.</figcaption>
               </figure>
-              <DesignFacts />
+
+              <ol data-reveal className="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-3">
+                {solutionParts.map(([t, d], i) => (
+                  <li key={t} className={card}>
+                    <p className="meta">{String(i + 1).padStart(2, "0")}</p>
+                    <p className="text-[18px] leading-tight text-[var(--ink)]" style={serif}>{t}</p>
+                    <p className="text-[14px] leading-snug text-[var(--body)]">{d}</p>
+                  </li>
+                ))}
+              </ol>
+
+              <div data-reveal className="grid gap-4 md:grid-cols-2">
+                <div className={card}>
+                  <p className="text-[18px] leading-tight text-[var(--ink)]" style={serif}>Excel stays the source</p>
+                  <p className="text-[14px] leading-snug text-[var(--body)]">PMs keep maintaining their workbook, open the dashboard and select Refresh.</p>
+                </div>
+                <div className={card}>
+                  <p className="text-[18px] leading-tight text-[var(--ink)]" style={serif}>Personalized delivery</p>
+                  <p className="text-[14px] leading-snug text-[var(--body)]">Six dashboards, each scoped to one manager’s book of business.</p>
+                </div>
+              </div>
             </div>
           </section>
 
           {/* 05 · Impact */}
           <section id="impact" className="cs-section">
-            <Head n="04" label="Impact" title="A clearer view for weekly reviews and annual planning." />
-            <p data-reveal className={lede}>
-              Easier to access, interpret and use, supporting better-informed weekly reviews and planning.
-            </p>
-
-            <div className="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8">
-              <dl data-reveal className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                {delivered.map(([v, l]) => (
-                  <div key={l} className="cs-glass p-4 sm:p-5">
-                    <dt className="cs-metric !text-[clamp(28px,4vw,48px)] !text-[#e8b870]">{v}</dt>
-                    <dd className="mt-2 text-[13px] text-[var(--body)] sm:text-[14px]">{l}</dd>
-                  </div>
-                ))}
-              </dl>
-
-              <Usage />
-
-              <p data-reveal className="max-w-[40rem] text-[13px] leading-relaxed text-[var(--muted)]">
-                No time saving, productivity gain, revenue change or adoption rate was measured, so none is claimed here.
-              </p>
+            <Head n="05" label="Impact" title="Less time finding information. More clarity during portfolio reviews." />
+            <div data-reveal className="mt-6 max-w-[40rem] space-y-4 text-[var(--body)] lg:ml-[232px]">
+              <p>The project delivered six personalized dashboards with four consolidated headline KPIs, giving Portfolio Managers a consistent way to review portfolio performance during their quarterly meetings.</p>
+              <p>They could move from an overall portfolio snapshot to historical trends and individual institution details without navigating multiple spreadsheets.</p>
+              <p>The project also gave me hands-on experience working across stakeholder requirements, financial data, information architecture and Power BI implementation.</p>
             </div>
 
             <nav aria-label="Project navigation" className="mt-12 flex flex-wrap items-center justify-between gap-4 pt-8" style={{ borderTop: "1px solid var(--rule)" }}>
