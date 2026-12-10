@@ -26,6 +26,9 @@ const visitors = new Map<string, number[]>();
 let day = new Date().toISOString().slice(0, 10);
 let dayCount = 0;
 
+/** The Gemini key. Vercel has it saved as Gemini_API_Key, and names are case-sensitive. */
+const apiKey = () => process.env.GEMINI_API_KEY || process.env.Gemini_API_Key;
+
 type Turn = { role: "user" | "assistant"; content: string };
 
 const EMAIL = "ys.ramya@gmail.com";
@@ -70,11 +73,11 @@ function parseTurns(body: unknown): Turn[] | null {
 
 /** Lets the page ask whether the assistant is switched on, so the chat button only shows when it can answer. */
 export async function GET() {
-  return Response.json({ enabled: Boolean(process.env.GEMINI_API_KEY) });
+  return Response.json({ enabled: Boolean(apiKey()) });
 }
 
 export async function POST(request: Request) {
-  const key = process.env.GEMINI_API_KEY;
+  const key = apiKey();
   if (!key) {
     return reply(`The assistant isn't switched on yet. You can email Ramya at ${EMAIL} in the meantime.`, 503);
   }
