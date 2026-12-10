@@ -4,7 +4,6 @@ import AboutPortrait from "./AboutPortrait";
 import NightPage from "@/components/home/NightPage";
 import DeepBand from "@/components/ds/DeepBand";
 import SectionHead, { Section } from "@/components/ds/SectionHead";
-import TrekMap from "@/components/home/TrekMap";
 import InterestTags from "@/components/about/InterestTags";
 
 export const metadata: Metadata = {
@@ -140,8 +139,6 @@ export default function AboutPage() {
         </div>
       </Section>
 
-      {/* The trail map: the explorer's way around the site */}
-      <TrekMap />
 
       {/* Closing — Beyond the Screen */}
       <DeepBand>

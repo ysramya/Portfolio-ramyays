@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import Glimpse from "./Glimpse";
+import MapTapPreview from "./MapTapPreview";
 
 /**
  * The illustrated journey map: the homepage's main way in.
@@ -12,8 +13,7 @@ import Glimpse from "./Glimpse";
  * sheet, the About card, the Playground polaroids, contact options). A gold beacon on each sign
  * hints that it can be clicked. Small touches keep the scene alive: stars
  * twinkle and the campfire glows. The painting's edges fade into the night sky
- * of the page, so it reads as part of the scene rather than a picture on it. Below the map on phones, the same five stops
- * repeat as large parchment buttons, since the painted labels get small.
+ * of the page, so it reads as part of the scene rather than a picture on it.
  *
  * Positions are percentages of the painting, so the layer scales with it.
  */
@@ -85,6 +85,7 @@ const sparkles = [
 export default function JourneyMap() {
   return (
     <section id="journey" className="jm wrap" aria-labelledby="jm-h" style={{ scrollMarginTop: "var(--nav-h)" }}>
+      <MapTapPreview />
       <header className="jm-head">
         <p className="eyebrow eyebrow-rule">Explore the map</p>
         <h2 id="jm-h" className="jm-title">The Trail So Far</h2>
@@ -161,17 +162,6 @@ export default function JourneyMap() {
 
       </div>
 
-      {/* Phones: the painted labels get small, so the stops repeat as large signboards. */}
-      <ul className="jm-chips" aria-label="Destinations">
-        {stops.map((s) => (
-          <li key={s.id}>
-            <Link href={s.href} className="jm-chip">
-              <span className="jm-chip-t">{s.label}</span>
-              <span className="jm-chip-d">{s.blurb}</span>
-            </Link>
-          </li>
-        ))}
-      </ul>
     </section>
   );
 }
