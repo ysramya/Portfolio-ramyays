@@ -100,7 +100,7 @@ export default function JourneyMap() {
             width={W}
             height={H}
             priority
-            sizes="(max-width: 1240px) 96vw, 1200px"
+            sizes="100vw"
             className="jm-img"
           />
 

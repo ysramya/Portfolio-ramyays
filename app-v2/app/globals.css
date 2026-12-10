@@ -2362,7 +2362,10 @@ body:has(.night) footer .logo-on-dark { display: inline-block; }
 .jm { padding-block: clamp(28px, 5vw, 64px) clamp(40px, 6vw, 88px); }
 .jm-head { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .jm-title { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; }
-.jm-stage { position: relative; margin: clamp(18px, 3vw, 34px) auto 0; max-width: 1200px; }
+/* The map runs edge to edge on every screen, breaking out of the page column. */
+.jm-stage { position: relative; width: 100vw; margin: clamp(18px, 3vw, 34px) calc(50% - 50vw) 0; overflow-x: clip; }
+/* The painting has a blank margin on each side, so it is drawn a little wider than the screen. */
+.jm-stage .jm-map { width: 112%; margin-left: -6%; }
 .jm-map { position: relative; }
 /* Fade the painting's torn edges and sky into the page's own night sky. */
 /* The sky fades into the page; the "What's next?" sign near the top stays whole. */
@@ -2371,7 +2374,7 @@ body:has(.night) footer .logo-on-dark { display: inline-block; }
   --k2: radial-gradient(14% 11% at 43.5% 29%, #000 55%, transparent 100%);   /* About me */
   --k3: radial-gradient(12% 11% at 25% 37.5%, #000 55%, transparent 100%);   /* Work */
   --fadeY: linear-gradient(to bottom, transparent 0, rgba(0,0,0,.35) 14%, #000 42%, #000 70%, transparent 98%);
-  --fadeX: linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%);
+  --fadeX: linear-gradient(to right, transparent 0, #000 5%, #000 95%, transparent 100%);
   -webkit-mask-image: var(--k1), var(--k2), var(--k3), var(--fadeY), var(--fadeX);
   -webkit-mask-composite: source-over, source-over, source-over, source-in;
   mask-image: var(--k1), var(--k2), var(--k3), var(--fadeY), var(--fadeX);
@@ -2523,7 +2526,7 @@ html.ask-morph #hero-portrait::before { opacity: calc(1 - var(--ask-p, 0) * 2); 
   font-family: var(--font-hand), "Caveat", cursive; font-size: clamp(17px, 3cqw, 34px); line-height: 1; color: #f3d27a; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
 .jm-note-arrow { width: 2.2em; height: auto; flex: none; }
 .jm-note-start { translate: 0 -50%; }
-.jm-note-summit { translate: 0 -50%; }
+.jm-note-summit { translate: -60% 90%; }
 
 
 
@@ -2874,10 +2877,9 @@ html.ask-morph #hero-portrait::before { opacity: calc(1 - var(--ask-p, 0) * 2); 
 .ap-bars i { display: block; height: 10px; border-radius: 99px; } .ap-bars i:nth-child(1) { width: 64px; background: var(--amber); } .ap-bars i:nth-child(2) { width: 52px; background: var(--slate); } .ap-bars i:nth-child(3) { width: 40px; background: var(--fog); }
 @media (prefers-reduced-motion: reduce) { .ap-btn { transition: none; } .ap-btn:hover { transform: none; } }
 
-/* Phones: the map is the only way in, so it runs edge to edge, and the summit note stays on screen. */
+/* Phones: keep the summit note on screen. */
 @media (max-width: 640px) {
-  .jm-stage { width: 100vw; margin-inline: calc(50% - 50vw); }
-  .jm-note-summit { translate: -45% 90%; }
+  .jm-note-summit { translate: -70% 90%; }
 }
 
 /* Phones: the same glimpses as desktop, opened by a tap and shown just under the map at a readable size. */
@@ -2886,9 +2888,9 @@ html.ask-morph #hero-portrait::before { opacity: calc(1 - var(--ask-p, 0) * 2); 
   .jm:has(.jm-stop.is-open) { z-index: 25; }
   .jm-stop.is-open { z-index: 10; }
   .jm-stop.is-open .jm-glimpse { opacity: 1; visibility: visible; transform: none; transition: opacity .2s ease, transform .2s ease, visibility 0s; }
-  .jm-stop .jm-glimpse { width: 86cqw; font-size: 13px; right: auto; bottom: auto; translate: none; }
-  .jm-at-work .jm-glimpse { left: -5.75cqw; top: 37cqw; }
-  .jm-at-about .jm-glimpse { left: -31cqw; top: 42cqw; }
-  .jm-at-playground .jm-glimpse { left: -29cqw; top: 23cqw; }
-  .jm-at-next .jm-glimpse { left: -55cqw; top: 52cqw; }
+  .jm-stop .jm-glimpse { width: 76cqw; font-size: 13px; right: auto; bottom: auto; translate: none; }
+  .jm-at-work .jm-glimpse { left: -.75cqw; top: 37cqw; }
+  .jm-at-about .jm-glimpse { left: -26cqw; top: 42cqw; }
+  .jm-at-playground .jm-glimpse { left: -24cqw; top: 23cqw; }
+  .jm-at-next .jm-glimpse { left: -50cqw; top: 52cqw; }
 }
