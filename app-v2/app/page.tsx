@@ -3,6 +3,7 @@ import StarField from "@/components/home/StarField";
 import NightHero from "@/components/home/NightHero";
 import JourneyMap from "@/components/home/JourneyMap";
 import CampScene from "@/components/home/CampScene";
+import SlowScroll from "@/components/home/SlowScroll";
 
 /**
  * Homepage — deep-green opening, ivory body with numbered sections,
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <div className="night theme-deep" data-nav="dark">
       <StarField />
+      <SlowScroll />
       <NightHero />
       <JourneyMap />
 

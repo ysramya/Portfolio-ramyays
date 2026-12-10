@@ -2905,8 +2905,8 @@ html.ask-morph #hero-portrait::before { opacity: calc(1 - var(--ask-p, 0) * 2); 
 /* The map eases into place in step with the scroll itself, so it can't stutter or fire late. */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .jm-stage .jm-map { animation: jm-arrive linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
-    @keyframes jm-arrive { from { opacity: 0; transform: translate3d(0, 40px, 0) scale(.94); } to { opacity: 1; transform: none; } }
+    .jm-stage .jm-map { animation: jm-arrive linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+    @keyframes jm-arrive { from { opacity: 0; transform: translate3d(0, 90px, 0) scale(.9); } to { opacity: 1; transform: none; } }
   }
 }
 .jm-glimpse { transition-timing-function: cubic-bezier(.16, 1, .3, 1); }
