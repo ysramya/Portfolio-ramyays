@@ -28,13 +28,13 @@ const TONE: Record<string, string> = {
 function Preview({ slug, title }: { slug: string; title: string }) {
   switch (slug) {
     case "mainstreet":
-      return <LoopVideo src="/img/mainstreet/thumb.mp4" poster="/img/mainstreet/dashboard.jpg" label={`${title} preview`} />;
+      return <LoopVideo src="/img/mainstreet/thumb.mp4" poster="/img/mainstreet/dashboard-poster.webp" label={`${title} preview`} />;
     case "raahi":
-      return <LoopVideo src="/img/raahi/thumb.mp4" poster="/img/raahi/laptop-mockup.png" label={`${title} preview`} />;
+      return <LoopVideo src="/img/raahi/thumb.mp4" poster="/img/raahi/laptop-mockup-poster.webp" label={`${title} preview`} />;
     case "invisible-impacts":
-      return <LoopVideo src="/img/coac/thumb.mp4" poster="/img/coac/hero-installation.jpg" label={`${title} preview`} />;
+      return <LoopVideo src="/img/coac/thumb.mp4" poster="/img/coac/hero-installation-poster.webp" label={`${title} preview`} />;
     case "wellnut":
-      return <LoopVideo src="/img/wellnut/vr-guided-session.mp4" poster="/img/wellnut/vr-session.jpg" label={`${title} preview`} />;
+      return <LoopVideo src="/img/wellnut/vr-guided-session.mp4" poster="/img/wellnut/vr-session-poster.webp" label={`${title} preview`} />;
     case "asap":
       return (
         <div className="wg-phones" aria-hidden="true">
