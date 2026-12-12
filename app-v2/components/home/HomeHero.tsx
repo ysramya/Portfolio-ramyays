@@ -71,7 +71,7 @@ export default function HomeHero() {
           <path className="hv-note-path" d="M6 30 L12 36 L16 28" />
         </svg>
         <div className="hv-me" id="hero-portrait">
-          <Image src="/img/home/ramya-watercolor-a.webp" alt="" width={1000} height={1000} priority sizes="(max-width: 700px) 40vw, 460px" />
+          <Image src="/img/home/ramya-watercolor-a.webp" alt="Illustrated watercolour portrait of Ramya" width={1000} height={1000} priority sizes="(max-width: 700px) 40vw, 460px" />
         </div>
       </div>
 

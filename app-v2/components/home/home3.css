@@ -354,3 +354,86 @@ html[class] { --font-dm-sans: var(--font-inter), system-ui, sans-serif; }
 
 /* Round 19: longer headline stays on two lines */
 .hm-h { max-width: 22em !important; font-size: clamp(26px, min(3.9vw, 6svh), 60px) !important; text-wrap: balance; }
+
+/* Round 20: phone hero flows top to bottom (no overlaps); 44px tap targets */
+.wg-ppbtn { width: 44px; height: 44px; left: clamp(12px, 2vw, 28px); top: clamp(12px, 2vw, 28px); }
+.hm-pause { min-height: 44px; }
+@media (max-width: 700px) {
+  .hm.night-hero { height: auto !important; min-height: 100svh; padding-bottom: 24px; --fw: min(54vw, 230px); }
+  .hm-h { font-size: clamp(26px, 8vw, 34px) !important; }
+  .ht { margin-top: 18px !important; gap: 10px; }
+  .ht-stop { min-height: 64px !important; padding: 14px 18px !important; }
+  .ht-title { font-size: 18px !important; }
+  .hm-marks { margin: 18px auto 0 !important; }
+  .hm .hv-side { position: relative !important; right: auto !important; bottom: auto !important; margin: 22px 0 0 auto; width: var(--fw); }
+  .hm .hv-note { right: 104%; top: 24cqw; font-size: 24px; }
+  .hm-foot { position: relative !important; left: auto; right: auto; bottom: auto; margin-top: 16px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .hm-foot .hm-pause { position: static !important; }
+}
+
+/* Round 21: phones, portrait sits beside the badges so she is above the fold */
+@media (max-width: 700px) {
+  .hm.night-hero { --fw: min(40vw, 170px); }
+  .hm-marks { margin: 16px 0 0 16px !important; align-items: flex-start; max-width: 54vw; width: auto !important; }
+  .hm-marks li, .hm-marks span { white-space: normal; }
+  .hm .hv-side { margin: calc(var(--fw) * -0.95) 4vw 0 auto; }
+  .hm .hv-note { right: 96%; top: 4cqw; font-size: 22px; transform: rotate(-4deg); }
+  .hm .hv-arrow-svg { display: none; }
+  .hm-foot { margin-top: 8px; }
+}
+@media (max-width: 700px) {
+  .hm ul.hm-marks { margin: 16px auto 0 14px !important; align-self: flex-start !important; max-width: 52vw; font-size: 13px; }
+  .hm .hv-side { margin-top: calc(var(--fw) * -0.8) !important; }
+  .hm .hv-note { right: 92%; top: 14cqw; }
+}
+@media (max-width: 700px) { .hm .hv-note { right: auto; left: 4%; top: 96cqw; transform: rotate(-3deg); } .hm-foot { margin-top: 30px; } }
+@media (max-width: 700px) {
+  .hm.night-hero { --fw: min(36vw, 150px); }
+  .hm ul.hm-marks { max-width: 46vw; margin-left: 12px !important; }
+  .hm ul.hm-marks li { align-items: flex-start; }
+  .hm .hv-side { margin-top: calc(var(--fw) * -0.45) !important; margin-right: 5vw; }
+}
+@media (max-width: 700px) {
+  .hm ul.hm-marks, .hm ul.hm-marks li { text-align: left; }
+  .hm .hv-side { margin-top: calc(var(--fw) * -0.75) !important; }
+  .hm-foot { margin-top: 18px; }
+}
+
+/* Round 22: tablets use the stacked layout; small-phone and contrast polish */
+@media (min-width: 701px) and (max-width: 900px) {
+  .hm.night-hero { height: auto !important; min-height: 100svh; padding-bottom: 28px; --fw: min(26vw, 210px); }
+  .hm-h { font-size: clamp(32px, 5.4vw, 44px) !important; }
+  .ht { height: auto !important; width: min(560px, 92vw) !important; margin: 22px auto 0 !important; display: flex !important; flex-direction: column; gap: 12px; }
+  .ht-path { display: none; }
+  .ht-stop { position: relative !important; inset: auto !important; left: auto !important; right: auto !important; top: auto !important; width: auto !important; translate: none !important; min-height: 78px !important; }
+  .hm ul.hm-marks { margin: 22px auto 0 8vw !important; align-self: flex-start !important; max-width: 50vw; text-align: left; }
+  .hm .hv-side { position: relative !important; right: auto !important; bottom: auto !important; margin: calc(var(--fw) * -0.7) 8vw 0 auto !important; width: var(--fw); }
+  .hm .hv-note { right: auto; left: 4%; top: 96cqw; transform: rotate(-3deg); }
+  .hm .hv-arrow-svg { display: none; }
+  .hm-foot { position: relative !important; left: auto; right: auto; bottom: auto; margin-top: 30px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .hm-foot .hm-pause { position: static !important; }
+}
+@media (max-width: 360px) {
+  .hm.night-hero { --fw: min(30vw, 110px); }
+  .hm ul.hm-marks { max-width: 56vw; font-size: 12px; }
+  .hm .hv-side { margin-top: calc(var(--fw) * -0.2) !important; }
+}
+/* readable secondary text */
+.hm .night-scroll, .hm .hm-scroll { color: #c9d1d6; font-size: 14px; }
+.hm-pause { color: #c9d1d6; font-size: 13px; }
+.ht-s3 .ht-title, .ht-s2 .ht-title { text-shadow: 0 1px 3px rgba(10, 14, 40, .55); }
+
+@media (min-width: 701px) and (max-width: 900px) { .hm .hv-note { top: 104cqw; } .hm-foot { margin-top: 44px; } }
+
+/* Round 23: the portrait rises in and floats like the cards do */
+.hm .hv-me img { animation: hm-me-in 1.4s cubic-bezier(.16, 1, .3, 1) 1.6s both, hm-me-float 6s ease-in-out 3s infinite; }
+@keyframes hm-me-in { from { opacity: 0; transform: translateY(46px) scale(.94); } to { opacity: 1; transform: none; } }
+@keyframes hm-me-float { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -12px; rotate: 1.3deg; } }
+.hm .hv-note { animation: hm-me-in 1s cubic-bezier(.16, 1, .3, 1) 2.2s both; }
+@media (prefers-reduced-motion: reduce) { .hm .hv-me img, .hm .hv-note { animation: none; opacity: 1; transform: none; } }
+
+/* Round 24: float the whole portrait block, bigger and clearly visible */
+.hm .hv-me img { animation: hm-me-in 1.4s cubic-bezier(.16, 1, .3, 1) 1.6s both; }
+.hm .hv-me { animation: hm-me-float2 5s ease-in-out 3s infinite; }
+@keyframes hm-me-float2 { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -18px; rotate: 1.6deg; } }
+@media (prefers-reduced-motion: reduce) { .hm .hv-me { animation: none; } }

@@ -128,7 +128,7 @@ export default function Nav() {
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           onClick={() => setOpen((o) => !o)}
-          className="md:hidden flex flex-col gap-[5px] p-2"
+          className="md:hidden flex flex-col items-center justify-center gap-[5px] min-h-[44px] min-w-[44px]"
         >
           <span
             className={`block h-[1.5px] w-[22px] bg-[var(--ink)] transition-transform ${open ? "translate-y-[6.5px] rotate-45" : ""}`}
