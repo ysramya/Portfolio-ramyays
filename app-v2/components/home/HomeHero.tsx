@@ -13,7 +13,7 @@ import "./home3.css";
  */
 
 type Part = string | { u: string };
-const LINE: Part[] = ["A", { u: "Product Designer" }, "exploring", { u: "AI experiences" }];
+const LINE: Part[] = [{ u: "Product Designer" }, "designing", { u: "human-centered AI experiences." }];
 
 /* Each trail stop scrolls to the work it stands for (see HeroTrail). */
 const STOPS = [
@@ -26,7 +26,7 @@ export default function HomeHero() {
   return (
     <section className="hm night-hero wrap" aria-labelledby="hero-name">
       <h1 id="hero-name" className="hm-h">
-        <span className="sr-only">Ramya Yerramilli, A Product Designer exploring AI experiences. Want to see how</span>
+        <span className="sr-only">Ramya Yerramilli, Product Designer designing human-centered AI experiences. Want to see how</span>
         <span aria-hidden="true">
           {LINE.map((p, i) =>
             typeof p === "string" ? (
