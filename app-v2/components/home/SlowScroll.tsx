@@ -2,11 +2,11 @@
 
 import { useEffect } from "react";
 
-const DURATION = 15000;
+const DURATION = 6000;
 
 /**
- * "Scroll to explore" glides down slowly, so the map's fade-in can be watched
- * as it happens. Any wheel, touch or key press hands control straight back.
+ * "Scroll to explore" glides slowly down to the projects section, so the
+ * cards can be watched arriving. Any wheel, touch or key press hands control straight back.
  */
 export default function SlowScroll() {
   useEffect(() => {
@@ -17,16 +17,16 @@ export default function SlowScroll() {
     };
     const onClick = (e: MouseEvent) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      if (!(e.target as Element).closest('a[href$="#journey"]')) return;
+      if (!(e.target as Element).closest('a[href$="#case-studies"]')) return;
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const stage = document.querySelector<HTMLElement>("#journey .jm-stage");
+      const stage = document.querySelector<HTMLElement>("#case-studies");
       if (!stage) return;
       e.preventDefault();
       stop();
       const from = window.scrollY;
       const box = stage.getBoundingClientRect();
-      // Land with the map in the middle of the screen, fully faded in.
-      const centred = from + box.top - (window.innerHeight - box.height) / 2;
+      // Land with the section's heading just under the nav.
+      const centred = from + box.top - 76;
       const to = Math.min(centred, document.documentElement.scrollHeight - window.innerHeight);
       const start = performance.now();
       const step = (now: number) => {

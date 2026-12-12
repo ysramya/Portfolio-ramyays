@@ -6,7 +6,7 @@ import Image from "next/image";
  * markers (DePaul crest, hackathon trophy), and the watercolor portrait with a
  * hand-written "Hi, I'm Ramya". On scroll the portrait shrinks into the corner
  * as the Ask Ramya button (components/AskRamya.tsx).
- * No buttons: the journey map right below is the way in.
+ * No buttons: the projects right below are the way in.
  * Motion (all CSS, see .hv-* in globals.css): the title rises out of a line
  * mask, the rest staggers in behind it.
  */
@@ -56,7 +56,7 @@ export default function NightHero() {
         </div>
       </div>
 
-      <Link href="#journey" className="night-scroll" aria-label="Scroll to the journey map">
+      <Link href="#case-studies" className="night-scroll" aria-label="Scroll to the projects">
         <span>Scroll to explore</span>
         <span className="night-scroll-line" aria-hidden="true" />
       </Link>

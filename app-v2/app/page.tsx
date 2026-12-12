@@ -1,9 +1,10 @@
 import DeepBand from "@/components/ds/DeepBand";
 import StarField from "@/components/home/StarField";
-import NightHero from "@/components/home/NightHero";
+import HeroDots from "@/components/home/HeroDots";
+import HomeHero from "@/components/home/HomeHero";
+import WorkGrid from "@/components/home/WorkGrid";
 import JourneyMap from "@/components/home/JourneyMap";
 import CampScene from "@/components/home/CampScene";
-import SlowScroll from "@/components/home/SlowScroll";
 
 /**
  * Homepage — deep-green opening, ivory body with numbered sections,
@@ -16,10 +17,10 @@ export default function Home() {
   return (
     <div className="night theme-deep" data-nav="dark">
       <StarField />
-      <SlowScroll />
-      <NightHero />
+      <HeroDots />
+      <HomeHero />
+      <WorkGrid />
       <JourneyMap />
-
 
       {/* ── Closing ──────────────────────────────────────────────── */}
       <DeepBand id="contact">

@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import AskRamya from "@/components/AskRamya";
 import Analytics from "@/components/Analytics";
 import MotionReady from "@/components/MotionReady";
-import StarCursor from "@/components/home/StarCursor";
+import LanternCursor from "@/components/home/LanternCursor";
 import PageRibbon from "@/components/PageRibbon";
 import NextProjectFab from "@/components/case-study/NextProjectFab";
 import "./globals.css";
@@ -31,6 +31,20 @@ const caveat = localFont({
   display: "swap",
 });
 
+const bricolage = localFont({
+  src: "./fonts/BricolageGrotesque-Variable.woff2",
+  variable: "--font-bricolage",
+  weight: "200 800",
+  display: "swap",
+});
+
+const inter = localFont({
+  src: "./fonts/Inter-Variable.woff2",
+  variable: "--font-inter",
+  weight: "100 900",
+  display: "swap",
+});
+
 const dmSans = localFont({
   src: "./fonts/DMSans-Variable.woff2",
   variable: "--font-dm-sans",
@@ -52,7 +66,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${prata.variable} ${dmSans.variable} ${caveat.variable}`}
+      className={`${prata.variable} ${bricolage.variable} ${inter.variable} ${dmSans.variable} ${caveat.variable}`}
       // The stylesheet turns on smooth scrolling for in-page links. This tells
       // Next to switch it off during route changes, so opening a page starts at
       // the top instead of visibly scrolling up from where the last one was.
@@ -72,7 +86,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <StarCursor />
+        <LanternCursor />
         <AskRamya />
         <Analytics />
         <MotionReady />
