@@ -14,7 +14,7 @@ import { S } from "./Visuals";
  * Raahi case study on the Eemon-style template (components/case-study/Eemon).
  *
  * Facts kept exactly: 12 interviews, 57+ survey responses, 78.9%, the survey
- * caveat, working prototype (not shipped), the 3-category product taxonomy,
+ * caveat, shipped on the Chrome Web Store, the 3-category product taxonomy,
  * and the separate 16-parent-category framework for the generative-AI study,
  * whose literature review is in progress.
  */
@@ -44,10 +44,11 @@ export default function RaahiPage() {
           title="Raahi"
           tagline="Spot it. Fix it."
           summary="An AI-powered browser extension that helps UX practitioners detect and document dark patterns while reviewing live websites."
-          facts={[["Role", "Product Designer + Co-founder"], ["Duration", "16 weeks"], ["Team", "Design · Engineering · Legal · Data Science"], ["Status", "Working prototype"]]}
+          facts={[["Role", "Product Designer + Co-founder"], ["Duration", "16 weeks"], ["Team", "Design · Engineering · Legal · Data Science"], ["Status", "Shipped on the Chrome Web Store"]]}
         >
           <p className="es-ctas">
-            <a href="#demo" className="es-btn">Explore prototype <span aria-hidden="true">&nbsp;↓</span></a>
+            <a href="https://raahi-app-ivory.vercel.app/" target="_blank" rel="noopener noreferrer" className="es-btn">Try Raahi <span aria-hidden="true">&nbsp;↗</span></a>
+            <a href="#demo" className="es-btn">Watch the demo <span aria-hidden="true">&nbsp;↓</span></a>
             <a href="#story" className="es-btn es-btn-ghost">View research <span aria-hidden="true">&nbsp;↓</span></a>
           </p>
         </CsHero>
@@ -174,15 +175,15 @@ export default function RaahiPage() {
                 <p>I was the product designer and co-founder, working with engineering, legal and data science.</p>
                 <p>I ran the research and made sense of what came back.</p>
                 <p>I worked on who we were building for and what to build first.</p>
-                <p>I shaped the taxonomy, designed the detection card, the toolbar and the path from flag to evidence, and wrote the specs that got us to a working prototype.</p>
+                <p>I shaped the taxonomy, designed the detection card, the toolbar and the path from flag to evidence, and wrote the specs that took us from prototype to a shipped Chrome extension.</p>
               </>,
             },
             {
               tab: "The outcome", heading: "Where it stands",
               media: <Shot src={S.evidence.src} w={S.evidence.w} h={S.evidence.h} alt="A flagged issue expanded, showing the reason and why it matters." />,
             body: <>
-                <p className="es-ask">It works as a prototype. Now comes the harder part.</p>
-                <p>Raahi is a working prototype, and adoption is the next thing to measure.</p>
+                <p className="es-ask">It’s shipped. Now comes the harder part.</p>
+                <p>Raahi is a browser extension available on the Chrome Web Store, and adoption is the next thing to measure.</p>
                 <p>What I’d test next: do people keep using it after the novelty wears off, do they flag things during real reviews, and does that evidence make it into conversations with stakeholders?</p>
                 <p>I also want to learn more about false positives, and how well three categories hold up as new patterns appear.</p>
               </>,
@@ -208,7 +209,7 @@ export default function RaahiPage() {
 
         <div className="es-end">
           <p>I set out to design a tool.</p>
-          <p>I came out of it with a prototype, and a question I want to keep digging into.</p>
+          <p>I came out of it with a shipped extension, and a question I want to keep digging into.</p>
           <p className="es-ctas">
             <a href="#demo" className="es-btn">Watch the prototype <span aria-hidden="true">&nbsp;↑</span></a>
             <Link href="/case-studies" className="es-btn es-btn-ghost">All case studies</Link>

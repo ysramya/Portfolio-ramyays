@@ -39,7 +39,7 @@ Senior Designer, Aedium Design; Design Relationship Manager, HomeLane; Design Pa
 
 PROJECTS
 Raahi, Real-Time Dark Pattern Detection | Co-founder, Product and Research Lead | March 2025 - May 2025
-- Co-built a Chrome extension that detects deceptive interface patterns in real time on AI, shopping, and social sites.
+- Co-built and shipped Raahi, a Chrome extension (available on the Chrome Web Store) that detects deceptive interface patterns in real time on AI, shopping, and social sites.
 - Won 1st of 10+ teams at DePaul iD Lab Shark Tank 2025, then turned the prototype into an IRB-approved user study.
 - Wrote the IRB protocol, consent, and recruiting plan for research with vulnerable users, and directed iterative usability test rounds.
 
