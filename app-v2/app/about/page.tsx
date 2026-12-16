@@ -144,7 +144,7 @@ export default function AboutPage() {
       <DeepBand>
         <div className="wrap grid gap-10 py-[clamp(48px,6vw,80px)] md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-end md:gap-16">
           <div>
-            <p className="eyebrow eyebrow-rule">Beyond the screen</p>
+            <p className="eyebrow eyebrow-rule">Playground</p>
             <h2 className="mt-5" style={{ fontSize: "clamp(34px, 4vw, 54px)", lineHeight: 1.08 }}>
               Different mediums, same curiosity.
             </h2>
@@ -156,7 +156,7 @@ export default function AboutPage() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link href="/beyond-the-screen" className="btn">
-                See Beyond the Screen <span aria-hidden>&#8594;</span>
+                See the Playground <span aria-hidden>&#8594;</span>
               </Link>
             </div>
           </div>

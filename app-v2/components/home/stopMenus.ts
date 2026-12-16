@@ -34,7 +34,7 @@ export const menus: Record<string, StopMenu> = {
       { label: "Cooking", src: "/img/playground/cooking.jpg", href: "/beyond-the-screen#cooking", alt: "A plated dessert of sticky rice with mango." },
       { label: "Digital paintings", src: "/img/playground/paintings.jpg", href: "/beyond-the-screen#paintings", alt: "A digital painting of a flute-playing figure beside a woman, over a peacock-feather landscape." },
     ],
-    all: { label: "Everything beyond the screen", href: "/beyond-the-screen" },
+    all: { label: "Everything in the Playground", href: "/beyond-the-screen" },
   },
   resume: {
     title: "Résumé",

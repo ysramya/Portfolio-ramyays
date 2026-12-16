@@ -79,7 +79,7 @@ export default function InteriorsPage() {
 
       <div className="wrap flex flex-wrap justify-center gap-3 pb-[clamp(40px,6vw,80px)]">
         <Link href="/beyond-the-screen" className="btn btn-outline">
-          More beyond the screen <span aria-hidden="true">&#8594;</span>
+          Visit the Playground <span aria-hidden="true">&#8594;</span>
         </Link>
         <Link href="/about" className="btn btn-outline">
           About me <span aria-hidden="true">&#8594;</span>
