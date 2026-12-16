@@ -43,7 +43,7 @@ export default function RaahiPage() {
           eyebrow="Case study · AI browser extension"
           title="Raahi"
           tagline="Spot it. Fix it."
-          summary="A Chrome extension and research experience exploring how people can recognize manipulative patterns in generative AI."
+          summary="A Chrome extension that detects dark patterns on live pages and classifies them as coercive, deceptive, or addictive."
           facts={[["Role", "Product & Research Lead"], ["Duration", "16 weeks"], ["Team", "Design · Engineering · Legal · Data Science"], ["Status", "Shipped on the Chrome Web Store"]]}
         >
           <p className="es-ctas">
