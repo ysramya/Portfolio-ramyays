@@ -1,131 +1,190 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import localFont from "next/font/local";
-import StarField from "@/components/home/StarField";
-import ChapterTrail, { type Chapter } from "@/components/case-study/ChapterTrail";
-import AsapHero from "@/components/asap/AsapHero";
-import AsapOverview from "@/components/asap/AsapOverview";
-import AsapSection from "@/components/asap/AsapSection";
-import AsapSolution from "@/components/asap/AsapSolution";
-import AsapValidation from "@/components/asap/AsapValidation";
-import AsapClosing from "@/components/asap/AsapClosing";
-import { problems, scope, audiences, ahead, PITCH, PROTOTYPE_URL } from "@/components/asap/content";
+import CsStory from "@/components/case-study/CsStory";
+import CsShell, { Panel, Shot } from "@/components/case-study/CsShell";
+import { CsHero } from "@/components/case-study/Eemon";
+import { PITCH, PROTOTYPE_URL, phone, quotes } from "@/components/asap/content";
+import { DemoVideo } from "./Demo";
 
 /**
- * ASAP as a product pitch ("Gentle Spotlight"): hero, project overview, six
- * sections, closing, on the site's night sky with the vertical chapter trail.
- * Amber is the one accent; Inter carries the type.
- * Facts come from the brief and the team's own materials; no quotes, figures
- * or capabilities are invented, and future work is labelled as future.
+ * ASAP on the Eemon-style template. Facts come from the brief and the team's
+ * own materials; future work is labelled as future.
  */
-const inter = localFont({ src: "../../fonts/Inter-Variable.woff2", variable: "--font-inter", weight: "100 900", display: "swap" });
 
 export const metadata: Metadata = {
   title: "ASAP | Ramya Yerramilli",
-  description:
-    "ASAP (AI-Scaffolded Action Planner) is a researched product pitch: an AI planning companion that helps people turn unfamiliar responsibilities into one clear next step.",
+  description: "ASAP (AI-Scaffolded Action Planner): an AI planning companion that helps people turn unfamiliar responsibilities into one clear next step.",
 };
 
-const chapters: Chapter[] = [
-  { id: "intro", label: "Overview" },
-  { id: "opportunity", label: "The opportunity" },
-  { id: "problem", label: "The problem" },
-  { id: "research", label: "Research & insight" },
-  { id: "solution", label: "The solution" },
-  { id: "validation", label: "Validation" },
-  { id: "ahead", label: "Opportunity ahead" },
-];
+function Phones({ shots }: { shots: [string, string][] }) {
+  return (
+    <div className="es-phones">
+      {shots.map(([n, alt]) => {
+        const s = phone(n);
+        return <Image key={n} src={s.src} width={s.w} height={s.h} alt={alt} sizes="(max-width: 860px) 30vw, 270px" className="cs-shot es-img" />;
+      })}
+    </div>
+  );
+}
 
 export default function AsapPage() {
   return (
-    <div className={`night theme-deep asap cs-with-rail ${inter.variable}`} data-nav="dark">
-      <StarField accent="233,208,150" />
-      <ChapterTrail chapters={chapters} />
-      <AsapHero />
-      <AsapOverview />
-
-      <AsapSection id="opportunity" n="01" label="The opportunity" title="What if AI could help people figure out what to do next?">
-        <div className="ap-two">
-          <p className="ap-body">
-            ASAP (AI-Scaffolded Action Planner) is an AI-powered productivity experience designed for people navigating major life transitions. When unfamiliar responsibilities, competing deadlines, and complex tasks become difficult to manage, ASAP helps turn that uncertainty into a clear starting point and a manageable path forward.
-          </p>
-          <div className="ap-focus" role="img" aria-label="Three bars: one amber bar marked Now, a slate bar marked Next and a light bar marked Later">
-            <div><span style={{ width: "100%" }} className="ap-bar ap-bar-amber" /><em>Now</em></div>
-            <div><span style={{ width: "78%" }} className="ap-bar ap-bar-slate" /><em>Next</em></div>
-            <div><span style={{ width: "56%" }} className="ap-bar ap-bar-fog" /><em>Later</em></div>
-            <p>One clear focus. Everything else supports it.</p>
-          </div>
-        </div>
-      </AsapSection>
-
-      <AsapSection id="problem" n="02" label="The problem" title="Productivity tools assume you already know where to start." tone="band">
-        <p className="ap-body ap-narrow">
-          Most productivity tools help people organize tasks they already understand, while general-purpose AI can generate suggestions without providing an ongoing structure for putting them into action. For people entering a new career, returning to school, or starting a business, the challenge often begins before task management: understanding what needs to be done, how to approach it, and what to prioritize. The missing piece is guidance that helps people get started.
+    <CsShell
+      slug="asap"
+      end={["Make the next step easier to see.", "That’s the whole idea, and I still think it’s worth chasing."]}
+      actions={<a className="es-btn" href="https://asap.ramyays.com/" target="_blank" rel="noopener noreferrer">Try ASAP 2.0</a>}
+    >
+      <CsHero
+        eyebrow="Case study · AI mobile app"
+        title="ASAP"
+        tagline="What do I do next?"
+        summary="An AI-powered action planner that turns overwhelming goals and unfamiliar responsibilities into clear, manageable steps."
+        facts={[["Role", "Product Designer & Design Strategist"], ["Duration", "10 weeks · 2025–2026"], ["Team", "4: design, UX research, engineering, product"], ["Status", "Working prototype; 2.0 live on the web"]]}
+      >
+        <p className="es-ctas">
+          <a className="es-btn" href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer">Try the prototype</a>
+          <a className="es-btn es-btn-ghost" href="#demo">Watch the demo</a>
         </p>
-        <ul className="ap-problems">
-          {problems.map((p) => (
-            <li key={p.t}>
-              <span className={`ap-viz ap-viz-${p.viz}`} aria-hidden="true"><i /><i /><i /><i /></span>
-              <h3>{p.t}</h3>
-              <p>{p.d}</p>
-            </li>
-          ))}
-        </ul>
-      </AsapSection>
+      </CsHero>
+      <div id="demo" className="es-stage">
+        <DemoVideo poster="/img/asap/thumb-poster.jpg" />
+      </div>
 
-      <AsapSection id="research" n="03" label="Research & insight" title="People don’t just need help managing tasks. They need help figuring out how to begin.">
-        <p className="ap-body ap-narrow">
-          Through six user interviews, a competitive analysis of five productivity tools, a literature review, and affinity mapping, we explored how people manage unfamiliar responsibilities during major life transitions. Five recurring themes emerged: task sprawl without structure, the loss of external scaffolding, productivity tools that act as containers rather than coaches, distrust of generic AI, and the emotional impact of feeling overwhelmed. These findings revealed an opportunity to move beyond task organization and design an AI experience that provides structure, guidance, and support while helping people retain control of their decisions.
-        </p>
-        <ul className="ap-chips">{scope.map((s) => (<li key={s}>{s}</li>))}</ul>
-        <figure className="ap-figure">
-          <a href={`${PITCH}/affinity-map.jpg`} target="_blank" rel="noopener noreferrer" aria-label="Open the research synthesis at full size">
-            <Image src={`${PITCH}/affinity-map.jpg`} width={4464} height={2508} alt="Research synthesis board: observations from six interviews grouped into five themes (task sprawl without structure, loss of external scaffolding, tools as containers not coaches, trust breaks with generic AI, emotional state matters), each with a design implication, converging on the core synthesis and the three product principles" sizes="(max-width: 1200px) 94vw, 1160px" loading="lazy" />
-          </a>
-          <figcaption>Research synthesis: observations, five themes and the design implication of each. A reconstruction of the team’s affinity mapping, not the original Miro board.</figcaption>
-        </figure>
-        <figure className="ap-figure ap-figure-sm">
-          <Image src={`${PITCH}/competitive-map.jpg`} width={4260} height={2295} alt="Competitive positioning of Notion, Motion, Structured, Todoist, Microsoft To Do and ASAP, by AI capability against scaffolding and recovery" sizes="(max-width: 1000px) 94vw, 900px" loading="lazy" />
-          <figcaption>Competitive analysis of five productivity tools, placed by AI capability and by scaffolding and recovery.</figcaption>
-        </figure>
-      </AsapSection>
-
-      <AsapSection id="solution" n="04" label="The solution" title="From an overwhelming goal to one clear next step." tone="band">
-        <p className="ap-body ap-narrow">
-          ASAP brings contextual onboarding, AI-powered task clarification, structured task breakdowns, and step-by-step execution into one guided experience. Users describe what they need to accomplish, receive an actionable sequence with estimated durations and confidence indicators, and focus on one step at a time using built-in focus support. When they get stuck, a conversational recovery flow helps them reconsider their next move. The experience is built around three principles: Coach, Not Assistant; One Thing at a Time; and Honest AI.
-        </p>
-        <AsapSolution />
-      </AsapSection>
-
-      <AsapSection id="validation" n="05" label="Validation" title="We tested the experience, learned where it fell short, and iterated.">
-        <p className="ap-body ap-narrow">
-          We evaluated the high-fidelity, AI-integrated prototype through two rounds of moderated usability testing, with four participants in the first round and one in the second. Feedback highlighted the value of the clarification flow and the focused, one-step-at-a-time experience, while revealing opportunities to improve personalization, navigation, AI coach discoverability, and task management. We used these findings to refine the interaction flow, coaching reliability, and scope guardrails.
-        </p>
-        <AsapValidation />
-      </AsapSection>
-
-      <AsapSection id="ahead" n="06" label="The opportunity ahead" title="A more supportive approach to everyday productivity." tone="band">
-        <p className="ap-body ap-narrow">
-          ASAP explores an opportunity to bring guided, context-aware planning to people navigating unfamiliar work and responsibilities. Its initial audience includes students, early-career professionals, career changers, and new entrepreneurs, with potential to expand into educational and workplace environments. Future development could explore deeper personalization, adaptive guidance, and integrations with existing productivity ecosystems, with further validation needed to establish sustained user value and commercial potential.
-        </p>
-        <div className="ap-ahead">
-          <div className="ap-now">
-            <p className="ap-ev-k">In the prototype today</p>
-            <ul>{["Role-based onboarding", "AI task clarification", "Plans with durations and confidence", "One-step focus with a timer", "Conversational recovery when stuck"].map((x) => (<li key={x}>{x}</li>))}</ul>
-          </div>
-          <div className="ap-next">
-            <p className="ap-ev-k">Future opportunities, not built</p>
-            <ul>{ahead.map((x) => (<li key={x}>{x}</li>))}</ul>
-          </div>
-          <div className="ap-aud">
-            <p className="ap-ev-k">Initial audience</p>
-            <ul>{audiences.map((x) => (<li key={x}>{x}</li>))}</ul>
-            <a className="ap-link" href={PROTOTYPE_URL} target="_blank" rel="noopener noreferrer">Try the working prototype</a>
-          </div>
-        </div>
-      </AsapSection>
-
-      <AsapClosing />
-    </div>
+        <CsStory steps={[
+          {
+            tab: "The problem", heading: "New job, new everything.",
+            media: <Shot src={`${PITCH}/new-request.gif`} w={507} h={505} alt="Storyboard: a new request comes in, asking someone to prepare for a client meeting." />,
+            body: <>
+              <p>Starting something unfamiliar often means figuring everything out as you go.</p>
+              <p>You add a task to your to-do list, open a chatbot for advice, and still find yourself wondering where to begin.</p>
+            </>,
+          },
+          {
+            tab: "The problem", heading: "Where existing tools fall short.",
+            media: <Shot src={`${PITCH}/competitive-map.jpg`} w={4260} h={2295} alt="Competitive positioning of Notion, Motion, Structured, Todoist, Microsoft To Do and ASAP, by AI capability against scaffolding and recovery." cap="Five productivity tools, compared." />,
+            body: <>
+              <p>To-do apps organize tasks. Chatbots offer suggestions. But neither necessarily helps you work through something you’ve never done before.</p>
+              <p className="es-ask">The real challenge isn’t managing the task. It’s figuring out the first step.</p>
+            </>,
+          },
+          {
+            tab: "Research", heading: "What we heard.",
+            media: <Shot src={`${PITCH}/affinity-map.jpg`} w={4464} h={2508} alt="Research synthesis board grouping interview observations into five themes, each with a design implication." cap="A reconstruction of the team’s affinity mapping." />,
+            body: <>
+              <p>We interviewed six people aged 18–34 and reviewed five productivity tools.</p>
+              <p>Five patterns emerged: unstructured tasks, missing guidance, tools that simply store tasks, distrust of generic AI, and the difficulty of processing information when overwhelmed.</p>
+              <p className="es-ask">People needed more than another task manager. They needed guidance.</p>
+            </>,
+          },
+          {
+            tab: "The idea", heading: "Three principles shaped ASAP.",
+            media: <Shot src={`${PITCH}/principles-v2.webp`} w={1753} h={897} alt="Our the values that guide ASAP: coach, not assistant (supportive); one thing at a time (focused); honest AI (trustworthy)." />,
+            body: <>
+              <p><b>Coach, not assistant.</b> Guide people through unfamiliar tasks rather than doing everything for them.</p>
+              <p><b>One thing at a time.</b> Reduce cognitive load by keeping the next action clear.</p>
+              <p><b>Honest AI.</b> Make uncertainty visible and let users question suggestions.</p>
+            </>,
+          },
+          {
+            tab: "The idea", heading: "From overwhelmed to organized.",
+            media: <Shot src={`${PITCH}/journey-map.webp`} w={1774} h={887} alt="User journey map: notice, reflect, prioritize and plan, moving from overwhelmed to curious, focused and clear." />,
+            body: <>
+              <p>We designed a four-step journey: Notice, Reflect, Prioritize, and Plan.</p>
+              <p>Users start by getting everything out of their heads and work toward one clear next step.</p>
+            </>,
+          },
+          {
+            tab: "The solution", heading: "Start with your situation.",
+            media: <Phones shots={[["clarify", "Role-based onboarding"], ["goal", "A task entered: prepare for a first client meeting"]]} />,
+            body: <>
+              <p>Instead of immediately generating a to-do list, ASAP asks what’s going on and what the user is trying to accomplish.</p>
+              <p>When something is unclear, it asks before making assumptions.</p>
+            </>,
+          },
+          {
+            tab: "The solution", heading: "Turn it into a plan.",
+            media: <Phones shots={[["plan", "A five-step plan for an early-career professional"], ["confidence", "Confidence labels on each step"]]} />,
+            body: <>
+              <p>ASAP breaks the goal into manageable steps, with estimated time and confidence levels.</p>
+              <p>Users can review and question the plan before moving forward.</p>
+            </>,
+          },
+          {
+            tab: "The solution", heading: "Focus on one step.",
+            media: <Phones shots={[["steps-locked", "The first step marked Start Here, later steps locked"], ["focus", "Focus mode with a 15-minute timer"]]} />,
+            body: <>
+              <p>Rather than showing everything at once, ASAP brings the current action forward and lets users work through it at their own pace.</p>
+            </>,
+          },
+          {
+            tab: "The solution", heading: "When you get stuck.",
+            media: <Shot src={`${PITCH}/coach-path.webp`} w={1672} h={941} alt="The coach asks: what do you see on the screen? Do you see something else? If you could do one thing right now, what would it be? What would you do next?" />,
+            body: <>
+              <p>The coach helps users think through the problem instead of simply handing them an answer.</p>
+              <p>It asks questions that help them identify their own next move.</p>
+            </>,
+          },
+          {
+            tab: "The outcome", heading: "Putting it to the test.",
+            media: <Shot src={`${PITCH}/how-we-tested.webp`} w={1753} h={897} alt="How we tested the experience: two rounds of usability testing; a working prototype with live AI; four people in round one and one in round two; tracked task completion, ease of use and coaching experience." />,
+            body: <>
+              <p>We tested the prototype by asking participants to move from an overwhelming task to a concrete first step.</p>
+              <p>The main workflow showed promise, but the coaching experience needed more work.</p>
+            </>,
+          },
+          {
+            tab: "The outcome", heading: "The results",
+            media: <div className="es-results">
+              <table>
+                <thead><tr><th scope="col">Measure</th><th scope="col">Round 1 · 4 people</th><th scope="col">Round 2 · 1 person</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Finished the main path</th><td><b>3 of 4</b>3 sessions recorded to the end</td><td><b>1 of 1</b>with help from the moderator</td></tr>
+                  <tr><th scope="row">Ease of use</th><td><b>5, 5, 4</b>from 3 sessions</td><td><b>4</b></td></tr>
+                  <tr><th scope="row">AI coach worked</th><td><b>2 of 4</b>sessions</td><td><b>Next focus</b>reliability</td></tr>
+                </tbody>
+              </table>
+            </div>,
+            body: <>
+              <p className="es-ask">The main path mostly worked. The coach became our next focus.</p>
+              <p>The part meant to help when you’re stuck was the clearest place to improve.</p>
+            </>,
+          },
+          {
+            tab: "The outcome", heading: "What people said",
+            media: <div className="es-quotes">
+              {[quotes[0], quotes[2], quotes[4]].map((q) => (
+                <blockquote key={q.q}><p>“{q.q}”</p><footer>{q.by} · {q.role} · {q.note}</footer></blockquote>
+              ))}
+            </div>,
+            body: <>
+              <p className="es-ask">The clarifying questions and the one-step focus landed.</p>
+              <p>People noticed that it asked about their situation first, and that it admitted when it wasn’t sure.</p>
+            </>,
+          },
+          {
+            tab: "The outcome", heading: "What we learned.",
+            media: <div className="es-duo">
+              <Panel label="Needed work" items={["Personalization", "Navigation", "Finding the AI coach", "Managing tasks"]} />
+              <Panel label="What we reworked" items={["Interaction flow", "Coaching reliability", "Scope guardrails"]} />
+            </div>,
+            body: <>
+              <p>Participants responded well to clarifying questions, focused actions, and an AI that acknowledged uncertainty.</p>
+              <p>The biggest opportunity was making the coach more useful when users got stuck.</p>
+            </>,
+          },
+          {
+            tab: "The outcome", heading: "From prototype to ASAP 2.0.",
+            media: <Shot src={`${PITCH}/asap-2.png`} w={2560} h={1600} alt="The ASAP 2.0 web app sign-in screen: Feeling overwhelmed? Find your starting point." />,
+            body: <>
+              <p>I wanted to take those ideas beyond the initial prototype, so I built ASAP 2.0 as a published web application.</p>
+              <p>The new version explores more adaptive task breakdown, personalized guidance, and calendar integration, helping users move from planning to action.</p>
+              <p className="es-ask">The idea remains simple.</p>
+              <p>You don’t always need another tool to manage your tasks.</p>
+              <p>Sometimes, you just need help figuring out where to begin.</p>
+              <p className="es-ctas"><a className="es-btn" href="https://asap.ramyays.com/" target="_blank" rel="noopener noreferrer">Try ASAP 2.0</a></p>
+            </>,
+          },
+        ]} />
+    </CsShell>
   );
 }

@@ -14,7 +14,7 @@ const PROJECT_NAMES: Record<string, string> = {
   raahi: "Raahi",
   wellnut: "Wellnut",
   asap: "ASAP",
-  mainstreet: "PM Dashboard",
+  mainstreet: "Internal Performance Review Dashboard",
   "invisible-impacts": "Invisible Impacts",
 };
 

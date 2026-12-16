@@ -19,7 +19,7 @@ const LINE: Part[] = [{ u: "Product Designer" }, "designing", { u: "human-center
 const STOPS = [
   { n: 1, title: "Researching how people trust AI", go: "raahi,invisible-impacts", hint: "Raahi · Invisible Impacts" },
   { n: 2, title: "Designing human-AI products", go: "asap,raahi", hint: "Raahi · ASAP" },
-  { n: 3, title: "Shaping enterprise & SaaS tools", go: "mainstreet", hint: "PM Dashboard" },
+  { n: 3, title: "Shaping enterprise & SaaS tools", go: "mainstreet", hint: "Internal Performance Review Dashboard" },
 ] as const;
 
 export default function HomeHero() {

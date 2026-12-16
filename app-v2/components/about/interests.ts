@@ -22,12 +22,12 @@ export const interests: Interest[] = [
     tag: "Product Operations",
     why: "I like making the way a team works clearer and faster, so the product can keep up with the business.",
     how: "At MainStreet I designed a Power BI dashboard that brought portfolio performance and client information into one view for six Portfolio Managers.",
-    links: [{ label: "PM Dashboard", href: "/projects/mainstreet" }],
+    links: [{ label: "Internal Performance Review Dashboard", href: "/projects/mainstreet" }],
   },
   {
     tag: "Product Discovery",
-    why: "The right answer often isn't known yet, so I want to test the problem before committing to a solution.",
-    how: "In ASAP, six interviews showed people didn't need another task manager. They needed help getting started, and that changed the product's direction.",
+    why: "The right answer often emerges through testing, so I explore the problem first and then commit to a solution.",
+    how: "In ASAP, six interviews showed that what people needed most was help getting started, and that changed the product's direction.",
     links: [{ label: "ASAP", href: "/projects/asap" }],
   },
   {
@@ -38,18 +38,18 @@ export const interests: Interest[] = [
   {
     tag: "Data & Dashboards",
     why: "Numbers only help when people can read them quickly and trust them.",
-    how: "The PM Dashboard uses a KPI-first hierarchy, consistent number formatting and a personalized view for each Portfolio Manager, built in Power BI.",
-    links: [{ label: "PM Dashboard", href: "/projects/mainstreet" }],
+    how: "The Internal Performance Review Dashboard uses a KPI-first hierarchy, consistent number formatting and a personalized view for each Portfolio Manager, built in Power BI.",
+    links: [{ label: "Internal Performance Review Dashboard", href: "/projects/mainstreet" }],
   },
   {
     tag: "Business Problem-Solving",
     why: "I'm most useful where the problem is unclear and several teams are involved.",
-    how: "For Wellnut, the barrier came before the first step: 58% of stressed students had never used free support. So I scoped one focused experience over five unfinished features.",
+    how: "For Wellnut, the barrier came before the first step: 58% of stressed students had never used free support. So I scoped one focused, polished experience.",
     links: [{ label: "Wellnut", href: "/projects/wellnut" }],
   },
   {
     tag: "Human-AI Interaction",
-    why: "Good AI design isn't about doing everything for people. It helps them make the next decision themselves.",
+    why: "Good AI design helps people make the next decision themselves.",
     how: "ASAP asks before it recommends, shows one step at a time, and says how confident it is in each step.",
     links: [{ label: "ASAP", href: "/projects/asap" }],
   },
@@ -64,7 +64,7 @@ export const interests: Interest[] = [
   },
   {
     tag: "AI Safety",
-    why: "Safety has to be designed in before a product ships, not found afterwards.",
+    why: "Safety is at its best when it is designed in before a product ships.",
     how: "Raahi's premise is making manipulation visible before it ships, so people can see how a screen is steering them before they commit.",
     links: [{ label: "Raahi", href: "/projects/raahi" }],
   },
@@ -80,13 +80,13 @@ export const interests: Interest[] = [
   {
     tag: "Mixed Methods",
     why: "Numbers tell me how many people are affected. Conversations tell me why.",
-    how: "Wellnut combined a 33-student survey with a licensed-therapist consultation, and each answered a question the other couldn't.",
+    how: "Wellnut combined a 33-student survey with a licensed-therapist consultation, and each answered its own side of the question.",
     links: [{ label: "Wellnut", href: "/projects/wellnut" }],
   },
   {
     tag: "Systems Thinking",
     why: "I moved from designing spaces to caring about the people and systems around them.",
-    how: "For the PM Dashboard, the interface was only as good as the data underneath it, so I cleaned and modeled the Excel and CRM data before designing anything.",
-    links: [{ label: "PM Dashboard", href: "/projects/mainstreet" }],
+    how: "For the Internal Performance Review Dashboard, the interface was only as good as the data underneath it, so I cleaned and modeled the Excel and CRM data before designing anything.",
+    links: [{ label: "Internal Performance Review Dashboard", href: "/projects/mainstreet" }],
   },
 ];

@@ -66,7 +66,7 @@ export function MetricsVisual() {
         ))}
       </dl>
       <figcaption className="mt-6 text-[12.5px] leading-relaxed text-[var(--muted)]">
-        Self-selected university-network sample; findings are directional, not statistically representative.
+        Self-selected university-network sample; findings are directional.
       </figcaption>
     </figure>
   );

@@ -248,7 +248,7 @@ export default function AskRamya() {
       setMsgs([...next, { role: "assistant", content: reply }]);
       if (voiceRef.current) speak(parseReply(reply).text);
     } catch {
-      setMsgs([...next, { role: "assistant", content: "I couldn't connect just now. Please try again in a moment." }]);
+      setMsgs([...next, { role: "assistant", content: "The connection dropped for a moment. Please try again shortly." }]);
     } finally {
       setBusy(false);
     }
@@ -279,9 +279,9 @@ export default function AskRamya() {
       if (e.error === "not-allowed" || e.error === "service-not-allowed") {
         setNote("Microphone access is blocked. Allow it in your browser, or type instead.");
       } else if (e.error === "no-speech") {
-        setNote("I didn't catch that. Tap the mic and try again.");
+        setNote("Could you say that again? Tap the mic and try once more.");
       } else if (e.error !== "aborted") {
-        setNote("Voice isn't working right now. You can type instead.");
+        setNote("Voice is taking a break. Typing works great.");
       }
     };
     r.onend = () => {

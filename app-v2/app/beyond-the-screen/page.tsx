@@ -44,7 +44,7 @@ export default function BeyondTheScreenPage() {
       eyebrow: "Art",
       title: "Digital Paintings",
       description:
-        "Ideas often begin long before they're structured into systems. Digital painting gives me space to experiment with color, composition, and atmosphere without constraints, exploring emotion before function.",
+        "Ideas often begin long before they're structured into systems. Digital painting gives me space to experiment with color, composition, and atmosphere freely, exploring emotion before function.",
       images: getGalleryImages("paintings"),
       empty: "Paintings coming soon.",
     },

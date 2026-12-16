@@ -1,23 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 import StarField from "@/components/home/StarField";
-import ChapterTrail, { type Chapter } from "@/components/case-study/ChapterTrail";
+import { Shot } from "@/components/case-study/CsShell";
+import { lato } from "@/components/case-study/lato";
 import ZoomShots from "@/components/case-study/ZoomShots";
 import { Clip } from "@/components/case-study/CaseStudyPage";
+import CsStory from "@/components/case-study/CsStory";
+import { CsHero } from "@/components/case-study/Eemon";
 import { projects } from "@/lib/projects";
 import { S } from "./Visuals";
 
 /**
- * Raahi case study, per the "Claude Code master brief" (trimmed at Ramya's
- * request: no hero screenshot, no solution walkthrough): five chapters, image-led
- * (about 80% visuals), near-black (#080A09) with mint (#8FE3BD) accents.
- *
- * Every product image is a real prototype screen; every research image is a
- * slide or board from the project deck (public/img/raahi/doc, extracted from
- * Ramya's PDF). Screens and slides are shown whole (object-fit: contain) and
- * open full size on click.
+ * Raahi case study on the Eemon-style template (components/case-study/Eemon).
  *
  * Facts kept exactly: 12 interviews, 57+ survey responses, 78.9%, the survey
  * caveat, working prototype (not shipped), the 3-category product taxonomy,
@@ -31,96 +25,8 @@ export const metadata: Metadata = {
     "An AI-powered browser extension that helps UX practitioners detect and document dark patterns while reviewing live websites. Research, product strategy and design by Ramya Yerramilli.",
 };
 
-const chapters: Chapter[] = [
-  { id: "overview", label: "Overview" },
-  { id: "define", label: "Dark patterns" },
-  { id: "challenge", label: "Challenge & research" },
-  { id: "direction", label: "Product direction" },
-  { id: "role", label: "Decisions & my role" },
-  { id: "outcomes", label: "Outcomes & reflections" },
-];
-
 const DOC = "/img/raahi/doc";
 
-/* ── Small building blocks ─────────────────────────────────────────────── */
-
-function ChapterHead({ n, label, title, children }: { n: string; label: string; title: ReactNode; children?: ReactNode }) {
-  return (
-    <header className="rh-head" data-reveal>
-      <p className="rh-kicker"><span>{n}</span> {label}</p>
-      <h2 className="rh-h2">{title}</h2>
-      {children && <p className="rh-lede">{children}</p>}
-    </header>
-  );
-}
-
-/** A real screen or slide, shown whole, click to zoom. */
-function Shot({ src, w, h, alt, cap, max, priority = false, frame = true }: { src: string; w: number; h: number; alt: string; cap?: ReactNode; max?: number; priority?: boolean; frame?: boolean }) {
-  return (
-    <figure className={`rh-fig ${frame ? "rh-frame" : ""}`} data-reveal style={max ? { maxWidth: max } : undefined}>
-      <Image src={src} width={w} height={h} alt={alt} quality={90} priority={priority} sizes={`(max-width: ${max ?? 1200}px) 94vw, ${max ?? 1200}px`} className="cs-shot rh-img" />
-      {cap && <figcaption className="rh-cap">{cap}</figcaption>}
-    </figure>
-  );
-}
-
-function Icon({ d }: { d: ReactNode }) {
-  return (
-    <svg className="rh-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {d}
-    </svg>
-  );
-}
-
-const I = {
-  shield: <><path d="M12 3 19 6v5.5c0 4.4-3 8-7 9.5-4-1.5-7-5.1-7-9.5V6z" /><path d="m9 12 2 2 4-4" /></>,
-  people: <><circle cx="9" cy="8" r="3" /><path d="M3.5 19c.4-3 2.7-4.8 5.5-4.8s5.1 1.8 5.5 4.8" /><circle cx="17" cy="9" r="2.3" /><path d="M16.5 14.3c2.4.2 4 1.7 4.3 4" /></>,
-  layers: <><path d="M12 3.5 3.5 8 12 12.5 20.5 8z" /><path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16.5 12 21l8.5-4.5" /></>,
-  search: <><circle cx="10.5" cy="10.5" r="6" /><path d="m15 15 5.5 5.5" /></>,
-  book: <><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z" /><path d="M12 6v13.5" /></>,
-  pen: <path d="m14.5 5.5 4 4M4 20l1-5L15.5 4.5a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L9 19z" />,
-  flask: <path d="M9.5 3.5h5M10.5 3.5v6L5 19a1.5 1.5 0 0 0 1.3 2h11.4A1.5 1.5 0 0 0 19 19l-5.5-9.5v-6M7.5 15h9" />,
-  doc: <><path d="M6 3.5h8l4 4v13H6z" /><path d="M14 3.5v4h4M9 12h6M9 15.5h6" /></>,
-  browser: <><rect x="3" y="4.5" width="18" height="15" rx="2" /><path d="M3 9h18M6 6.8h.01M8.5 6.8h.01M11 6.8h.01" /><path d="m13 14 3 3m-2-6.5-4 7" /></>,
-  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
-};
-
-/* ── Content ───────────────────────────────────────────────────────────── */
-
-const decisions = [
-  { n: "01", t: "Browser extension, not standalone app", a: "Practitioners needed a separate review application.", i: "Practitioners review live websites in the browser.", d: "Bring detection into the existing browser workflow." },
-  { n: "02", t: "Shared taxonomy", a: "Everyone understood dark patterns using the same terminology.", i: "Practitioners interpreted and classified patterns differently.", d: "Create a shared taxonomy." },
-  { n: "03", t: "Evidence, not just flags", a: "Identifying a pattern was enough.", i: "Practitioners needed evidence to explain and substantiate concerns.", d: "Turn detected patterns into documented evidence." },
-  { n: "04", t: "Practitioners, not end users", i: "One reviewer shapes what thousands of users see.", d: "Intervene before patterns ship." },
-];
-
-
-const owned = [
-  { t: "Research", items: ["Interviews & survey", "Synthesis"] },
-  { t: "Product strategy", items: ["Primary user & scope", "Workflow opportunities", "Prioritization"] },
-  { t: "UX design", items: ["Taxonomy & IA", "Detection card & toolbar", "Flag-to-evidence flow"] },
-  { t: "Prototype", items: ["Product specifications", "Cross-functional build", "Working prototype"] },
-];
-
-const lessons = [
-  { icon: I.people, t: "The impact of dark patterns depends on who is interacting with AI.", d: "People’s circumstances, knowledge and reliance on AI can influence how they experience and recognize potentially manipulative interactions." },
-  { icon: I.search, t: "Designing the tool revealed questions that required deeper research.", d: "Building Raahi surfaced questions about how dark patterns emerge, how they can be identified, and how they might affect vulnerable groups." },
-];
-
-const outcomes = [
-  { icon: I.doc, t: "Research study", d: "The project grew beyond a product concept into an academic study of how dark patterns appear in generative AI and how they may affect vulnerable groups." },
-  { icon: I.layers, t: "Taxonomy & framework", d: "A structured way to classify dark patterns: Raahi’s three-category product taxonomy, and a separate 16-parent-category framework for evaluating generative AI." },
-  { icon: I.browser, t: "Working prototype", d: "Raahi demonstrates the core browser-based workflow: detect, classify, document and discuss potential dark patterns." },
-];
-
-const progress = [
-  { icon: I.search, t: "Problem exploration", s: "Completed", state: "done" },
-  { icon: I.pen, t: "Study design", s: "Designed", state: "done" },
-  { icon: I.book, t: "Secondary research & literature review", s: "In progress", state: "now" },
-  { icon: I.flask, t: "Further research & validation", s: "Upcoming", state: "next" },
-];
-
-/* ── Page ──────────────────────────────────────────────────────────────── */
 
 export default function RaahiPage() {
   const idx = projects.findIndex((p) => p.slug === "raahi");
@@ -128,227 +34,192 @@ export default function RaahiPage() {
   const next = projects[(idx + 1) % projects.length];
 
   return (
-    <div className="night theme-deep rh" data-nav="dark">
-      {/* The homepage night sky, with mint stars for this project. */}
-      <StarField accent="143,227,189" />
-      <ChapterTrail chapters={chapters} />
+    <div className={`night theme-deep es ${lato.variable}`} data-nav="dark">
+      <StarField accent="217,180,90" />
       <ZoomShots />
 
-      <div className="cs-with-rail">
-        <div className="wrap">
-          {/* 01 · Overview */}
-          <section id="overview" className="rh-sec rh-hero" aria-labelledby="rh-title">
-            <div className="rh-hero-top">
-              <div>
-                <p className="rh-kicker"><span>01</span> Case study · AI browser extension</p>
-                <h1 id="rh-title" className="rh-h1">Raahi</h1>
-                <p className="rh-tagline">Spot it. Fix it.</p>
-              </div>
-              <div>
-                <p className="rh-lede">An AI-powered browser extension that helps UX practitioners detect and document dark patterns while reviewing live websites.</p>
-                <dl className="rh-meta">
-                  <div><dt>Role</dt><dd>Product Designer + Co-founder</dd></div>
-                  <div><dt>Duration</dt><dd>16 weeks</dd></div>
-                  <div><dt>Team</dt><dd>Design · Engineering · Legal · Data Science</dd></div>
-                  <div><dt>Status</dt><dd>Working prototype</dd></div>
-                </dl>
-                <p className="rh-ctas">
-                  <a href="#demo" className="rh-btn">Explore prototype <span aria-hidden="true">↓</span></a>
-                  <a href="#challenge" className="rh-btn rh-btn-ghost">View research <span aria-hidden="true">↓</span></a>
-                </p>
-              </div>
-            </div>
+      <div className="es-col">
+        <CsHero
+          eyebrow="Case study · AI browser extension"
+          title="Raahi"
+          tagline="Spot it. Fix it."
+          summary="An AI-powered browser extension that helps UX practitioners detect and document dark patterns while reviewing live websites."
+          facts={[["Role", "Product Designer + Co-founder"], ["Duration", "16 weeks"], ["Team", "Design · Engineering · Legal · Data Science"], ["Status", "Working prototype"]]}
+        >
+          <p className="es-ctas">
+            <a href="#demo" className="es-btn">Explore prototype <span aria-hidden="true">&nbsp;↓</span></a>
+            <a href="#story" className="es-btn es-btn-ghost">View research <span aria-hidden="true">&nbsp;↓</span></a>
+          </p>
+        </CsHero>
 
-
-            <div id="demo" className="rh-demo">
-              <Clip v={{ src: "/img/raahi/raahi-demo.mp4", poster: S.live.src, w: 1713, h: 971, alt: "Raahi prototype demo: switching the plugin on, selecting an area of a live page, and reviewing the detected issues", cap: "The working prototype, start to finish." }} />
-            </div>
-          </section>
-
-          {/* 01b · What dark patterns are */}
-          <section id="define" className="rh-sec rh-define">
-            <ChapterHead n="02" label="First, what are dark patterns?" title="Design that works against the person using it.">
-              Interface choices that steer, trick or pressure people into decisions they didn’t mean to make: a subscription that’s hard to cancel, a cost revealed at checkout, a “no thanks” button made easy to miss.
-            </ChapterHead>
-            <ul className="rh-types" data-reveal aria-label="Raahi’s three categories of dark patterns">
-              {[["Coercive", "Pressures you into an action."], ["Deceptive", "Hides or misrepresents information."], ["Addictive", "Pulls you into repeated, excessive use."]].map(([t, d]) => (
-                <li key={t}><b>{t}</b><span>{d}</span></li>
-              ))}
-            </ul>
-            <p className="rh-caveat" data-reveal>The three categories Raahi uses to classify what it detects.</p>
-          </section>
-
-          {/* 03 · Challenge & research */}
-          <section id="challenge" className="rh-sec">
-            <ChapterHead n="03" label="The challenge & research" title="The pattern was visible. The proof was missing.">
-              Practitioners could recognize manipulative design but lacked a consistent vocabulary and a systematic way to document it for stakeholders.
-            </ChapterHead>
-
-            <div className="rh-stats" data-reveal>
-              <div><b>12</b><span>in-depth practitioner interviews</span></div>
-              <div><b>57+</b><span>survey responses</span></div>
-              <div><b>78.9%</b><span>of surveyed practitioners regularly encounter dark patterns</span></div>
-              <p className="rh-caveat">Self-selected university-network sample; findings are directional, not statistically representative.</p>
-            </div>
-
-            <blockquote className="rh-quote" data-reveal>
-              <p>“I know dark patterns when I see them, but I have no systematic way to document or prove it to a stakeholder.”</p>
-              <footer>Senior UX practitioner, interview · March 2025</footer>
-            </blockquote>
-
-            <Shot src={S.board.src} w={S.board.w} h={S.board.h} alt="The research synthesis board: user pain points, use-case scenarios, guiding questions and the deceptive pattern types practitioners named." cap="Affinity board: pain points, use cases, guiding questions and the pattern types practitioners named." />
-
-            <div className="rh-pair">
-              <Shot src={`${DOC}/survey-reported.webp`} w={1800} h={1180} alt="Survey results: 78.9% felt misled or uncomfortable; 78.9% prefer on-screen pattern identification; trust in an AI tool split between maybe, yes and no; perceived risks led by loss of user trust." cap="What people reported in the survey." />
-              <Shot src={`${DOC}/synthesis-questions.webp`} w={1440} h={2048} max={420} alt="Synthesis board of three questions: can practitioners spot deceptive patterns consistently, can detection happen where they already work, and can they turn detection into meaningful action, each with supporting notes." cap="Three questions the research had to answer." />
-            </div>
-
-            <Shot src={`${DOC}/research-to-direction.webp`} w={1800} h={1100} alt="How research becomes a design direction: research inputs (discomfort, feedback, risk, tool acceptance) grouped into signals and turned into four design opportunities: detect, explain, guide, fit the workflow." cap="From survey signals to design opportunities." />
-
-            <div className="rh-pair rh-pair-even">
-              <Shot src={`${DOC}/persona-designer.webp`} w={1600} h={1100} alt="Proto-persona, primary user: the hands-on designer, a UX or product designer who needs in-workflow detection, plain-language explanations and a way to share findings." cap="Primary user: the hands-on designer." />
-              <Shot src={`${DOC}/persona-reviewer.webp`} w={1600} h={1100} alt="Proto-persona, secondary user: the design reviewer, a UX lead who needs consistent issue classifications and exportable evidence for team discussions." cap="Secondary user: the design reviewer. Both are proto-personas to validate." />
-            </div>
-          </section>
-
-          {/* 03 · Product direction */}
-          <section id="direction" className="rh-sec">
-            <ChapterHead n="04" label="Product direction" title="Research changed the original idea." />
-
-            <div className="rh-decisions" data-reveal role="table" aria-label="Research insight and product decision">
-              <div className="rh-dec-head" role="row">
-                <span role="columnheader" />
-                <span role="columnheader">Research insight</span>
-                <span role="columnheader">Product decision</span>
-              </div>
-              {decisions.map((d) => (
-                <div key={d.n} className="rh-dec-row" role="row">
-                  <span role="cell" className="rh-dec-t"><span className="rh-num">{d.n}</span>{d.t}</span>
-                  <span role="cell" data-l="Research insight">{d.i}</span>
-                  <span role="cell" className="rh-dec-d" data-l="Product decision">{d.d}</span>
-                </div>
-              ))}
-            </div>
-
-            <Shot src={`${DOC}/heard-to-designed.webp`} w={1200} h={700} alt="From what we heard to what we designed: survey evidence (78.9% preferred on-screen identification, 47.4% wanted an explanation, 63.2% unsure about trusting an AI tool) led to making detection visible, explaining the reasoning and building in transparency, which became the detection panel, issue categories with a design trust score, and suggestions with export." cap="What we heard, what it suggested, and what the prototype includes." />
-
-            <div className="rh-flowhead" data-reveal>
-              {["Detect", "Classify", "Document", "Discuss"].map((t, k, a) => (
-                <span key={t} className="rh-flowstep">{t}{k < a.length - 1 && <span className="rh-flowarrow" aria-hidden="true">→</span>}</span>
-              ))}
-            </div>
-            <Shot src={`${DOC}/four-stage-analysis.webp`} w={2048} h={1679} alt="Dark pattern analysis in four stages from the product demo: detect (the card flags the pattern and a 65% trust score), classify (issues grouped by type), document (an issue expanded with legal risk and rationale), discuss (suggestions and export)." cap="The four stages in the real interface, captured from the prototype demo." />
-          </section>
-
-          {/* 04 · Product decisions & my role */}
-          <section id="role" className="rh-sec">
-            <ChapterHead n="05" label="Product decisions & my role" title="Research shaped the product, not the other way around." />
-
-            <figure className="rh-annot" data-reveal aria-label="Annotated product screens">
-              <div className="rh-annot-shots">
-                <div className="rh-annot-a">
-                  <Image src={S.toolbar.src} width={S.toolbar.w} height={S.toolbar.h} sizes="(max-width: 900px) 92vw, 600px" quality={90} className="cs-shot rh-img" alt="Raahi switched on from the browser’s extension toolbar, over the page being reviewed. Browser avatar blurred." />
-                  <span className="rh-mark" style={{ left: "63%", top: "31%" }}>1</span>
-                </div>
-                <div className="rh-annot-b">
-                  <Image src={S.card.src} width={S.card.w} height={S.card.h} sizes="300px" quality={90} className="cs-shot rh-img" alt="The detection card, annotated: header, issue list grouped by pattern type, and the Provide Suggestions and Export buttons." />
-                  <span className="rh-mark" style={{ left: "92%", top: "9%" }}>2</span>
-                  <span className="rh-mark" style={{ left: "96%", top: "49%" }}>3</span>
-                  <span className="rh-mark" style={{ left: "90%", top: "86%" }}>4</span>
-                </div>
-              </div>
-              <ol className="rh-legend">
-                <li><span>1</span>Toolbar: Raahi switches on without leaving the page.</li>
-                <li><span>2</span>Detection card: what was found, how severe, how trustworthy the design is.</li>
-                <li><span>3</span>Taxonomy classification: every issue named by pattern type.</li>
-                <li><span>4</span>Flag to evidence: suggestions and export turn the finding into documentation.</li>
-              </ol>
-            </figure>
-
-            <div className="rh-owned" data-reveal>
-              <p className="rh-kicker">What I owned</p>
-              <ol>
-                {owned.map((o, k) => (
-                  <li key={o.t}>
-                    <b>{o.t}{k < owned.length - 1 && <span className="rh-flowarrow" aria-hidden="true">→</span>}</b>
-                    <ul>{o.items.map((x) => <li key={x}>{x}</li>)}</ul>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            <Shot src={`${DOC}/prototype-flow-board.webp`} w={2048} h={980} alt="Early planning board: how we wanted the prototype to work, from selecting a screen to an AI pop-up highlighting problematic areas and exporting results, plus future scope ideas like a Figma plug-in." cap="Early flow planning: how we wanted the prototype to work." />
-          </section>
-
-          {/* 05 · Outcomes & reflections */}
-          <section id="outcomes" className="rh-sec rh-out">
-            <ChapterHead n="06" label="Outcomes & reflections" title="What came out of it, and what it taught me." />
-
-            <p className="rh-sub" data-reveal>Key lessons</p>
-            <ol className="rh-lessons" data-reveal>
-              {lessons.map((l, k) => (
-                <li key={l.t}>
-                  <span className="rh-li-top"><Icon d={l.icon} /><span className="rh-num">{String(k + 1).padStart(2, "0")}</span></span>
-                  <h3>{l.t}</h3>
-                  <p>{l.d}</p>
-                </li>
-              ))}
-            </ol>
-
-            <p className="rh-sub" data-reveal>Project outcomes</p>
-            <ol className="rh-outcomes" data-reveal>
-              {outcomes.map((o, k) => (
-                <li key={o.t}>
-                  <span className="rh-out-icon"><Icon d={o.icon} /></span>
-                  <div>
-                    <span className="rh-num">{String(k + 1).padStart(2, "0")}</span>
-                    <h3>{o.t}</h3>
-                    <p>{o.d}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-
-            <p className="rh-lede" data-reveal>
-              The product work led to a formal study of how dark patterns appear in generative AI, how they may influence people, and whether and how they affect vulnerable or marginalized groups. The study design and protocol are developed; I’m now writing the literature review.
-            </p>
-            <p className="rh-sub" data-reveal>Where the research stands</p>
-            <ol className="rh-timeline" data-reveal aria-label="Research progress">
-              {progress.map((p, k) => (
-                <li key={p.t} className={`is-${p.state}`}>
-                  <span className="rh-tl-icon"><Icon d={p.icon} /></span>
-                  <span className="rh-tl-dot" aria-hidden="true">{p.state === "done" ? <Icon d={I.check} /> : null}</span>
-                  <span className="rh-num">{String(k + 1).padStart(2, "0")}</span>
-                  <b>{p.t}</b>
-                  <span className="rh-tl-s">{p.s}</span>
-                </li>
-              ))}
-            </ol>
-
-            <blockquote className="rh-closing" data-reveal>
-              <p>Raahi began as a product design question. It evolved into a working prototype and a deeper investigation into how dark patterns shape human interactions with AI.</p>
-              <p>For me, the project reinforced that design can do more than solve a defined problem. It can uncover the questions worth researching.</p>
-            </blockquote>
-
-            <p className="rh-ctas rh-ctas-end">
-              <a href="#demo" className="rh-btn">Watch the prototype <span aria-hidden="true">↑</span></a>
-              <Link href="/case-studies" className="rh-btn rh-btn-ghost">All case studies</Link>
-            </p>
-
-            <nav aria-label="Project navigation" className="rh-pn">
-              <Link href={`/projects/${prev.slug}`}><span aria-hidden="true">←&nbsp;</span>{prev.title}</Link>
-              <Link href={`/projects/${next.slug}`}>{next.title}<span aria-hidden="true">&nbsp;→</span></Link>
-            </nav>
-          </section>
+        <div id="demo" className="es-stage">
+          <Clip v={{ src: "/img/raahi/raahi-demo.mp4", poster: S.select.src, w: 1713, h: 971, alt: "Raahi prototype demo: switching the plugin on, selecting an area of a live page, and reviewing the detected issues", cap: "The working prototype, start to finish." }} />
         </div>
-      </div>
 
-      {/* Layered mountains, fading into the footer. */}
-      <svg className="rh-mountains" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 220 L0 150 L160 96 L300 140 L470 60 L620 130 L780 78 L930 142 L1100 70 L1260 128 L1440 92 L1440 220Z" fill="#0d1a14" />
-        <path d="M0 220 L0 180 L200 132 L360 170 L540 116 L700 168 L880 120 L1040 172 L1220 128 L1440 160 L1440 220Z" fill="#11241a" />
-        <path d="M470 60 L540 116 M1100 70 L1160 110" stroke="rgba(143,227,189,.35)" strokeWidth="1.2" fill="none" />
-      </svg>
+
+        <CsStory steps={[
+            {
+              tab: "The problem", heading: "The feeling",
+              media: <Shot src={S.live.src} w={S.live.w} h={S.live.h} alt="A subscription page on a live website." />,
+              body: <>
+                <p className="es-aside">(Designers feel it too)</p>
+                <p className="es-ask">You know that feeling when a website is working against you</p>
+                <p>You go to cancel a subscription. The button you want is small and grey.</p>
+                <p>The one that keeps you paying is big and blue.</p>
+                <p>Or you reach checkout and a fee shows up that wasn’t there a minute ago.</p>
+                <p className="es-ask">That’s a dark pattern. Design that steers, tricks or pressures you into something you didn’t mean to do.</p>
+              </>,
+            },
+            {
+              tab: "The problem", heading: "Three kinds",
+              media: <Shot src={`${DOC}/four-stage-analysis.webp`} w={2048} h={1679} alt="The Raahi detection card at four stages: detect, classify, document and discuss." cap="Raahi naming the issues it finds." />,
+              body: <>
+                <p>We needed a way to talk about them, so Raahi sorts what it finds into three groups.</p>
+                <p><b>Coercive.</b> It pushes you into doing something.</p>
+                <p><b>Deceptive.</b> It hides or twists information.</p>
+                <p><b>Addictive.</b> It keeps you coming back more than you meant to.</p>
+              </>,
+            },
+          {
+              tab: "The problem", heading: "Why that hurts",
+              media: <Shot src={`${DOC}/what-people-reported.webp`} w={1672} h={941} alt="Survey insights, 19 responses: 78.9% felt misled or uncomfortable, 78.9% preferred on-screen pattern identification, 63.2% were open to trusting an AI tool, 36.8% saw loss of user trust as the top risk." />,
+              body: <>
+                <p>Picture walking into a review and saying “this feels manipulative.”</p>
+                <p>Someone asks, “Says who?”</p>
+                <p>You have a screenshot, a few notes and your gut. And the person next to you calls the same thing by a different name.</p>
+                <p className="es-ask">It’s hard to change what you can’t show.</p>
+              </>,
+            },
+            {
+            tab: "Research", heading: "Easy to spot, hard to prove",
+            media: <Shot src={`${DOC}/numbers.webp`} w={1672} h={941} alt="Raahi: 78.9% of surveyed practitioners regularly encounter dark patterns." />,
+            body: <>
+                <p className="es-ask">Designers could see the problem. They couldn’t prove it.</p>
+                <p>The survey sample was self-selected through a university network, so read these as an early direction.</p>
+            </>,
+          },
+            {
+              tab: "Research", heading: "What we heard",
+              media: <Shot src={S.board.src} w={S.board.w} h={S.board.h} alt="Research synthesis board with pain points, use cases, guiding questions and pattern types." cap="Our affinity board." />,
+              body: <>
+                <p>We asked UX practitioners how they deal with this at work. One of them put it better than we could.</p>
+                <p className="es-ask">“I know dark patterns when I see them, but I have no systematic way to document or prove it to a stakeholder.”</p>
+                <p>Senior UX practitioner, interview, March 2025</p>
+              </>,
+            },
+            {
+              tab: "Research", heading: "Three questions",
+              media: <Shot src={`${DOC}/synthesis-questions.webp`} w={1440} h={2048} alt="Synthesis board of three questions about spotting, detecting and acting on deceptive patterns." />,
+              body: <>
+                <p>Everything we heard boiled down to three questions.</p>
+                <p>Can people spot these patterns consistently?</p>
+                <p>Can detection happen where they already work?</p>
+                <p>And can they turn what they spot into something a team will act on?</p>
+              </>,
+            },
+            {
+              tab: "Research", heading: "Who we designed for",
+              media: <div className="es-side">
+                <Shot src={`${DOC}/persona-taylor.webp`} w={2000} h={1333} alt="Persona Taylor Brooks, 29, UX / Product Designer. Pain point: it’s hard to spot and explain potentially manipulative design patterns without breaking my workflow." />
+                <Shot src={`${DOC}/persona-ethan.webp`} w={2000} h={1333} alt="Persona Ethan Cole, 32, UX Lead / Design Manager. Pain point: inconsistent issue reporting and not enough evidence to make confident design review decisions." cap="Two proto-personas, ready to validate." />
+              </div>,
+              body: <>
+                <p>Not the person getting tricked. The person who can stop it from shipping.</p>
+                <p>One reviewer shapes what thousands of users see. So we built for the designer doing the work, and the lead reviewing it.</p>
+              </>,
+            },
+            {
+              tab: "The idea", heading: "Not another app",
+              media: <Shot src={S.toolbar.src} w={S.toolbar.w} h={S.toolbar.h} alt="Raahi switched on from the browser toolbar." />,
+              body: <>
+                <p className="es-aside">(That was a good thing)</p>
+                <p className="es-ask">Research reshaped our first idea</p>
+                <p>We started out assuming practitioners needed a separate place to review things.</p>
+                <p>But they review live websites, in the browser. Asking them to leave it would just add one more chore.</p>
+                <p className="es-ask">So Raahi became a browser extension.</p>
+              </>,
+            },
+            {
+              tab: "The idea", heading: "One shared language",
+              media: <Shot src={`${DOC}/insights-to-direction.webp`} w={2000} h={1125} alt="Research input becomes key insights, which point to four design directions: detect, explain, guide, fit the workflow." cap="From research to design direction." />,
+              body: <>
+                <p>We assumed “dark pattern” meant the same thing to everyone.</p>
+                <p>In practice, people interpreted and classified patterns differently.</p>
+                <p className="es-ask">So we built a shared taxonomy.</p>
+              </>,
+            },
+            {
+              tab: "The idea", heading: "A flag isn’t enough",
+              media: <Shot src={`${DOC}/research-highlights.webp`} w={1671} h={941} alt="Research highlights: 78.9% preferred on-screen identification, 47.4% wanted an explanation, 63.2% were unsure they would trust it." cap="Research highlights." />,
+              body: <>
+                <p>Spotting a pattern is the easy part. Explaining it is the hard part.</p>
+                <p>In the survey, 47.4% wanted an explanation and 63.2% were unsure about trusting an AI tool.</p>
+                <p className="es-ask">So every flag shows its reasoning and can be turned into evidence.</p>
+              </>,
+            },
+            {
+              tab: "The solution", heading: "On the page you’re already on",
+              media: <Shot src={S.card.src} w={S.card.w} h={S.card.h} alt="The Raahi detection card with issues grouped by pattern type and buttons to provide suggestions and export." />,
+              body: <>
+                <p className="es-ask">Detect. Classify. Document. Discuss.</p>
+                <p>You switch Raahi on from the toolbar and pick the part of the page that bothers you.</p>
+                <p>A card tells you what it found, how severe it is and how trustworthy the design looks.</p>
+                <p>Every issue gets a name. Then you add suggestions and export it, so you walk into the meeting with something better than a hunch.</p>
+              </>,
+            },
+            {
+              tab: "The solution", heading: "What I did",
+              media: <Shot src={`${DOC}/prototype-flow-board.webp`} w={2048} h={980} alt="Early planning board for the prototype flow." cap="How we first imagined it working." />,
+              body: <>
+                <p>I was the product designer and co-founder, working with engineering, legal and data science.</p>
+                <p>I ran the research and made sense of what came back.</p>
+                <p>I worked on who we were building for and what to build first.</p>
+                <p>I shaped the taxonomy, designed the detection card, the toolbar and the path from flag to evidence, and wrote the specs that got us to a working prototype.</p>
+              </>,
+            },
+            {
+              tab: "The outcome", heading: "Where it stands",
+              media: <Shot src={S.evidence.src} w={S.evidence.w} h={S.evidence.h} alt="A flagged issue expanded, showing the reason and why it matters." />,
+            body: <>
+                <p className="es-ask">It works as a prototype. Now comes the harder part.</p>
+                <p>Raahi is a working prototype, and adoption is the next thing to measure.</p>
+                <p>What I’d test next: do people keep using it after the novelty wears off, do they flag things during real reviews, and does that evidence make it into conversations with stakeholders?</p>
+                <p>I also want to learn more about false positives, and how well three categories hold up as new patterns appear.</p>
+              </>,
+            },
+            {
+              tab: "The outcome", heading: "What it left me with",
+              media: <table className="es-table" aria-label="Where the research stands">
+                <thead><tr><th scope="col">The research</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr><td>Problem exploration</td><td>Completed</td></tr>
+                  <tr><td>Study design</td><td>Designed</td></tr>
+                  <tr><td>Literature review</td><td>In progress</td></tr>
+                  <tr><td>Further research and validation</td><td>Upcoming</td></tr>
+                </tbody>
+              </table>,
+              body: <>
+                <p>Building the tool opened up bigger questions for research.</p>
+                <p>How do dark patterns show up in generative AI? Do they hit some people harder, especially vulnerable people or those who lean on AI a lot?</p>
+                <p>That turned into a study. The protocol is designed, there’s a separate 16-parent-category framework for evaluating generative AI, and I’m writing the literature review now.</p>
+              </>,
+            },
+        ]} />
+
+        <div className="es-end">
+          <p>I set out to design a tool.</p>
+          <p>I came out of it with a prototype, and a question I want to keep digging into.</p>
+          <p className="es-ctas">
+            <a href="#demo" className="es-btn">Watch the prototype <span aria-hidden="true">&nbsp;↑</span></a>
+            <Link href="/case-studies" className="es-btn es-btn-ghost">All case studies</Link>
+          </p>
+        </div>
+
+        <nav aria-label="Project navigation" className="es-pn">
+          <Link href={`/projects/${prev.slug}`}><span aria-hidden="true">←&nbsp;</span>{prev.title}</Link>
+          <Link href={`/projects/${next.slug}`}>{next.title}<span aria-hidden="true">&nbsp;→</span></Link>
+        </nav>
+      </div>
     </div>
   );
 }

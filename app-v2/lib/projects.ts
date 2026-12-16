@@ -18,12 +18,12 @@ export type Project = {
 
 // Order is deliberate, not chronological — it's the sequence a recruiter
 // should read, and each case study's closing band links to the next one:
-// PM Dashboard → ASAP → Raahi → Wellnut → Invisible Impacts → About.
+// Internal Performance Review Dashboard → ASAP → Raahi → Wellnut → Invisible Impacts → About.
 // It leads with the clearest business outcome, then the AI product work.
 export const projects: Project[] = [
   {
     slug: "mainstreet",
-    title: "PM Dashboard",
+    title: "Internal Performance Review Dashboard",
     description: "A Power BI dashboard that brought portfolio performance, client relationships and annual targets into one consolidated view for six Portfolio Managers.",
     category: "Enterprise UX · Power BI",
     productType: "Enterprise · Internal tool",
