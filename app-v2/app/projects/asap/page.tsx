@@ -130,6 +130,7 @@ export default function AsapPage() {
             body: <>
               <p>We tested the prototype by asking participants to move from an overwhelming task to a concrete first step.</p>
               <p>The main workflow showed promise, but the coaching experience needed more work.</p>
+              <p>I also ran a separate usability test of the prototype with 10 participants diagnosed with ADHD.</p>
             </>,
           },
           {

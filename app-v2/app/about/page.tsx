@@ -8,25 +8,25 @@ import InterestTags from "@/components/about/InterestTags";
 
 export const metadata: Metadata = {
   title: "About | Ramya Yerramilli",
-  description: "UX and Product Designer working across enterprise, SaaS, and AI products. Background, experience and what I do.",
+  description: "Product designer and UX researcher who designs and builds AI products. Background, experience and what I do.",
 };
 
 const intro = [
-  "I’m a UX and Product Designer working across enterprise, SaaS, and AI products.",
-  "I bring together user research, product thinking, and design to turn complex problems into clear, usable solutions—from discovery to delivery.",
+  "I’m a product designer and UX researcher with an M.S. in HCI. I design and build AI products and study how AI tools mislead users.",
+  "Before HCI, I spent 5 years leading interior design projects, managing clients, budgets, and teams.",
 ];
 
 const whatIDo = [
   "Product discovery & strategy",
   "UX research & problem framing",
-  "Enterprise & SaaS product design",
+  "AI product design",
   "Human–AI interaction",
   "Cross-functional collaboration",
 ];
 
 const experience = [
   { year: "2025 – 2026", role: "International Admissions Operations", org: "DePaul University · Chicago, IL" },
-  { year: "2025", role: "UX Designer, Data Visualization (Internship)", org: "MainStreet Advisors, a Fifth Third Bank subsidiary · Chicago, IL" },
+  { year: "2025", role: "UX Design Intern", org: "MainStreet Advisors, a Fifth Third Bank subsidiary · Chicago, IL" },
   { year: "", role: "M.S. Human–Computer Interaction", org: "DePaul University · Chicago, IL" },
   { year: "2018 – 2024", role: "Interior Designer", org: "Residential & Commercial Projects · Hyderabad, India" },
   { year: "", role: "M.A. Design Management & Entrepreneurship", org: "De Montfort University · Leicester, United Kingdom" },
@@ -104,7 +104,7 @@ export default function AboutPage() {
           >
             <SideStats
               stats={[
-                { value: "6+ years", label: "of professional design, project and client-delivery experience" },
+                { value: "5 years", label: "leading interior design projects before moving into HCI" },
                 { value: "2 master's", label: "in Human-Computer Interaction, and in Design Management & Entrepreneurship" },
               ]}
             />

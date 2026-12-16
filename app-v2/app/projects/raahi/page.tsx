@@ -43,8 +43,8 @@ export default function RaahiPage() {
           eyebrow="Case study · AI browser extension"
           title="Raahi"
           tagline="Spot it. Fix it."
-          summary="An AI-powered browser extension that helps UX practitioners detect and document dark patterns while reviewing live websites."
-          facts={[["Role", "Product Designer + Co-founder"], ["Duration", "16 weeks"], ["Team", "Design · Engineering · Legal · Data Science"], ["Status", "Shipped on the Chrome Web Store"]]}
+          summary="A Chrome extension and research experience exploring how people can recognize manipulative patterns in generative AI."
+          facts={[["Role", "Product & Research Lead"], ["Duration", "16 weeks"], ["Team", "Design · Engineering · Legal · Data Science"], ["Status", "Shipped on the Chrome Web Store"]]}
         >
           <p className="es-ctas">
             <a href="https://raahi-app-ivory.vercel.app/" target="_blank" rel="noopener noreferrer" className="es-btn">Try Raahi <span aria-hidden="true">&nbsp;↗</span></a>
@@ -182,6 +182,7 @@ export default function RaahiPage() {
               tab: "The outcome", heading: "Where it stands",
               media: <Shot src={S.evidence.src} w={S.evidence.w} h={S.evidence.h} alt="A flagged issue expanded, showing the reason and why it matters." />,
             body: <>
+                <p>Raahi won 1st place at DePaul’s iD Lab Shark Tank 2025, among 10+ teams.</p>
                 <p className="es-ask">It’s shipped. Now comes the harder part.</p>
                 <p>Raahi is a browser extension available on the Chrome Web Store, and adoption is the next thing to measure.</p>
                 <p>What I’d test next: do people keep using it after the novelty wears off, do they flag things during real reviews, and does that evidence make it into conversations with stakeholders?</p>

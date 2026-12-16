@@ -26,7 +26,7 @@ export default function MainstreetPage() {
         title="Internal Performance Review Dashboard"
         tagline="One view, six managers."
         summary="A Power BI dashboard that made complex portfolio performance easier to review, understand and act on."
-        facts={[["Role", "UX Design & Data Analyst Intern"], ["Duration", "8 weeks"], ["Team", "2 UX design interns, software engineer, Operations, leadership"], ["Platform", "Power BI"], ["Tools", "Excel · Power BI · DAX · Figma · UX Pilot"], ["Context", "$1.2B+ assets under advisement"]]}
+        facts={[["Role", "UX Design Intern"], ["Duration", "8 weeks"], ["Team", "2 UX design interns, software engineer, Operations, leadership"], ["Platform", "Power BI"], ["Tools", "Excel · Power BI · DAX · Figma · UX Pilot"], ["Context", "$1.2B+ assets under advisement"]]}
       />
       <div className="es-stage">
         <Shot src={`${P}/dashboard.jpg`} w={2604} h={1470} alt="The internal performance review dashboard: four KPIs, share of wallet, relationship trend, revenue by client tier and an institution table." cap="The internal performance review dashboard, shown with synthetic data." />
@@ -74,6 +74,7 @@ export default function MainstreetPage() {
             media: <Shot src={`${P}/annotated.jpg`} w={2604} h={1466} alt="The dashboard annotated: portfolio KPIs, relationship trend, share of wallet, revenue by tier, institution detail and reporting date." cap="The dashboard, annotated." />,
             body: <>
               <p>Built in Power BI, the dashboard brought Excel and CRM data into one view. I cleaned and structured the data, developed the model, and wrote the DAX measures behind the visualizations.</p>
+              <p>I also used SQL to organize 10 years of raw banking and investment account data, and A/B tested dashboard versions.</p>
               <p>Each of the six Portfolio Managers received a dashboard tailored to their book of business. They continued updating Excel as usual and simply refreshed Power BI to see the latest numbers.</p>
             </>,
           },
