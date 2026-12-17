@@ -47,15 +47,7 @@ function Preview({ slug, title }: { slug: string; title: string }) {
     case "wellnut":
       return <LoopVideo src="/img/wellnut/vr-guided-session.mp4" poster="/img/wellnut/vr-session-poster.webp" label={`${title} preview`} />;
     case "asap":
-      return (
-        <div className="wg-phones" aria-hidden="true">
-          {["goal", "plan", "focus"].map((s, i) => (
-            <div key={s} className="wg-phone" style={{ ["--n" as string]: i } as CSSProperties}>
-              <Image src={`/img/asap/phones/${s}.png`} alt="" fill sizes="(max-width: 800px) 40vw, 220px" className="wg-phone-img" />
-            </div>
-          ))}
-        </div>
-      );
+      return <Image src="/img/asap/home-thumb.webp" alt="" fill sizes="(max-width: 800px) 100vw, 50vw" style={{ objectFit: "cover" }} />;
     default:
       return null;
   }
@@ -153,7 +145,7 @@ export default function WorkGrid({ interiors }: { interiors: InteriorProject[] }
                 <span className="wg-kind">{p.category}</span>
               </span>
             </Link>
-            <PlayPause label={p.title} />
+            {p.slug !== "asap" && <PlayPause label={p.title} />}
           </li>
         ))}
         {tag === "All" && cover && (
