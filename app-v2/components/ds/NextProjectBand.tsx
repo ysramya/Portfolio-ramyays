@@ -34,7 +34,7 @@ export default function NextProjectBand({
             <Link href={href} className="btn">
               {cta} <span aria-hidden>&#8594;</span>
             </Link>
-            <Link href="/case-studies" className="btn btn-outline">
+            <Link href="/#work" className="btn btn-outline">
               All work
             </Link>
           </div>

@@ -5,7 +5,7 @@ import NightPage from "@/components/home/NightPage";
 import DeepBand from "@/components/ds/DeepBand";
 
 export const metadata: Metadata = {
-  title: "Playground | Ramya Yerramilli",
+  title: "Beyond the screen | Ramya Yerramilli",
   description:
     "Outside of research and design, I explore creativity through digital painting, cityscapes, nature, and cooking.",
 };
@@ -57,7 +57,7 @@ export default function BeyondTheScreenPage() {
       <DeepBand>
         <div className="wrap" style={{ paddingTop: "calc(var(--nav-h) + 40px)", paddingBottom: 28 }}>
           <p className="eyebrow eyebrow-rule">Outside the work</p>
-          <h1 className="mt-5">Playground</h1>
+          <h1 className="mt-5">Beyond the screen</h1>
           <p className="lead mt-5" style={{ maxWidth: "46em" }}>
             Outside of research and design, I explore creativity through digital painting,
             photography (cityscapes and nature), and cooking. These practices keep

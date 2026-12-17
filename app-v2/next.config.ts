@@ -11,7 +11,8 @@ const nextConfig: NextConfig = {
    */
   outputFileTracingExcludes: {
     "/beyond-the-screen": ["./public/img/beyond-the-screen/**"],
-    "/interiors": ["./public/img/beyond-the-screen/**"],
+    "/": ["./public/img/beyond-the-screen/**"],
+    "/projects/interiors/[slug]": ["./public/img/beyond-the-screen/**"],
   },
 
   /**
@@ -21,6 +22,9 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // Work and interiors now live on the home page.
+      { source: "/case-studies", destination: "/#work", permanent: false },
+      { source: "/interiors", destination: "/#interiors", permanent: false },
       {
         source: "/projects/medemtia",
         destination: "/projects/med-dementia",

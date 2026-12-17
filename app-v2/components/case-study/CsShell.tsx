@@ -32,7 +32,7 @@ export default function CsShell({ slug, end, actions, children }: { slug: string
           {end.map((t) => <p key={t}>{t}</p>)}
           <p className="es-ctas">
             {actions}
-            <Link href="/case-studies" className="es-btn es-btn-ghost">All case studies</Link>
+            <Link href="/#work" className="es-btn es-btn-ghost">All case studies</Link>
           </p>
         </div>
         <nav aria-label="Project navigation" className="es-pn">

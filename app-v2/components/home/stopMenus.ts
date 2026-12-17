@@ -18,10 +18,10 @@ export const menus: Record<string, StopMenu> = {
       src: "/img/approach/my-approach.webp", w: 1024, h: 687,
       alt: "My Approach: from messy questions to real, shippable products. Five steps: Understand the people, problem and context; Explore multiple possibilities; Test by turning ideas into prototypes and getting real feedback; Build by working with product and engineering to ship it; Improve by continuing to learn and iterate. Double Diamond (explore, focus, and make better decisions) combined with Agile (build, learn, and adapt in continuous cycles).",
     },
-    all: { label: "See it in my work", href: "/case-studies" },
+    all: { label: "See it in my work", href: "/#work" },
   },
   beyond: {
-    title: "Playground",
+    title: "Beyond the screen",
     items: [
       { label: "Cityscapes", note: "Photography", href: "/beyond-the-screen#cityscapes" },
       { label: "Nature", note: "Photography", href: "/beyond-the-screen#nature" },
@@ -34,7 +34,7 @@ export const menus: Record<string, StopMenu> = {
       { label: "Cooking", src: "/img/playground/cooking.jpg", href: "/beyond-the-screen#cooking", alt: "A plated dessert of sticky rice with mango." },
       { label: "Digital paintings", src: "/img/playground/paintings.jpg", href: "/beyond-the-screen#paintings", alt: "A digital painting of a flute-playing figure beside a woman, over a peacock-feather landscape." },
     ],
-    all: { label: "Everything in the Playground", href: "/beyond-the-screen" },
+    all: { label: "Everything beyond the screen", href: "/beyond-the-screen" },
   },
   resume: {
     title: "Résumé",

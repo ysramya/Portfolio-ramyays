@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { CSSProperties, PointerEvent } from "react";
 import { projects } from "@/lib/projects";
 import LoopVideo from "./LoopVideo";
+import type { InteriorProject } from "@/components/beyond-the-screen/InteriorProjects";
 
 /**
  * Home, Work. A hairline grid of five tiles. Each tile is a live preview of
@@ -23,6 +24,16 @@ const ACCENT: Record<string, string> = {
 };
 const TONE: Record<string, string> = {
   mainstreet: "#10353a", asap: "#2a2150", raahi: "#10341f", wellnut: "#17224d", "invisible-impacts": "#3b2a0e",
+};
+
+const TAGS = ["All", "AI Safety", "AI Products", "Enterprise Tools", "Interiors"] as const;
+type Tag = (typeof TAGS)[number];
+const TAGGED: Record<string, Tag[]> = {
+  mainstreet: ["Enterprise Tools"],
+  asap: ["AI Products"],
+  raahi: ["AI Safety", "AI Products"],
+  "invisible-impacts": ["AI Safety"],
+  wellnut: [],
 };
 
 function Preview({ slug, title }: { slug: string; title: string }) {
@@ -71,7 +82,24 @@ function PlayPause({ label }: { label: string }) {
   );
 }
 
-export default function WorkGrid() {
+export default function WorkGrid({ interiors }: { interiors: InteriorProject[] }) {
+  const [tag, setTag] = useState<Tag>("All");
+
+  // /#interiors (and the old /interiors address) opens straight on that tag.
+  useEffect(() => {
+    const fromHash = () => {
+      if (window.location.hash !== "#interiors") return;
+      setTag("Interiors");
+      document.getElementById("work")?.scrollIntoView();
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    return () => window.removeEventListener("hashchange", fromHash);
+  }, []);
+
+  const shown = ORDER.filter((slug) => tag === "All" || TAGGED[slug].includes(tag));
+  const cover = interiors.find((p) => p.slug === "high-rise-residence")?.images[0];
+
   const glow = (e: PointerEvent<HTMLLIElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
@@ -86,8 +114,34 @@ export default function WorkGrid() {
         <Image src="/img/home/tent-a.webp" alt="" width={120} height={120} className="wg-ico" />
       </header>
 
+      <ul className="wg-tags" aria-label="Filter work by topic">
+        {TAGS.map((t) => (
+          <li key={t}>
+            <button type="button" className="wg-tag" aria-pressed={tag === t} onClick={() => setTag(t)}>{t}</button>
+          </li>
+        ))}
+      </ul>
+
+      {tag === "Interiors" ? (
       <ul className="wg-grid">
-        {ORDER.map((slug) => projects.find((p) => p.slug === slug)!).map((p) => (
+        {interiors.map((p) => (
+          <li key={p.slug} className="wg-tile" onPointerMove={glow} style={{ ["--accent" as string]: "#e8b870", ["--tone" as string]: "#3b2a0e" } as CSSProperties}>
+            <Link href={`/projects/interiors/${p.slug}`} className="wg-link" aria-label={`${p.title}: view the project`}>
+              <span className="wg-media">
+                {p.images[0] && <Image src={p.images[0].src} alt="" fill sizes="(max-width: 800px) 100vw, 50vw" className="wg-cover" />}
+                <span className="wg-go">View the project <span aria-hidden="true">→</span></span>
+              </span>
+              <span className="wg-bar">
+                <span className="wg-title">{p.title}</span>
+                <span className="wg-kind">Interior design</span>
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+      ) : (
+      <ul className="wg-grid">
+        {shown.map((slug) => projects.find((p) => p.slug === slug)!).map((p) => (
           <li key={p.slug} id={`wg-${p.slug}`} className="wg-tile" onPointerMove={glow} style={{ ["--accent" as string]: ACCENT[p.slug] ?? "#e8b870", ["--tone" as string]: TONE[p.slug] ?? "#10261f" } as CSSProperties}>
             <Link href={`/projects/${p.slug}`} className="wg-link" aria-label={`${p.title}: read the case study`}>
               <span className="wg-media">
@@ -102,9 +156,22 @@ export default function WorkGrid() {
             <PlayPause label={p.title} />
           </li>
         ))}
+        {tag === "All" && cover && (
+          <li className="wg-tile" onPointerMove={glow} style={{ ["--accent" as string]: "#e8b870", ["--tone" as string]: "#3b2a0e" } as CSSProperties}>
+            <button type="button" className="wg-link" onClick={() => setTag("Interiors")} aria-label="Interiors: see the projects">
+              <span className="wg-media">
+                <Image src={cover.src} alt="" fill sizes="(max-width: 800px) 100vw, 50vw" className="wg-cover" />
+                <span className="wg-go">See the projects <span aria-hidden="true">→</span></span>
+              </span>
+              <span className="wg-bar">
+                <span className="wg-title">Interiors</span>
+                <span className="wg-kind">Residential &amp; commercial</span>
+              </span>
+            </button>
+          </li>
+        )}
       </ul>
-
-      <p className="wg-all"><Link href="/case-studies" className="btn btn-outline">All case studies <span aria-hidden="true">→</span></Link></p>
+      )}
     </section>
   );
 }

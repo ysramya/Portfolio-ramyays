@@ -213,7 +213,7 @@ export default function RaahiPage() {
           <p>I came out of it with a shipped extension, and a question I want to keep digging into.</p>
           <p className="es-ctas">
             <a href="#demo" className="es-btn">Watch the prototype <span aria-hidden="true">&nbsp;↑</span></a>
-            <Link href="/case-studies" className="es-btn es-btn-ghost">All case studies</Link>
+            <Link href="/#work" className="es-btn es-btn-ghost">All case studies</Link>
           </p>
         </div>
 

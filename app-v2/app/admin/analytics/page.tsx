@@ -64,7 +64,7 @@ function RankedList({
 const PAGE_NAMES: Record<string, string> = {
   "/": "Home",
   "/about": "About",
-  "/beyond-the-screen": "Playground",
+  "/beyond-the-screen": "Beyond the screen",
   "/resume": "Resume",
   "/projects": "Work",
 };

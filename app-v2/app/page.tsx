@@ -3,7 +3,7 @@ import StarField from "@/components/home/StarField";
 import HeroDots from "@/components/home/HeroDots";
 import HomeHero from "@/components/home/HomeHero";
 import WorkGrid from "@/components/home/WorkGrid";
-import JourneyMap from "@/components/home/JourneyMap";
+import { getInteriorProjects } from "@/lib/interiors";
 import CampScene from "@/components/home/CampScene";
 
 /**
@@ -19,8 +19,7 @@ export default function Home() {
       <StarField />
       <HeroDots />
       <HomeHero />
-      <WorkGrid />
-      <JourneyMap />
+      <WorkGrid interiors={getInteriorProjects()} />
 
       {/* ── Closing ──────────────────────────────────────────────── */}
       <DeepBand id="contact">

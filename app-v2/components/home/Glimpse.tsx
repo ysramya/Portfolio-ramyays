@@ -53,7 +53,7 @@ export default function Glimpse({ id }: { id: string }) {
     const photos = menus.beyond.photos ?? [];
     return (
       <div className="gl-paper">
-        <p className="gl-hand gl-center">Playground</p>
+        <p className="gl-hand gl-center">Beyond the screen</p>
         <ul className="gl-snaps">
           {photos.map((ph, k) => (
             <li key={ph.label} style={{ ["--r" as string]: `${[-4, 3, -2.5, 3.5][k % 4]}deg` }}>

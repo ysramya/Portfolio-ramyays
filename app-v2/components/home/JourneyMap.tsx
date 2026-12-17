@@ -6,7 +6,7 @@ import MapTapPreview from "./MapTapPreview";
 /**
  * The illustrated journey map: the homepage's main way in.
  *
- * The painting (public/img/home/journey-map-a.webp, 2000×1125) already carries
+ * The painting (public/img/home/journey-map-b.webp, 2000×1125) already carries
  * the five signboards. Over it sits a layer of real links, one per stop, each
  * covering its signboard and landmark. On hover or keyboard focus a stop lights
  * up and a glimpse of what is there opens beside it (projects, the approach
@@ -38,7 +38,7 @@ const stops: Stop[] = [
     id: "approach",
     label: "My approach",
     blurb: "How I research, frame problems and design.",
-    href: "/case-studies",
+    href: "/#work",
     box: { x: 180, y: 770, w: 270, h: 185 },
     dot: { x: 176, y: 812 },
   },
@@ -46,7 +46,7 @@ const stops: Stop[] = [
     id: "work",
     label: "Work",
     blurb: "Selected case studies, from research to shipped product.",
-    href: "/case-studies",
+    href: "/#work",
     box: { x: 255, y: 380, w: 325, h: 220 },
     dot: { x: 405, y: 425 },
   },
@@ -54,13 +54,13 @@ const stops: Stop[] = [
     id: "about",
     label: "About me",
     blurb: "My background, experience and what I care about.",
-    href: "/about",
+    href: "/about#experience",
     box: { x: 760, y: 280, w: 355, h: 240 },
     dot: { x: 746, y: 324 },
   },
   {
     id: "playground",
-    label: "Playground",
+    label: "Beyond the screen",
     blurb: "Photography, painting and cooking.",
     href: "/beyond-the-screen",
     box: { x: 720, y: 672, w: 565, h: 310 },
@@ -70,7 +70,7 @@ const stops: Stop[] = [
     id: "next",
     label: "What’s next?",
     blurb: "Open to product design roles. Let’s talk.",
-    href: "#contact",
+    href: "/#contact",
     box: { x: 1240, y: 78, w: 440, h: 115 },
     dot: { x: 1228, y: 139 },
   },
@@ -95,7 +95,7 @@ export default function JourneyMap() {
       <div className="jm-stage">
         <div className="jm-map">
           <Image
-            src="/img/home/journey-map-a.webp"
+            src="/img/home/journey-map-b.webp"
             alt="A hand-painted watercolor map at night: a dirt trail winds from a signpost past a backpack and boots, a telescope on a hill and a campsite, up to a flag on a snowy summit."
             width={W}
             height={H}

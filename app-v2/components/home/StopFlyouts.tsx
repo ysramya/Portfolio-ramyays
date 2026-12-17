@@ -129,7 +129,7 @@ export default function StopFlyouts() {
               </li>
             ))}
           </ol>
-          <Link href="/case-studies" className="work-all">All work <span aria-hidden="true">→</span></Link>
+          <Link href="/#work" className="work-all">All work <span aria-hidden="true">→</span></Link>
         </Paper>
       ) : (
         menu && (
@@ -165,7 +165,7 @@ export default function StopFlyouts() {
                     <feDisplacementMap in="SourceGraphic" in2="n" scale="11" xChannelSelector="R" yChannelSelector="G" />
                   </filter>
                 </svg>
-                <p className="polaroids-title" aria-hidden="true">Playground</p>
+                <p className="polaroids-title" aria-hidden="true">Beyond the screen</p>
                 <ul className="polaroids-grid">
                   {menu.photos.map((ph, k) => (
                     <li key={ph.label} style={{ "--r": `${[-3, 2.2, -1.6, 2.8, -2.4][k % 5]}deg` } as React.CSSProperties}>

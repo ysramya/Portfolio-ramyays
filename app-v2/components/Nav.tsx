@@ -21,9 +21,8 @@ import Logo from "./Logo";
 import { trackClick } from "@/lib/analyticsClient";
 
 const links: { href: string; label: string; external?: boolean }[] = [
-  { href: "/case-studies", label: "Work" },
-  { href: "/interiors", label: "Interiors" },
-  { href: "/beyond-the-screen", label: "Playground" },
+  { href: "/", label: "Home" },
+  { href: "/beyond-the-screen", label: "Beyond the screen" },
   { href: "/about", label: "About" },
 ];
 
@@ -84,7 +83,7 @@ export default function Nav() {
         <nav aria-label="Primary" className="hidden md:block">
           <ul className="flex items-center gap-8">
             {links.map((l) => {
-              const active = !l.external && pathname?.startsWith(l.href);
+              const active = !l.external && (l.href === "/" ? pathname === "/" : pathname?.startsWith(l.href));
               return (
                 <li key={l.href}>
                   <Link
@@ -108,7 +107,7 @@ export default function Nav() {
         </nav>
 
         {isCaseStudy ? (
-          <Link href="/case-studies" className="btn btn-outline btn-sm hidden md:inline-flex">
+          <Link href="/#work" className="btn btn-outline btn-sm hidden md:inline-flex">
             <span aria-hidden>&#8592;</span> All work
           </Link>
         ) : (
@@ -155,7 +154,7 @@ export default function Nav() {
             {isCaseStudy && (
               <li>
                 <Link
-                  href="/case-studies"
+                  href="/#work"
                   onClick={() => setOpen(false)}
                   className="block py-3 text-[15px] text-[var(--body)]"
                 >

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import AboutPortrait from "./AboutPortrait";
 import NightPage from "@/components/home/NightPage";
+import JourneyMap from "@/components/home/JourneyMap";
 import DeepBand from "@/components/ds/DeepBand";
 import SectionHead, { Section } from "@/components/ds/SectionHead";
 import InterestTags from "@/components/about/InterestTags";
@@ -140,28 +140,10 @@ export default function AboutPage() {
       </Section>
 
 
-      {/* Closing — Beyond the Screen */}
-      <DeepBand>
-        <div className="wrap grid gap-10 py-[clamp(48px,6vw,80px)] md:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] md:items-end md:gap-16">
-          <div>
-            <p className="eyebrow eyebrow-rule">Playground</p>
-            <h2 className="mt-5" style={{ fontSize: "clamp(34px, 4vw, 54px)", lineHeight: 1.08 }}>
-              Different mediums, same curiosity.
-            </h2>
-          </div>
-          <div>
-            <p className="lead">
-              Beyond research and design, I spend my time photographing cities and nature,
-              creating digital paintings, and experimenting in the kitchen.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/beyond-the-screen" className="btn">
-                See the Playground <span aria-hidden>&#8594;</span>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </DeepBand>
+      {/* The map closes the page, clear of the tags above it */}
+      <div className="pt-[clamp(32px,6vw,80px)]">
+        <JourneyMap />
+      </div>
 
     </NightPage>
   );

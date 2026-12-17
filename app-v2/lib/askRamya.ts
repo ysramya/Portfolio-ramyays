@@ -75,9 +75,9 @@ WHAT SHE DOES
 - Cross-functional collaboration
 
 PAGES
-- Work (ramyays.com/case-studies): the five case studies in one place.
+- Work (ramyays.com, the home page): the case studies and interior design projects, filtered by AI Safety, AI Products, Enterprise Tools and Interiors.
 - About (ramyays.com/about): a short introduction, what she does, credentials, experience and education, areas of interest.
-- Playground (ramyays.com/beyond-the-screen): interiors she designed and executed herself (her own design work, not photography of other people's spaces), plus her photography of cityscapes and nature, cooking, and digital paintings.
+- Beyond the screen (ramyays.com/beyond-the-screen): her photography of cityscapes and nature, cooking, and digital paintings.
 - Resume (ramyays.com/resume.pdf): the downloadable resume.
 - Case studies: Internal Performance Review Dashboard (ramyays.com/projects/mainstreet), ASAP (ramyays.com/projects/asap), Raahi (ramyays.com/projects/raahi), Wellnut (ramyays.com/projects/wellnut), Invisible Impacts, also called Cost of a Click (ramyays.com/projects/invisible-impacts).
 - A further case study, Med-dementia, is being written and is coming soon.

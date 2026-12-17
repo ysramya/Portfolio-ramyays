@@ -437,3 +437,48 @@ html[class] { --font-dm-sans: var(--font-inter), system-ui, sans-serif; }
 .hm .hv-me { animation: hm-me-float2 5s ease-in-out 3s infinite; }
 @keyframes hm-me-float2 { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -18px; rotate: 1.6deg; } }
 @media (prefers-reduced-motion: reduce) { .hm .hv-me { animation: none; } }
+
+/* The first screen is the landing page: one full screen, statement in the middle, scroll cue on the bottom edge. */
+.hm.night-hero { min-height: max(560px, 100svh); height: auto; justify-content: center; padding-top: var(--nav-h); padding-bottom: 0; }
+.hm.night-hero .hm-foot { position: absolute !important; left: 0; right: 0; bottom: 0 !important; margin: 0 !important; padding: 0 !important; }
+.hm.night-hero .hm-foot .hm-scroll { margin: 0 auto; min-height: 0; }
+.hm.night-hero .hm-foot .hm-pause { bottom: 16px; }
+@media (max-width: 700px) { .hm.night-hero .hm-foot .hm-pause { position: static; margin-bottom: 4px; } }
+/* "Hi, I'm Ramya" fades as the portrait leaves. A filter, because the note's own entrance animation holds its opacity. */
+html.ask-morph .hm .hv-note { filter: opacity(calc(1 - var(--ask-p, 0) * 4)); }
+
+/* Work: topic tags */
+.wg-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 clamp(24px, 3vw, 40px); padding: 0; list-style: none; }
+.wg-tag { min-height: 44px; padding: 8px 18px; border-radius: 999px; border: 1px solid var(--rule); background: transparent; color: var(--body); font: 500 15px/1.2 var(--font-body), sans-serif; cursor: pointer; }
+.wg-tag:hover { border-color: var(--ink); color: var(--ink); }
+.wg-tag[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #0a1216; }
+button.wg-link { width: 100%; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; }
+.wg-cover { position: absolute; inset: 0; object-fit: cover; }
+
+/* Nothing may widen the page: on phones that zoomed the screen out and left a gap under the hero. */
+html, body { overflow-x: clip; }
+
+/* Room between the two headline lines and their underlines */
+.hm.night-hero .hm-h { line-height: 1.42; }
+/* Small points of light, like the ones over the camp */
+.hm-flies .hm-fly { filter: blur(.8px) !important; box-shadow: 0 0 8px 3px rgba(255, 214, 120, .45) !important; }
+/* The pause switch once it has moved up beside the logo */
+.hm-pause.hm-pause-docked { position: fixed; top: 14px; z-index: 60; min-height: 36px; }
+
+/* Phones: the portrait sits in the flow under the highlights, so it never covers the headline */
+@media (max-width: 700px) {
+  .hm.night-hero { padding-bottom: 140px; }
+  .hm.night-hero .hv-side { position: relative !important; inset: auto !important; width: clamp(130px, 40vw, 190px); margin: 18px auto 44px !important; }
+  .hm.night-hero .hv-note { top: 100% !important; bottom: auto; left: 50% !important; right: auto !important; translate: -50% 0; margin-top: 6px; white-space: nowrap; }
+  .hm.night-hero .hv-side > svg { display: none; }
+}
+/* The one highlight sits centred on a single line */
+@media (max-width: 700px) { .hm.night-hero .hm-marks { align-items: center !important; } .hm.night-hero .hm-marks li { justify-content: center; margin-inline: auto; } }
+@media (max-width: 700px) { .hm.night-hero .hm-marks { align-self: center !important; max-width: none !important; margin-inline: auto !important; } }
+
+/* Every tile is the same 16:9 frame, so pictures and videos sit centred inside it */
+.wg-grid .wg-tile, .wg-grid .wg-tile:nth-child(3) { grid-column: auto !important; }
+.wg-grid .wg-tile .wg-media, .wg-grid .wg-tile:nth-child(3) .wg-media { aspect-ratio: 16 / 9 !important; }
+.wg-grid .wg-media video { object-fit: cover; object-position: center; }
+/* The living room cover: favour the seating over the ceiling */
+.wg-grid .wg-cover[src*="IMG_6326"] { object-position: 50% 92% !important; }

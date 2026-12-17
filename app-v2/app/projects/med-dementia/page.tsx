@@ -47,7 +47,7 @@ export default function MedDementiaPage() {
         </p>
 
         <div className="mt-9 flex flex-wrap gap-3">
-          <Link href="/case-studies" className="btn">
+          <Link href="/#work" className="btn">
             All work <span aria-hidden>&#8594;</span>
           </Link>
           <a href="mailto:ys.ramya@gmail.com" className="btn btn-outline">

@@ -141,7 +141,7 @@ export default function WorkFan() {
       </div>
 
       <p className="wf-all">
-        <Link href="/case-studies" className="btn btn-outline">
+        <Link href="/#work" className="btn btn-outline">
           All case studies <span aria-hidden="true">&#8594;</span>
         </Link>
         <a href="/resume.pdf" target="_blank" rel="noopener" className="btn btn-outline">

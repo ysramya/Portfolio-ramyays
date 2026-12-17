@@ -23,13 +23,13 @@ export const ART = { w: 1536, h: 1024 };
 export const CROP = { w: 500, h: 300 };
 
 export const stops: Stop[] = [
-  { id: "approach", label: "My approach", text: "My approach", href: "/case-studies",
+  { id: "approach", label: "My approach", text: "My approach", href: "/#work",
     box: { x: 250, y: 668, w: 225, h: 54 }, marker: { x: 264, y: 714 },
     hit: [{ x: 148, y: 625, w: 108, h: 125 }], crop: { x: 100, y: 575 } },
   { id: "projects", label: "Work: selected projects", text: "Work", href: "/#case-studies",
     box: { x: 668, y: 540, w: 262, h: 58 }, marker: { x: 688, y: 590 },
     hit: [{ x: 455, y: 500, w: 245, h: 165 }], crop: { x: 470, y: 445 } },
-  { id: "beyond", label: "Playground", text: "Playground", href: "/beyond-the-screen",
+  { id: "beyond", label: "Beyond the screen", text: "Beyond the screen", href: "/beyond-the-screen",
     box: { x: 668, y: 362, w: 226, h: 56 }, marker: { x: 688, y: 402 },
     hit: [{ x: 480, y: 290, w: 285, h: 125 }], crop: { x: 460, y: 255 } },
   { id: "resume", label: "Résumé (PDF, opens in a new tab)", text: "Résumé", href: "/resume.pdf", external: true,

@@ -77,7 +77,7 @@ export default function WorkBento() {
                 </li>
               ))}
             </ul>
-            <Link href="/case-studies" className="btn btn-outline wk-all">
+            <Link href="/#work" className="btn btn-outline wk-all">
               All case studies <span aria-hidden="true">&#8594;</span>
             </Link>
           </div>

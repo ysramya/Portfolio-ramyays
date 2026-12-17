@@ -148,7 +148,15 @@ export default function AskRamya() {
       onScroll();
     };
     window.addEventListener("resize", onResize);
+    // The hero keeps moving while fonts and images load, so measure again.
+    const ro = new ResizeObserver(onResize);
+    const hero = slot.closest("section");
+    for (const n of [hero, slot, ...Array.from(hero?.children ?? [])]) if (n) ro.observe(n);
+    document.fonts?.ready.then(onResize);
+    const late = [600, 1800, 3500].map((ms) => window.setTimeout(onResize, ms));
     return () => {
+      ro.disconnect();
+      late.forEach(clearTimeout);
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
