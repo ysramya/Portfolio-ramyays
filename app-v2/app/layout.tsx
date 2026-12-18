@@ -5,7 +5,7 @@ import Footer from "@/components/Footer";
 import AskRamya from "@/components/AskRamya";
 import Analytics from "@/components/Analytics";
 import MotionReady from "@/components/MotionReady";
-import LanternCursor from "@/components/home/LanternCursor";
+import GoldCursorTrail from "@/components/GoldCursorTrail";
 import PageRibbon from "@/components/PageRibbon";
 import NextProjectFab from "@/components/case-study/NextProjectFab";
 import "./globals.css";
@@ -86,7 +86,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
-        <LanternCursor />
+        <GoldCursorTrail />
         <AskRamya />
         <Analytics />
         <MotionReady />
