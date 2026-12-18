@@ -1,134 +1,109 @@
 import type { Metadata } from "next";
-import CsStory from "@/components/case-study/CsStory";
+import type { ReactNode } from "react";
 import CsShell, { Shot } from "@/components/case-study/CsShell";
-import { CsHero, CsWide } from "@/components/case-study/Eemon";
-import { Clip } from "@/components/case-study/CaseStudyPage";
+import { CsHero } from "@/components/case-study/Eemon";
 
 /**
- * Cost of a Click (Invisible Impacts) on the Eemon-style template. The
- * 85% / 73% / 30% figures are self-reported exit-survey responses; 6M+ is
- * reach, not behavior change.
+ * Cost of a Click (Invisible Impacts). The 85% / 73% / 30% figures are
+ * self-reported exit-survey responses; 6M+ is reach, not behavior change.
  */
 
 export const metadata: Metadata = {
   title: "Cost of a Click | Ramya Yerramilli",
-  description: "An interactive installation that translates the environmental cost of AI into a physical and digital experience.",
+  description: "An interactive installation that connects everyday AI interactions to their hidden water cost, through a physical water response and a digital visualization.",
 };
 
+const S = "/img/coac/story";
 const C = "/img/coac";
+
+/** Section opener: title on the left, the story text on the right. */
+function Sec({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+  return (
+    <section className="fl-sec" style={{ borderBottom: 0, paddingBottom: 0 }}>
+      <p className="fl-label">{n}</p>
+      <div className="az-intro">
+        <h2 className="fl-title">{title}</h2>
+        <div className="fl-lead"><p>{children}</p></div>
+      </div>
+    </section>
+  );
+}
+
+/** One image, sized small/medium/large, on the left or right with a short note beside it. */
+function Az({ side = "l", size = "m", inset, note, children }: { side?: "l" | "r"; size?: "s" | "m" | "l"; inset?: boolean; note: ReactNode; children: ReactNode }) {
+  return (
+    <div className={`az ${size}${side === "r" ? " r" : ""}${inset ? " in" : ""}`} style={{ paddingInline: "clamp(20px, 3.5vw, 48px)" }}>
+      {children}
+      <p className="az-note">{note}</p>
+    </div>
+  );
+}
 
 export default function InvisibleImpactsPage() {
   return (
-    <CsShell slug="invisible-impacts" end={["Don’t just explain it.", "Design the experience, not just the information."]}>
+    <CsShell slug="invisible-impacts" end={["Don’t just explain it.", "Let people experience it."]}>
       <CsHero
         long
         eyebrow="Case study · Invisible Impacts"
         title="Cost of a Click"
         tagline="Every prompt leaves a mark."
-        summary="We turned an invisible environmental cost into something people could see and feel."
+        summary="An interactive installation that makes AI’s invisible water cost tangible."
         facts={[["Role", "Lead UX researcher"], ["Duration", "10 weeks"], ["Team", "UX researcher · UI designer · developer · PM"], ["Platform", "Installation, Arduino + web"]]}
       />
-      <div className="es-stage">
-        <div className="es-duo">
-          <Shot src={`${C}/hero-installation.jpg`} w={2268} h={2962} alt="The installation at the DePaul Jarvis showcase: a lit water tank, a monitor above it and a laptop beside it." />
-          <Shot src={`${C}/exhibition-room.jpg`} w={1280} h={960} alt="The exhibition room with the lit tank and the four-panel video wall." />
-        </div>
-      </div>
 
-        <CsStory steps={[
-          {
-            tab: "The problem", heading: "Type, send, done.",
-            media: <Shot src={`${C}/digital-interface.png`} w={1080} h={1080} alt="The project website, “Invisible Impact. Visible Change.”, with figures for daily queries and gallons of water." />,
-            body: <>
-              <p>You type a question, hit send, and get an answer in seconds. It feels effortless. Almost cost-free.</p>
-              <p>But behind that simple interaction, data centres are consuming electricity and water to power every response.</p>
-              <p>You never see the infrastructure, the resources it uses, or the environmental impact it leaves behind.</p>
-              <p className="es-ask">And knowing the numbers wasn’t enough to make people care.</p>
-            </>,
-          },
-          {
-            tab: "Research", heading: "Every prompt leaves a footprint.",
-            media: <Shot src="/img/invisible-impacts/pitch/research.webp" w={836} h={941} alt="Research numbers: 15 interviews, 42 survey responses, 3 concept directions, 2 usability-testing rounds." />,
-            body: <>
-                <p>AI feels instantaneous. But behind every response are data centres consuming electricity and water to keep it running.</p>
-                <p>Most of this environmental cost remains invisible to the people using it.</p>
-                <p className="es-ask">So how do you make the invisible impossible to ignore?</p>
-                <p>We began by listening to people through 15 interviews and 42 survey responses.</p>
-            </>,
-          },
-          {
-            tab: "The idea", heading: "Three ideas. One tank.",
-            media: <Shot src={`${C}/team-build.jpg`} w={4160} h={3120} alt="Two teammates assembling the reservoir and lowering the pump into the water." cap="Assembling the reservoir and seating the pump." />,
-            body: <>
-              <p>Instead of telling people about the environmental cost of AI, we wanted to make it tangible.</p>
-              <p>Research helped us understand how people interact with AI and what they don’t see behind each prompt.</p>
-              <p>We explored three concepts and developed one into a physical-digital installation that brings those hidden impacts into view.</p>
-            </>,
-          },
-          {
-            tab: "The idea", heading: "Test before the doors open.",
-            media: <Shot src={`${C}/team-testing.jpg`} w={1536} h={2048} alt="The team beside the finished installation: tank, monitor and poster." cap="Assembled and running." />,
-            body: <>
-              <p>We put the installation through two rounds of usability testing before the exhibition.</p>
-              <p>With only a few seconds to capture someone’s attention, the experience had to communicate its purpose without instructions or explanation.</p>
-              <p>Every round helped us remove friction and make the interaction clearer.</p>
-            </>,
-          },
-          {
-            tab: "The solution", heading: "You type. The water moves.",
-            media: <Shot src={`${C}/pump-bucket.jpg`} w={1536} h={2048} alt="The submersible pump in a bucket of water." />,
-            body: <>
-              <p>Every prompt triggers a physical response.</p>
-              <p>As you interact with the AI, a pump moves water through the installation, turning an otherwise invisible resource cost into something you can see happening in real time.</p>
-              <p>Your interaction becomes part of the experience.</p>
-            </>,
-          },
-          {
-            tab: "The solution", heading: "Under the table",
-            media: <Shot src={`${C}/arduino-wiring.jpg`} w={3024} h={4032} alt="The Arduino board wired to a relay module on the pump’s power line." />,
-            body: <>
-              <p>Behind the installation, an Arduino and relay controlled the water pump, switching it on with each interaction. Meanwhile, an on-screen counter tracked the estimated environmental cost in real time.</p>
-              <p>The physical and digital elements worked together to connect each prompt to its resource footprint.</p>
-            </>,
-          },
-          {
-            tab: "The solution", heading: "Beyond the installation",
-            media: <Shot src={`${C}/video-wall.jpg`} w={960} h={1280} alt="The four-panel video wall with the title card and a QR code." />,
-            body: <>
-              <p>The experience didn’t end at the tank. A video wall, project website, and QR code gave visitors a way to explore the story further.</p>
-              <p>Printed brochures, bookmarks, and hand fans carried the message beyond the exhibition space.</p>
-            </>,
-          },
-          {
-            tab: "The outcome", heading: "Did it change how people think?",
-            media: <Shot src="/img/invisible-impacts/pitch/results.webp" w={1187} h={1325} alt="Results: 85% greater awareness, 73% intend to use AI more mindfully, 30% more informed decisions, 6M+ social views." />,
-            body: <>
-              <p>Visitors shared that the installation made them think differently about the environmental impact of AI.</p>
-              <p>We captured their reactions through exit surveys, giving us an initial look at how a physical experience could make an invisible issue more tangible.</p>
-              <p><em>Based on self-reported exit-survey responses.</em></p>
-            </>,
-          },
-          {
-            tab: "The outcome", heading: "From the showcase to a wider audience",
-            media: <Shot src={`${C}/team-showcase.jpg`} w={1280} h={960} alt="The team beside the installation at the DePaul Summer Showcase." cap="Summer Showcase, 2025." />,
-            body: <>
-              <p>The project received the DePaul Summer Impact Grant 2025 and was selected as a featured installation at the DePaul Summer Showcase.</p>
-              <p>It later appeared at Chicago Tech Week and received coverage from the university.</p>
-              <p>A TikTok video featuring visitors interacting with the installation reached over 6 million views, extending the project’s reach well beyond the exhibition.</p>
-              <p>That visibility was encouraging. Measuring whether it translated into lasting awareness or changes in behaviour is a question I’d explore next.</p>
-              <p><a className="es-link" href="https://www.instagram.com/p/DRPxSFpCGdu/" target="_blank" rel="noopener noreferrer">See the post from DePaul’s Jarvis College of Computing and Digital Media ↗</a></p>
-            </>,
-          },
-          {
-            tab: "The outcome", heading: "What stayed with me",
-            media: <Shot src={`${C}/marketing-materials.jpg`} w={1280} h={496} alt="Printed brochures, bookmarks and hand fans in the Cost of a Click pattern." cap="Take-aways designed to travel home." />,
-            body: <>
-              <p>People can scroll past a statistic without giving it much thought. But watching water move in response to something as ordinary as an AI prompt makes the impact harder to ignore.</p>
-              <p>This project reinforced something important in my approach to design: sometimes, the best way to communicate a complex problem isn’t to explain it better, but to let people experience it.</p>
-            </>,
-          },
-        ]} />
-        <CsWide><Clip v={{ src: `${C}/tiktok-viral.mp4`, poster: `${C}/tiktok-poster.jpg`, w: 506, h: 900, alt: "TikTok footage of visitors interacting with the installation", cap: "The footage that reached 6M+ views." }} /></CsWide>
+      <Sec n="01. The product" title="Making AI’s invisible water cost tangible.">
+        An interactive installation that connects everyday AI interactions to their hidden environmental cost. Every prompt triggers a physical water response, alongside a digital visualization that helps people understand the resources behind the technology.
+      </Sec>
+      <Az size="m" note={<><b>The installation</b>A lit water tank, a monitor above it, and a laptop for prompts.</>}>
+        <Shot src={`${S}/installation.webp`} w={1568} h={2048} alt="The installation: a lit water tank, a monitor above it and a laptop beside it on a DePaul table." />
+      </Az>
+      <Az side="r" size="m" inset note={<><b>The room</b>The tank alongside a four-panel video wall.</>}>
+        <Shot src={`${S}/room.webp`} w={1280} h={960} alt="The exhibition room with the lit tank and the video wall." />
+      </Az>
+
+      <Sec n="02. The challenge" title="We could see what AI generated. But not what it consumed.">
+        AI interfaces make using the technology effortless, while hiding the infrastructure behind it—data centers, energy, and water for cooling. We wanted to close the gap between interacting with AI and understanding its environmental footprint.
+      </Sec>
+      <Az size="s" inset note={<><b>Invisible Impact. Visible Change.</b>The companion website, with the scale behind everyday AI use.</>}>
+        <Shot src={`${S}/website.webp`} w={1080} h={1080} alt="The Invisible Impact website on a laptop: 800M active users, 1B queries daily, 2M gallons of water." />
+      </Az>
+
+      <Sec n="03. The journey" title="We moved beyond showing statistics to creating an experience.">
+        Research with 15 interviewees and 42 survey respondents helped us explore how people understood AI’s environmental impact. Instead of another awareness campaign, we explored a more immediate approach: what if people could actually see and experience the water associated with an AI interaction?
+      </Sec>
+      <Az side="r" size="s" note={<><b>Testing the pump</b>Early trials of the water mechanism.</>}>
+        <Shot src={`${S}/pump-test.webp`} w={864} h={1152} alt="Two teammates testing a pump in a bucket of water." />
+      </Az>
+      <Az size="s" inset note={<><b>The mechanism</b>A small pump, ready to move water on every prompt.</>}>
+        <Shot src={`${S}/pump.webp`} w={1536} h={2048} alt="A small submersible pump in a bucket of water." />
+      </Az>
+
+      <Sec n="04. The transformation" title="From a digital prompt to a physical consequence.">
+        We connected an AI interaction to a physical water mechanism and a digital feedback interface. As visitors entered prompts, the installation responded with water movement and visual information—turning an abstract environmental cost into something tangible.
+      </Sec>
+      <Az side="r" size="s" inset note={<><b>Prompt to pump</b>An Arduino and relay link each prompt to the water.</>}>
+        <Shot src={`${S}/arduino.webp`} w={1536} h={2048} alt="An Arduino board wired to a relay module." />
+      </Az>
+      <Az size="m" note={<><b>The digital layer</b>The video wall invited visitors to scan for more.</>}>
+        <Shot src={`${S}/screen.webp`} w={960} h={1280} alt="The video wall reading Cost of a Click with a QR code to scan for more information." />
+      </Az>
+      <Az side="r" size="m" inset note={<><b>Take-home cards</b>Printed cards that carried the message beyond the room.</>}>
+        <Shot src={`${S}/cards.webp`} w={1280} h={496} alt="Cost of a Click printed cards laid out on a table." />
+      </Az>
+
+      <div style={{ height: "clamp(40px, 6vw, 80px)" }} />
+      <Sec n="05. The impact" title="An installation that made people look twice at AI.">
+        Exhibited at the DePaul Summer Showcase 2025 and awarded the DePaul Summer Impact Grant, the project reached beyond the exhibition, with its footage later receiving over 6 million TikTok views. Exit-survey responses showed increased environmental awareness and reported intent to use AI more mindfully.
+      </Sec>
+      <Az size="m" note={<><b>The numbers</b>Self-reported exit-survey responses, plus social reach.</>}>
+        <Shot src={`${S}/results.webp`} w={1187} h={1325} alt="Results: 85% reported greater awareness, 73% intend to use AI more mindfully, 30% increase in informed decision-making, 6M+ social media views." />
+      </Az>
+      <Az side="r" size="s" inset note={<><b>6M+ views</b>The footage that travelled beyond the showcase.</>}>
+        <figure className="es-fig"><video className="es-img" controls playsInline preload="metadata" poster={`${C}/tiktok-poster.jpg`} aria-label="TikTok footage of visitors interacting with the installation"><source src={`${C}/tiktok-viral.mp4`} type="video/mp4" /></video></figure>
+      </Az>
+      <Az size="m" inset note={<><b>The team</b>At the DePaul Summer Showcase 2025.</>}>
+        <Shot src={`${S}/team.webp`} w={1152} h={864} alt="The team standing beside the installation at the showcase." />
+      </Az>
     </CsShell>
   );
 }
