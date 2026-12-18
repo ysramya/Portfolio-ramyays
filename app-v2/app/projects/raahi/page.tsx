@@ -5,13 +5,15 @@ import { Shot } from "@/components/case-study/CsShell";
 import { lato } from "@/components/case-study/lato";
 import ZoomShots from "@/components/case-study/ZoomShots";
 import { Clip } from "@/components/case-study/CaseStudyPage";
-import CsStory from "@/components/case-study/CsStory";
+import { FlowSection, FlowFinal, FlowDecision, FlowReasons, FlowPair } from "@/components/case-study/CsFlow";
 import { CsHero } from "@/components/case-study/Eemon";
 import { projects } from "@/lib/projects";
 import { S } from "./Visuals";
 
 /**
- * Raahi case study on the Eemon-style template (components/case-study/Eemon).
+ * Raahi case study on the vertical flow (components/case-study/CsFlow):
+ * final design, the problem in brief, the decisions that led to it, why it is
+ * the right answer, and the outcome.
  *
  * Facts kept exactly: 12 interviews, 57+ survey responses, 78.9%, the survey
  * caveat, shipped on the Chrome Web Store, the 3-category product taxonomy,
@@ -48,165 +50,110 @@ export default function RaahiPage() {
         >
           <p className="es-ctas">
             <a href="https://raahi-app-ivory.vercel.app/" target="_blank" rel="noopener noreferrer" className="es-btn">Try Raahi <span aria-hidden="true">&nbsp;↗</span></a>
-            <a href="#demo" className="es-btn">Watch the demo <span aria-hidden="true">&nbsp;↓</span></a>
-            <a href="#story" className="es-btn es-btn-ghost">View research <span aria-hidden="true">&nbsp;↓</span></a>
+            <a href="#demo" className="es-btn es-btn-ghost">Watch the demo <span aria-hidden="true">&nbsp;↓</span></a>
           </p>
         </CsHero>
 
-        <div id="demo" className="es-stage">
-          <Clip v={{ src: "/img/raahi/raahi-demo.mp4", poster: S.select.src, w: 1713, h: 971, alt: "Raahi prototype demo: switching the plugin on, selecting an area of a live page, and reviewing the detected issues", cap: "The working prototype, start to finish." }} />
-        </div>
+        <FlowSection
+          label="The final design"
+          title="Detect. Classify. Document. Discuss."
+          lead={<p>You switch Raahi on from the toolbar and pick the part of the page that bothers you. A card tells you what it found, how severe it is and what kind of pattern it is. Then you add suggestions and export it, so you walk into the review with evidence.</p>}
+        >
+          <FlowFinal caption="Raahi on a live page: the detection card names each issue and groups it by pattern type.">
+            <Shot src={S.context.src} w={S.context.w} h={S.context.h} alt="Raahi on a live website, with the detection card listing issues grouped by pattern type." />
+          </FlowFinal>
+          <div id="demo" className="fl-final" style={{ marginTop: 20 }}>
+            <Clip v={{ src: "/img/raahi/raahi-demo.mp4", poster: S.select.src, w: 1713, h: 971, alt: "Raahi prototype demo: switching the plugin on, selecting an area of a live page, and reviewing the detected issues", cap: "The working prototype, start to finish." }} />
+          </div>
+        </FlowSection>
 
+        <FlowSection
+          label="The problem"
+          title="Designers can spot dark patterns. Proving them is the hard part."
+          lead={<>
+            <p>A cancel button that is small and grey next to a big blue one that keeps you paying. A fee that appears at checkout. Practitioners know these when they see them, but in a design review it comes down to a screenshot, a few notes and a gut feeling, and teammates name the same thing differently.</p>
+            <p><b>78.9%</b> of the practitioners we surveyed regularly encounter dark patterns, and 78.9% preferred having them identified on the screen itself. The sample was self-selected through a university network, so read it as an early direction.</p>
+          </>}
+        >
+          <blockquote className="fl-quote">
+            “I know dark patterns when I see them, but I have no systematic way to document or prove it to a stakeholder.”
+            <cite>Senior UX practitioner, interview, March 2025</cite>
+          </blockquote>
+        </FlowSection>
 
-        <CsStory steps={[
-            {
-              tab: "The problem", heading: "The feeling",
-              media: <Shot src={S.live.src} w={S.live.w} h={S.live.h} alt="A subscription page on a live website." />,
-              body: <>
-                <p className="es-aside">(Designers feel it too)</p>
-                <p className="es-ask">You know that feeling when a website is working against you</p>
-                <p>You go to cancel a subscription. The button you want is small and grey.</p>
-                <p>The one that keeps you paying is big and blue.</p>
-                <p>Or you reach checkout and a fee shows up that wasn’t there a minute ago.</p>
-                <p className="es-ask">That’s a dark pattern. Design that steers, tricks or pressures you into something you didn’t mean to do.</p>
-              </>,
-            },
-            {
-              tab: "The problem", heading: "Three kinds",
-              media: <Shot src={`${DOC}/four-stage-analysis.webp`} w={2048} h={1679} alt="The Raahi detection card at four stages: detect, classify, document and discuss." cap="Raahi naming the issues it finds." />,
-              body: <>
-                <p>We needed a way to talk about them, so Raahi sorts what it finds into three groups.</p>
-                <p><b>Coercive.</b> It pushes you into doing something.</p>
-                <p><b>Deceptive.</b> It hides or twists information.</p>
-                <p><b>Addictive.</b> It keeps you coming back more than you meant to.</p>
-              </>,
-            },
-          {
-              tab: "The problem", heading: "Why that hurts",
-              media: <Shot src={`${DOC}/what-people-reported.webp`} w={1672} h={941} alt="Survey insights, 19 responses: 78.9% felt misled or uncomfortable, 78.9% preferred on-screen pattern identification, 63.2% were open to trusting an AI tool, 36.8% saw loss of user trust as the top risk." />,
-              body: <>
-                <p>Picture walking into a review and saying “this feels manipulative.”</p>
-                <p>Someone asks, “Says who?”</p>
-                <p>You have a screenshot, a few notes and your gut. And the person next to you calls the same thing by a different name.</p>
-                <p className="es-ask">It’s hard to change what you can’t show.</p>
-              </>,
-            },
-            {
-            tab: "Research", heading: "Easy to spot, hard to prove",
-            media: <Shot src={`${DOC}/numbers.webp`} w={1672} h={941} alt="Raahi: 78.9% of surveyed practitioners regularly encounter dark patterns." />,
-            body: <>
-                <p className="es-ask">Designers could see the problem. They couldn’t prove it.</p>
-                <p>The survey sample was self-selected through a university network, so read these as an early direction.</p>
-            </>,
-          },
-            {
-              tab: "Research", heading: "What we heard",
-              media: <Shot src={S.board.src} w={S.board.w} h={S.board.h} alt="Research synthesis board with pain points, use cases, guiding questions and pattern types." cap="Our affinity board." />,
-              body: <>
-                <p>We asked UX practitioners how they deal with this at work. One of them put it better than we could.</p>
-                <p className="es-ask">“I know dark patterns when I see them, but I have no systematic way to document or prove it to a stakeholder.”</p>
-                <p>Senior UX practitioner, interview, March 2025</p>
-              </>,
-            },
-            {
-              tab: "Research", heading: "Three questions",
-              media: <Shot src={`${DOC}/synthesis-questions.webp`} w={1440} h={2048} alt="Synthesis board of three questions about spotting, detecting and acting on deceptive patterns." />,
-              body: <>
-                <p>Everything we heard boiled down to three questions.</p>
-                <p>Can people spot these patterns consistently?</p>
-                <p>Can detection happen where they already work?</p>
-                <p>And can they turn what they spot into something a team will act on?</p>
-              </>,
-            },
-            {
-              tab: "Research", heading: "Who we designed for",
-              media: <div className="es-side">
-                <Shot src={`${DOC}/persona-taylor.webp`} w={2000} h={1333} alt="Persona Taylor Brooks, 29, UX / Product Designer. Pain point: it’s hard to spot and explain potentially manipulative design patterns without breaking my workflow." />
-                <Shot src={`${DOC}/persona-ethan.webp`} w={2000} h={1333} alt="Persona Ethan Cole, 32, UX Lead / Design Manager. Pain point: inconsistent issue reporting and not enough evidence to make confident design review decisions." cap="Two proto-personas, ready to validate." />
-              </div>,
-              body: <>
-                <p>Not the person getting tricked. The person who can stop it from shipping.</p>
-                <p>One reviewer shapes what thousands of users see. So we built for the designer doing the work, and the lead reviewing it.</p>
-              </>,
-            },
-            {
-              tab: "The idea", heading: "Not another app",
-              media: <Shot src={S.toolbar.src} w={S.toolbar.w} h={S.toolbar.h} alt="Raahi switched on from the browser toolbar." />,
-              body: <>
-                <p className="es-aside">(That was a good thing)</p>
-                <p className="es-ask">Research reshaped our first idea</p>
-                <p>We started out assuming practitioners needed a separate place to review things.</p>
-                <p>But they review live websites, in the browser. Asking them to leave it would just add one more chore.</p>
-                <p className="es-ask">So Raahi became a browser extension.</p>
-              </>,
-            },
-            {
-              tab: "The idea", heading: "One shared language",
-              media: <Shot src={`${DOC}/insights-to-direction.webp`} w={2000} h={1125} alt="Research input becomes key insights, which point to four design directions: detect, explain, guide, fit the workflow." cap="From research to design direction." />,
-              body: <>
-                <p>We assumed “dark pattern” meant the same thing to everyone.</p>
-                <p>In practice, people interpreted and classified patterns differently.</p>
-                <p className="es-ask">So we built a shared taxonomy.</p>
-              </>,
-            },
-            {
-              tab: "The idea", heading: "A flag isn’t enough",
-              media: <Shot src={`${DOC}/research-highlights.webp`} w={1671} h={941} alt="Research highlights: 78.9% preferred on-screen identification, 47.4% wanted an explanation, 63.2% were unsure they would trust it." cap="Research highlights." />,
-              body: <>
-                <p>Spotting a pattern is the easy part. Explaining it is the hard part.</p>
-                <p>In the survey, 47.4% wanted an explanation and 63.2% were unsure about trusting an AI tool.</p>
-                <p className="es-ask">So every flag shows its reasoning and can be turned into evidence.</p>
-              </>,
-            },
-            {
-              tab: "The solution", heading: "On the page you’re already on",
-              media: <Shot src={S.card.src} w={S.card.w} h={S.card.h} alt="The Raahi detection card with issues grouped by pattern type and buttons to provide suggestions and export." />,
-              body: <>
-                <p className="es-ask">Detect. Classify. Document. Discuss.</p>
-                <p>You switch Raahi on from the toolbar and pick the part of the page that bothers you.</p>
-                <p>A card tells you what it found, how severe it is and how trustworthy the design looks.</p>
-                <p>Every issue gets a name. Then you add suggestions and export it, so you walk into the meeting with something better than a hunch.</p>
-              </>,
-            },
-            {
-              tab: "The solution", heading: "What I did",
-              media: <Shot src={`${DOC}/prototype-flow-board.webp`} w={2048} h={980} alt="Early planning board for the prototype flow." cap="How we first imagined it working." />,
-              body: <>
-                <p>I was the product designer and co-founder, working with engineering, legal and data science.</p>
-                <p>I ran the research and made sense of what came back.</p>
-                <p>I worked on who we were building for and what to build first.</p>
-                <p>I shaped the taxonomy, designed the detection card, the toolbar and the path from flag to evidence, and wrote the specs that took us from prototype to a shipped Chrome extension.</p>
-              </>,
-            },
-            {
-              tab: "The outcome", heading: "Where it stands",
-              media: <Shot src={S.evidence.src} w={S.evidence.w} h={S.evidence.h} alt="A flagged issue expanded, showing the reason and why it matters." />,
-            body: <>
-                <p>Raahi won 1st place at DePaul’s iD Lab Shark Tank 2025, among 10+ teams.</p>
-                <p className="es-ask">It’s shipped. Now comes the harder part.</p>
-                <p>Raahi is a browser extension available on the Chrome Web Store, and adoption is the next thing to measure.</p>
-                <p>What I’d test next: do people keep using it after the novelty wears off, do they flag things during real reviews, and does that evidence make it into conversations with stakeholders?</p>
-                <p>I also want to learn more about false positives, and how well three categories hold up as new patterns appear.</p>
-              </>,
-            },
-            {
-              tab: "The outcome", heading: "What it left me with",
-              media: <table className="es-table" aria-label="Where the research stands">
-                <thead><tr><th scope="col">The research</th><th scope="col">Status</th></tr></thead>
-                <tbody>
-                  <tr><td>Problem exploration</td><td>Completed</td></tr>
-                  <tr><td>Study design</td><td>Designed</td></tr>
-                  <tr><td>Literature review</td><td>In progress</td></tr>
-                  <tr><td>Further research and validation</td><td>Upcoming</td></tr>
-                </tbody>
-              </table>,
-              body: <>
-                <p>Building the tool opened up bigger questions for research.</p>
-                <p>How do dark patterns show up in generative AI? Do they hit some people harder, especially vulnerable people or those who lean on AI a lot?</p>
-                <p>That turned into a study. The protocol is designed, there’s a separate 16-parent-category framework for evaluating generative AI, and I’m writing the literature review now.</p>
-              </>,
-            },
-        ]} />
+        <FlowSection
+          label="How I got to the final design"
+          title="Four decisions shaped Raahi"
+          lead={<p>Each one came from what we heard from practitioners, and each one changed what we built.</p>}
+        >
+          <FlowDecision
+            n={1}
+            media={<Shot src={S.toolbar.src} w={S.toolbar.w} h={S.toolbar.h} alt="Raahi switched on from the browser toolbar." />}
+            title="Live in the browser, not in a new app"
+            why="Reviewers already work on live websites in the browser. Detection that happens there adds no extra step to their day."
+          >
+            <p>We started out assuming practitioners needed a separate place to review things. Research reshaped that.</p>
+            <p>Asking people to leave the page they are reviewing would add one more chore, so Raahi became a browser extension you switch on from the toolbar.</p>
+          </FlowDecision>
+
+          <FlowDecision
+            n={2}
+            reverse
+            media={<Shot src={`${DOC}/four-stage-analysis.webp`} w={2048} h={1679} alt="The Raahi detection card at four stages: detect, classify, document and discuss." />}
+            title="One shared language: three kinds of dark pattern"
+            why="When everyone uses the same three names, a finding means the same thing to the designer, the lead and the stakeholder."
+          >
+            <p>We had assumed “dark pattern” meant the same thing to everyone. In practice people classified the same pattern in different ways.</p>
+            <p>So Raahi sorts what it finds into <b>coercive</b> (it pushes you), <b>deceptive</b> (it hides or twists information) and <b>addictive</b> (it keeps you coming back more than you meant to).</p>
+          </FlowDecision>
+
+          <FlowDecision
+            n={3}
+            media={<Shot src={S.evidence.src} w={S.evidence.w} h={S.evidence.h} alt="A flagged issue expanded, showing the reason and why it matters." />}
+            title="A flag isn’t enough, so every flag shows its reasoning"
+            why="47.4% of surveyed practitioners wanted an explanation and 63.2% were unsure about trusting an AI tool. Showing the reason earns trust and turns a flag into evidence."
+          >
+            <p>Spotting a pattern is the easy part. Explaining it is the hard part.</p>
+            <p>Each issue opens to show why it was flagged and why it matters, and it can be exported with your suggestions.</p>
+          </FlowDecision>
+
+          <FlowDecision
+            n={4}
+            reverse
+            media={<FlowPair>
+              <Shot src={`${DOC}/persona-taylor.webp`} w={2000} h={1333} alt="Persona Taylor Brooks, UX / Product Designer." />
+              <Shot src={`${DOC}/persona-ethan.webp`} w={2000} h={1333} alt="Persona Ethan Cole, UX Lead / Design Manager." />
+            </FlowPair>}
+            title="Designed for the person who can stop it shipping"
+            why="One reviewer shapes what thousands of users see, so the card is built around the designer doing the work and the lead signing it off."
+          >
+            <p>Not the person getting tricked, but the person who can change it. Two proto-personas, a product designer and a design lead, set the order of the card: what it found, how serious it is, what to do next.</p>
+          </FlowDecision>
+        </FlowSection>
+
+        <FlowSection
+          label="Why this is the best solution"
+          title="It fits how reviews already happen"
+        >
+          <FlowReasons items={[
+            { title: "Where people already work", body: "It runs on the live page, so detection takes no extra tools or tabs." },
+            { title: "A shared vocabulary", body: "Three categories give the whole team the same words for the same problem." },
+            { title: "Evidence, not opinion", body: "Every flag carries its reasoning and exports, so a hunch becomes something a team can act on." },
+          ]} />
+          <div className="fl-lead">
+            <p style={{ marginTop: 28 }}>I was the product designer and co-founder, working with engineering, legal and data science. I ran the research, shaped the taxonomy, designed the detection card, the toolbar and the path from flag to evidence, and wrote the specs that took us from prototype to a shipped Chrome extension.</p>
+          </div>
+        </FlowSection>
+
+        <FlowSection
+          label="The outcome"
+          title="Shipped, and still growing"
+          lead={<>
+            <p>Raahi won <b>1st place at DePaul’s iD Lab Shark Tank 2025</b>, among 10+ teams, and is available on the Chrome Web Store. Adoption is the next thing to measure.</p>
+            <p>Next I want to see whether people keep using it after the novelty wears off, whether they flag things in real reviews, and how well three categories hold up as new patterns appear.</p>
+            <p>Building the tool also opened a bigger research question: how dark patterns show up in generative AI, and who they affect most. The study protocol is designed, a separate 16-parent-category framework is ready, and the literature review is in progress.</p>
+          </>}
+        />
 
         <div className="es-end">
           <p>I set out to design a tool.</p>
