@@ -41,7 +41,7 @@ function Preview({ slug, title }: { slug: string; title: string }) {
     case "mainstreet":
       return <LoopVideo src="/img/mainstreet/thumb.mp4" poster="/img/mainstreet/dashboard-poster.webp" label={`${title} preview`} />;
     case "raahi":
-      return <LoopVideo src="/img/raahi/thumb.mp4" poster="/img/raahi/laptop-mockup-poster.webp" label={`${title} preview`} />;
+      return <Image src="/img/raahi/home-thumb.webp" alt="" fill sizes="(max-width: 800px) 100vw, 50vw" style={{ objectFit: "cover" }} />;
     case "invisible-impacts":
       return <LoopVideo src="/img/coac/thumb.mp4" poster="/img/coac/hero-installation-poster.webp" label={`${title} preview`} />;
     case "wellnut":
@@ -145,7 +145,7 @@ export default function WorkGrid({ interiors }: { interiors: InteriorProject[] }
                 <span className="wg-kind">{p.category}</span>
               </span>
             </Link>
-            {p.slug !== "asap" && <PlayPause label={p.title} />}
+            {p.slug !== "asap" && p.slug !== "raahi" && <PlayPause label={p.title} />}
           </li>
         ))}
         {tag === "All" && cover && (
