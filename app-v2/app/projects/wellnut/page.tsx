@@ -1,131 +1,111 @@
 import type { Metadata } from "next";
-import CsStory from "@/components/case-study/CsStory";
-import CsShell, { Panel, Shot } from "@/components/case-study/CsShell";
-import { CsHero, CsWide } from "@/components/case-study/Eemon";
-
-/** Wellnut on the Eemon-style template. A working VR prototype, so no clinical, adoption or engagement claims. */
+import type { ReactNode } from "react";
+import CsShell, { Shot } from "@/components/case-study/CsShell";
+import { CsHero } from "@/components/case-study/Eemon";
 
 export const metadata: Metadata = {
   title: "Wellnut | Ramya Yerramilli",
-  description: "A VR-based emotional wellbeing companion that gives students a private, judgment-free space to express how they feel and find calm.",
+  description: "Wellnut: a VR companion that helps students take a first step toward emotional support, with an empathetic avatar and guided meditation.",
 };
 
+const S = "/img/wellnut/story";
 const W = "/img/wellnut";
+
+/** Section opener: title on the left, the story text on the right. */
+function Sec({ n, title, children }: { n: string; title: string; children: ReactNode }) {
+  return (
+    <section className="fl-sec" style={{ borderBottom: 0, paddingBottom: 0 }}>
+      <p className="fl-label">{n}</p>
+      <div className="az-intro">
+        <h2 className="fl-title">{title}</h2>
+        <div className="fl-lead"><p>{children}</p></div>
+      </div>
+    </section>
+  );
+}
+
+/** One image, sized small/medium/large, on the left or right with a short note beside it. */
+function Az({ side = "l", size = "m", inset, note, children }: { side?: "l" | "r"; size?: "s" | "m" | "l"; inset?: boolean; note: ReactNode; children: ReactNode }) {
+  return (
+    <div className={`az ${size}${side === "r" ? " r" : ""}${inset ? " in" : ""}`} style={{ paddingInline: "clamp(20px, 3.5vw, 48px)" }}>
+      {children}
+      <p className="az-note">{note}</p>
+    </div>
+  );
+}
+
+function Vid({ src, poster, label }: { src: string; poster?: string; label: string }) {
+  return (
+    <figure className="es-fig">
+      <video className="es-img" controls playsInline preload="metadata" poster={poster} aria-label={label}><source src={src} type="video/mp4" /></video>
+    </figure>
+  );
+}
 
 export default function WellnutPage() {
   return (
-    <CsShell slug="wellnut" end={["The ambition is still the same.", "Make the first step toward emotional support feel a little easier."]}>
+    <CsShell slug="wellnut" end={["Be heard first.", "Then breathe."]}>
       <CsHero
         eyebrow="Case study · VR"
         title="Wellnut"
         tagline="A nutshell to express yourself."
-        summary="What if getting support started with a pause, not an appointment?"
+        summary="A VR companion that helps students take a first step toward emotional support."
         facts={[["My role", "UX Researcher & Project Coordinator"], ["Duration", "6 months · Nov 2024 – May 2025"], ["Team", "UX research, Unreal development, environment and character art, audio"], ["Tools", "Unreal Engine, Maya, Google Forms, Perforce"]]}
       />
-      <div className="es-stage">
-        <Shot src={`${W}/pov-forest.jpg`} w={652} h={362} alt="In-headset view of the Wellnut forest, with the avatar waiting in the clearing." cap="The Wellnut forest, as seen in the headset." />
-      </div>
 
-        <CsStory steps={[
-          {
-            tab: "The problem", heading: "Students aren’t asking for help.",
-            media: <div className="wn-card"><h4>The numbers — the problem</h4><b>58%</b><p>never accessed campus mental health services.</p></div>,
-            body: <>
-              <p className="es-aside">Even when it’s free.</p>
-              <p>Universities offer mental health support, but many students experiencing stress never use it. Our research pointed to a gap between having access to support and feeling comfortable enough to ask for it.</p>
-            </>,
-          },
-          {
-            tab: "The problem", heading: "The moment before asking.",
-            media: <Shot src={`${W}/brand-poster.png`} w={1423} h={2000} alt="Wellnut poster: a nutshell to express yourself, with the walnut companion wearing a headset." />,
-            body: <>
-              <p>It’s exam week. You’re overwhelmed, barely sleeping, and putting off asking for help.</p>
-              <p>You know support exists, but taking that first step feels harder than it should.</p>
-            </>,
-          },
-          {
-            tab: "Research", heading: "Would students try VR?",
-            media: <div className="wn-card"><h4>The numbers — the survey</h4><b>71%</b><p>saw value in VR meditation.</p></div>,
-            body: <>
-              <p>We explored whether a private, immersive experience could make emotional support feel more approachable. We surveyed 33 students across six academic disciplines to understand their attitudes toward the idea.</p>
-            </>,
-          },
-          {
-            tab: "Research", heading: "A therapist changed our approach.",
-            media: <Shot src={`${W}/therapist-quote.webp`} w={1648} h={852} alt="Licensed therapist: “The avatar should model a healthy relationship by providing space, listening, and validation while maintaining appropriate boundaries. It should feel like someone who cares, without replacing human connection.”" cap="Licensed therapist, December 2024." />,
-            body: <>
-              <p>A licensed therapist helped us understand how a virtual companion could offer support without replacing human connection.</p>
-              <p>We realized that students needed to feel heard before being guided toward meditation.</p>
-            </>,
-          },
-          {
-            tab: "The idea", heading: "One small change.",
-            media: <div className="wn-card"><h4>One small change</h4><div className="wn-flow"><span><i>Acknowledge</i>(feelings)</span><em>→</em><span><i>Guide</i>(meditation)</span></div></div>,
-            body: <>
-              <p>Our first flow moved users straight from selecting an emotion to meditation. We changed it to acknowledge their feelings first.</p>
-              <p><b>Before:</b> Select an emotion → Meditate.</p>
-              <p><b>After:</b> Select → Acknowledge → Reflect → Meditate.</p>
-            </>,
-          },
-          {
-            tab: "The solution", heading: "Enter.",
-            media: <Shot src={`${W}/calm-figure.png`} w={900} h={609} alt="Illustration of a person resting with closed eyes." />,
-            body: <>
-              <p>We created a quiet virtual forest where students could step away from everyday distractions.</p>
-            </>,
-          },
-          {
-            tab: "The solution", heading: "Express.",
-            media: <Shot src={`${W}/emotion-bubbles.jpg`} w={900} h={1600} alt="Choosing an emotion bubble." />,
-            body: <>
-              <p>Users selected how they felt, received a personalized response from a virtual companion, and could then move into guided meditation.</p>
-            </>,
-          },
-          {
-            tab: "The solution", heading: "Connect.",
-            media: <div className="wn-card"><h4>Connect</h4><img className="wn-pill" src={`${W}/hero-forest.jpg`} alt="A calm forest scene to connect and unwind." /></div>,
-            body: <>
-              <p>No appointments. No waiting rooms. Just a private space to pause and reconnect.</p>
-            </>,
-          },
-          {
-            tab: "The solution", heading: "Learning Unreal.",
-            media: <Shot src={`${W}/blueprint-editor.jpg`} w={1600} h={900} alt="The Unreal Engine editor." />,
-            body: <>
-              <p>All five of us were new to Unreal Engine, so we focused on building one complete experience rather than too many unfinished features.</p>
-              <p>I translated research into experience requirements and coordinated UX, development, art, and audio. We shipped two environments, emotion selection, personalized dialogue, and guided meditation.</p>
-              <p>Voice AI, biometrics, and additional environments remained future possibilities.</p>
-            </>,
-          },
-          {
-            tab: "The outcome", heading: "Out of the lab.",
-            media: <Shot src={`${W}/showcase-presentation.jpg`} w={1200} h={1600} alt="The team presenting Wellnut to a full room." cap="Presenting Wellnut." />,
-            body: <>
-              <p>In May 2025, we showcased Wellnut at the Jarvis Innovation Showcase, inviting students, faculty, and industry visitors to try the prototype.</p>
-              <p>One attendee described it as:</p>
-              <p className="es-ask">“This feels like talking to someone who actually cares.”</p>
-            </>,
-          },
-          {
-            tab: "The outcome", heading: "The feedback wall.",
-            media: <Shot src={`${W}/wall-of-feedback.jpg`} w={1200} h={1600} alt="Sticky notes left by attendees around the team’s poster." cap="The Wall of Feedback." />,
-            body: <>
-              <p>Visitors shared their thoughts through sticky notes. They wanted more immersive background audio and a more expressive virtual companion.</p>
-              <p>Their feedback gave us clear directions for the next iteration.</p>
-            </>,
-          },
-          {
-            tab: "The outcome", heading: "Where it stands.",
-            media: <Shot src={`${W}/showcase-team.jpg`} w={1600} h={1281} alt="The team at the showcase." cap="The team at the showcase." />,
-            body: <>
-              <p>In six months, we moved from literature review to a working VR prototype.</p>
-              <p>The initial findings were directional. The next step would be broader testing across universities, including students with experience seeking mental health support.</p>
-              <p className="es-ask">The goal remains the same: make the first step toward emotional support feel a little easier.</p>
-            </>,
-          },
-        ]} />
-        <CsWide><video controls playsInline preload="metadata" aria-label="The Wellnut environment under construction"><source src={`${W}/build-environment.mp4`} type="video/mp4" /></video></CsWide>
-        <CsWide><video controls playsInline preload="metadata" poster={`${W}/vr-session.jpg`} aria-label="A first-time user being guided into the headset experience"><source src={`${W}/vr-guided-session.mp4`} type="video/mp4" /></video></CsWide>
+      <Sec n="01. The product" title="A private place to pause, talk, and breathe.">
+        Wellnut is a VR companion designed to help students take a first step toward emotional support. Inside a calming virtual environment, students can express how they feel, talk with an empathetic avatar, and experience guided meditation—all at their own pace.
+      </Sec>
+      <Az size="l" note={<><b>The idea</b>A calm forest, a headset, and a small companion who listens.</>}>
+        <Shot src={`${S}/concept.webp`} w={1672} h={940} alt="A student in a VR headset in a sunlit forest, with the small Wellnut companion beside her." />
+      </Az>
+      <Az side="r" size="s" inset note={<><b>The brand</b>A space to open up, get inspired, and embrace mindfulness.</>}>
+        <Shot src={`${S}/poster.webp`} w={1423} h={2000} alt="Wellnut poster: a nutshell to express yourself, with the walnut companion wearing a headset." />
+      </Az>
+
+      <Sec n="02. The challenge" title="Support existed. Taking the first step was difficult.">
+        Campus mental-health resources were available, but many students weren’t using them. Stigma, limited time, and a preference for handling things independently created a gap between needing support and asking for it. In our survey of 33 students, 61% rarely or never sought support despite experiencing a need.
+      </Sec>
+      <Az size="s" inset note={<><b>61%</b>of 33 students surveyed rarely or never sought support despite experiencing a need.</>}>
+        <Shot src={`${S}/calm.webp`} w={900} h={609} alt="Illustration of a student resting calmly with eyes closed." />
+      </Az>
+
+      <Sec n="03. The journey" title="We discovered that being heard had to come before being guided.">
+        Research showed that students saw potential in VR as a way to manage stress. But a conversation with a licensed therapist revealed an important design consideration: students shouldn’t be rushed into advice or meditation. They first needed to feel acknowledged. That insight became the foundation of Wellnut’s interaction design.
+      </Sec>
+      <Az side="r" size="m" note={<><b>Building the world</b>The forest environment taking shape in Unreal Engine.</>}>
+        <Vid src={`${W}/build-environment.mp4`} label="The Wellnut environment under construction" />
+      </Az>
+      <Az size="s" inset note={<><b>Wiring the logic</b>Emotion choices connected to the avatar’s responses in Blueprints.</>}>
+        <Shot src={`${S}/blueprint.webp`} w={1600} h={900} alt="Unreal Engine Blueprint editor beside the forest scene with emotion bubbles." />
+      </Az>
+
+      <Sec n="04. The transformation" title="From choosing an emotion to feeling understood.">
+        We shaped the experience around a simple journey: students enter a private forest, choose how they’re feeling, and interact with an avatar that responds with empathy before introducing guided meditation. Rather than building multiple disconnected wellness features, we focused on making this one experience feel thoughtful and complete.
+      </Sec>
+      <Az side="r" size="s" inset note={<><b>Choose how you feel</b>Emotion bubbles like “Lonely” and “Stressed” float in the forest.</>}>
+        <Shot src={`${S}/emotion-select.webp`} w={900} h={1600} alt="In-headset view: emotion bubbles reading Lonely and Stressed above the companion." />
+      </Az>
+      <Az size="m" note={<><b>Met with empathy</b>The companion acknowledges the feeling before guiding a meditation.</>}>
+        <Shot src={`${S}/forest-avatar.webp`} w={652} h={362} alt="The Wellnut companion in the forest environment." />
+      </Az>
+      <Az side="r" size="m" note={<><b>The full experience</b>A first-time user guided into the headset.</>}>
+        <Vid src={`${W}/vr-guided-session.mp4`} poster={`${W}/vr-session.jpg`} label="A first-time user being guided into the headset experience" />
+      </Az>
+
+      <div style={{ height: "clamp(40px, 6vw, 80px)" }} />
+      <Sec n="05. The impact" title="Six months. One working VR experience.">
+        Over six months, we translated student research and expert guidance into a working Unreal Engine prototype. Wellnut was presented at the Jarvis Innovation Showcase in May 2025, where attendees experienced the product firsthand and shared feedback that helped shape future improvements.
+      </Sec>
+      <Az size="m" note={<><b>Jarvis Innovation Showcase</b>May 2025.</>}>
+        <Shot src={`${S}/showcase-talk.webp`} w={1200} h={1600} alt="The team presenting Wellnut to an audience at the showcase." />
+      </Az>
+      <Az side="r" size="s" inset note={<><b>The Wall of Feedback</b>Notes attendees left after trying Wellnut.</>}>
+        <Shot src={`${S}/feedback-wall.webp`} w={1200} h={1600} alt="Sticky notes left by attendees around the team’s poster." />
+      </Az>
+      <Az size="m" inset note={<><b>The team</b>At the Jarvis Innovation Showcase.</>}>
+        <Shot src={`${S}/showcase-team.webp`} w={1600} h={1281} alt="The Wellnut team at the Jarvis Innovation Showcase." />
+      </Az>
     </CsShell>
   );
 }
