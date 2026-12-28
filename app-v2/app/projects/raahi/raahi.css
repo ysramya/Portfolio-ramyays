@@ -1,0 +1,70 @@
+/* Raahi: an editorial layout. Each section is one idea: label and title on the
+   left, a short dim paragraph with bright key words on the right, then one
+   large image. Scoped to .rh so the other case studies are untouched. */
+
+.rh .fl-sec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  column-gap: clamp(32px, 6vw, 96px);
+  align-items: start;
+  padding: clamp(72px, 11vw, 160px) clamp(20px, 4vw, 64px);
+  border-bottom: 0;
+}
+.rh .fl-sec > .fl-label { grid-column: 1; margin-bottom: 10px; }
+.rh .fl-sec > .fl-title { grid-column: 1; font-size: clamp(30px, 3.4vw, 46px); }
+.rh .fl-sec > .fl-lead { grid-column: 2; grid-row: 1 / span 2; align-self: end; margin-top: 0; }
+.rh .fl-sec > :not(.fl-label):not(.fl-title):not(.fl-lead) { grid-column: 1 / -1; }
+
+/* Dim body, bright key words */
+.rh .fl-lead, .rh .fl-text { color: #8f99a0; }
+.rh .fl-lead b, .rh .fl-text b { color: var(--ink); font-weight: 600; }
+
+/* Images: big and quiet */
+.rh .fl-final { margin-top: clamp(40px, 6vw, 80px); padding: 0; background: none; border: 0; }
+
+/* The problem: a huge question beside an image */
+.rh-problem { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(32px, 5vw, 80px); align-items: center; padding: clamp(72px, 11vw, 160px) clamp(20px, 4vw, 64px); background: rgba(242, 239, 231, .03); }
+.rh-problem h2 { margin: 0; font-size: clamp(32px, 4.4vw, 60px); line-height: 1.12; font-weight: 700; text-wrap: balance; }
+.rh-problem p.rh-sub { margin: 24px 0 0; max-width: 30em; font-family: var(--font-lato), system-ui, sans-serif; font-size: 18px; line-height: 1.6; color: #8f99a0; }
+.rh-problem p.rh-sub b { color: var(--ink); font-weight: 600; }
+.rh-problem .es-img { display: block; width: 100%; height: auto; border-radius: 14px; }
+
+/* Number cards */
+.rh-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); margin-top: clamp(40px, 6vw, 72px); }
+.rh-stats div { padding: clamp(24px, 3vw, 40px); border-radius: 16px; background: linear-gradient(135deg, #e3c06a 0%, #b88a2e 100%); color: #14161f; }
+.rh-stats b { display: block; font-family: var(--font-bricolage), system-ui, sans-serif; font-size: clamp(48px, 6vw, 88px); line-height: 1; }
+.rh-stats span { display: block; margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.rh-note { grid-column: 1 / -1; max-width: 36em; margin: clamp(32px, 4vw, 48px) 0 0 auto; font-family: var(--font-lato), system-ui, sans-serif; font-size: clamp(18px, 1.7vw, 22px); line-height: 1.55; color: var(--ink); }
+
+/* Features: label and title left, the question right, the image large, one line under it */
+.rh-feat { grid-column: 1 / -1; margin-top: clamp(72px, 10vw, 140px); }
+.rh-feat-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(28px, 4vw, 48px); }
+.rh-feat-head h3 { margin: 6px 0 0; font-size: clamp(26px, 2.8vw, 38px); line-height: 1.15; }
+.rh-feat-q { margin: 0; font-family: var(--font-lato), system-ui, sans-serif; font-size: clamp(18px, 1.6vw, 22px); line-height: 1.5; font-style: italic; color: var(--ink); }
+.rh-feat .es-img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.rh-feat-res { max-width: 40em; margin: 24px 0 0; font-family: var(--font-lato), system-ui, sans-serif; font-size: 17px; line-height: 1.65; color: #8f99a0; }
+.rh-feat-res b { color: var(--ink); font-weight: 600; }
+
+/* Fade in as each block scrolls into view */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rh .fl-sec > *, .rh-problem > *, .rh-feat > * {
+      animation: rh-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes rh-in { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 820px) {
+  .rh .fl-sec, .rh-problem { grid-template-columns: minmax(0, 1fr); }
+  .rh .fl-sec > .fl-lead { grid-column: 1; grid-row: auto; margin-top: 20px; }
+  .rh-stats, .rh-feat-head { grid-template-columns: minmax(0, 1fr); }
+  .rh-feat-q { margin-top: 14px; }
+  .rh-note { margin-left: 0; }
+}
+
+/* Beat inherited label styles on these */
+.rh .rh-problem p.rh-sub { text-transform: none; letter-spacing: normal; font-weight: 400; }
+.rh .rh-stats div b, .rh .rh-stats div span { color: #14161f; }
